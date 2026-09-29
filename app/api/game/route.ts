@@ -1,0 +1,186 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import * as engine from "@/lib/engine";
+import * as store from "@/lib/store";
+export const runtime = "nodejs";
+export const maxDuration = 30;
+export const dynamic = "force-dynamic";
+const settings = z
+  .object({
+    topics: z
+      .array(
+        z.enum([
+          "fundamentos",
+          "encapsulamento",
+          "construtores",
+          "relacoes",
+          "heranca",
+        ]),
+      )
+      .min(1)
+      .max(5)
+      .transform((a) => [...new Set(a)]),
+    roundSeconds: z.number().int().min(30).max(300),
+    maxRounds: z.number().int().min(5).max(50),
+    winMin: z.number().int().min(1).max(6),
+    winMax: z.number().int().min(1).max(6),
+    loseMin: z.number().int().min(0).max(4),
+    loseMax: z.number().int().min(0).max(4),
+    capacity: z.number().int().min(1).max(40),
+  })
+  .refine(
+    (v) => v.winMin <= v.winMax && v.loseMin <= v.loseMax,
+    "Intervalos de movimento inválidos.",
+  );
+const input = z.object({
+  action: z.enum([
+    "create",
+    "join",
+    "roll",
+    "answer",
+    "chat",
+    "start",
+    "next",
+    "finish",
+    "mute",
+    "kick",
+  ]),
+  code: z.string().max(8).optional(),
+  name: z.string().trim().min(2).max(32).optional(),
+  mascot: z.number().int().min(0).max(4).optional(),
+  teacherKey: z.string().max(200).optional(),
+  settings: settings.optional(),
+  answer: z.array(z.number().int()).max(12).optional(),
+  message: z.string().trim().min(1).max(300).optional(),
+  playerId: z.string().max(40).optional(),
+  round: z.number().int().optional(),
+});
+function response(data: unknown, status = 200) {
+  return NextResponse.json(data, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+function secret(req: NextRequest) {
+  const t = req.headers.get("authorization")?.replace(/^Bearer /, "");
+  if (!t || !/^[a-f0-9]{64}$/.test(t))
+    throw new engine.GameError("Entre na sala para continuar.", 401);
+  return t;
+}
+function fail(e: unknown) {
+  if (e instanceof engine.GameError)
+    return response({ error: e.message }, e.status);
+  if (e instanceof z.ZodError)
+    return response(
+      { error: e.issues[0]?.message || "Confira os campos." },
+      400,
+    );
+  console.error("game_request_failed", e instanceof Error ? e.name : "unknown");
+  return response(
+    { error: "Não foi possível completar a ação. Tente novamente." },
+    500,
+  );
+}
+export async function GET(req: NextRequest) {
+  try {
+    const code = req.nextUrl.searchParams.get("code") ?? "",
+      t = secret(req);
+    return response(
+      await store.withRoom(code, (r) => {
+        engine.identity(r, t);
+        engine.tick(r);
+        return engine.view(r, t);
+      }),
+    );
+  } catch (e) {
+    return fail(e);
+  }
+}
+export async function POST(req: NextRequest) {
+  try {
+    const origin = req.headers.get("origin");
+    if (
+      origin &&
+      origin !== req.nextUrl.origin &&
+      origin !== `https://${req.headers.get("host")}`
+    )
+      throw new engine.GameError("Origem inválida.", 403);
+    const raw = await req.text();
+    if (raw.length > 5000)
+      throw new engine.GameError("Requisição muito grande.", 413);
+    let json;
+    try {
+      json = JSON.parse(raw);
+    } catch {
+      throw new engine.GameError("JSON inválido.");
+    }
+    const b = input.parse(json);
+    const ip =
+      req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
+    if (b.action === "create") {
+      await store.rateLimit("create:" + engine.hash(ip), 20, 3600_000);
+      const required = process.env.TEACHER_KEY;
+      if (process.env.VERCEL && !required)
+        throw new engine.GameError(
+          "Configure a chave do professor no servidor.",
+          503,
+        );
+      if (required && !engine.sameSecret(required, b.teacherKey ?? ""))
+        throw new engine.GameError("Chave do professor incorreta.", 403);
+      if (!b.name || !b.settings)
+        throw new engine.GameError("Informe nome e configurações.");
+      const t = engine.token(),
+        r = engine.createRoom(b.name, b.settings, t);
+      await store.create(r);
+      return response({ token: t, code: r.code, view: engine.view(r, t) }, 201);
+    }
+    if (b.action === "join") {
+      await store.rateLimit("join:" + engine.hash(ip), 80, 60000);
+      if (!b.name || b.mascot === undefined || !b.code)
+        throw new engine.GameError("Informe seu nome, personagem e código.");
+      const t = engine.token();
+      const v = await store.withRoom(b.code, (r) => {
+        engine.tick(r);
+        engine.joinRoom(r, b.name!, b.mascot!, t);
+        return engine.view(r, t);
+      });
+      return response({ token: t, code: b.code, view: v }, 201);
+    }
+    const t = secret(req);
+    await store.rateLimit("action:" + engine.hash(t), 100, 60000);
+    if (!b.code) throw new engine.GameError("Código obrigatório.");
+    const v = await store.withRoom(b.code, (r) => {
+      const id = engine.identity(r, t);
+      engine.tick(r);
+      if (["roll", "answer"].includes(b.action) && b.round !== r.round)
+        throw new engine.GameError("A rodada mudou. Atualize sua tela.", 409);
+      if (b.action === "chat") {
+        if (!b.message) throw new engine.GameError("Digite uma mensagem.");
+        engine.chat(r, id.player, b.message);
+      } else if (
+        ["start", "next", "finish", "mute", "kick"].includes(b.action)
+      ) {
+        if (!id.isHost)
+          throw new engine.GameError(
+            "Somente o professor pode fazer isso.",
+            403,
+          );
+        engine.hostAction(r, b.action, b.playerId);
+      } else {
+        if (!id.player)
+          throw new engine.GameError(
+            "O professor acompanha a partida; entre em outra janela para jogar.",
+          );
+        if (b.action === "roll") engine.roll(r, id.player);
+        if (b.action === "answer") {
+          if (!b.answer) throw new engine.GameError("Responda ao desafio.");
+          engine.answer(r, id.player, b.answer);
+        }
+      }
+      return engine.view(r, t);
+    });
+    return response(v);
+  } catch (e) {
+    return fail(e);
+  }
+}

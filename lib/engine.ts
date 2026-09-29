@@ -1,0 +1,431 @@
+import {
+  createHash,
+  randomBytes,
+  randomInt,
+  timingSafeEqual,
+} from "node:crypto";
+import { CHALLENGES } from "./challenges";
+import {
+  GameView,
+  Room,
+  Settings,
+  Player,
+  ChallengeKind,
+  TOPICS,
+  Topic,
+} from "./types";
+export class GameError extends Error {
+  constructor(
+    message: string,
+    public status = 400,
+  ) {
+    super(message);
+  }
+}
+export const token = () => randomBytes(32).toString("hex");
+export const hash = (s: string) => createHash("sha256").update(s).digest("hex");
+export const sameSecret = (a: string, b: string) =>
+  timingSafeEqual(Buffer.from(hash(a)), Buffer.from(hash(b)));
+const pick = <T>(a: T[]) => a[randomInt(a.length)];
+export function shuffle<T>(a: T[]): T[] {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+export function createRoom(
+  name: string,
+  settings: Settings,
+  hostToken: string,
+): Room {
+  return {
+    code: randomBytes(4).toString("hex").toUpperCase(),
+    name,
+    hostHash: hash(hostToken),
+    settings,
+    phase: "lobby",
+    round: 0,
+    deadline: 0,
+    created: Date.now(),
+    expires: Date.now() + 24 * 3600_000,
+    players: [],
+    messages: [],
+    winnerIds: [],
+    version: 0,
+  };
+}
+export function system(r: Room, text: string) {
+  r.messages.push({
+    id: randomBytes(6).toString("hex"),
+    playerId: "system",
+    name: "Central COMETA",
+    text,
+    at: Date.now(),
+    system: true,
+  });
+  r.messages = r.messages.slice(-100);
+}
+export function joinRoom(
+  r: Room,
+  name: string,
+  mascot: number,
+  secret: string,
+) {
+  if (r.phase !== "lobby")
+    throw new GameError(
+      "A partida já começou. Entre em uma sala que ainda esteja no saguão.",
+    );
+  if (r.players.filter((p) => !p.kicked).length >= r.settings.capacity)
+    throw new GameError("A sala está cheia.");
+  if (
+    r.players.some(
+      (p) => !p.kicked && p.name.toLowerCase() === name.toLowerCase(),
+    )
+  )
+    throw new GameError(
+      "Este nome já está na sala. Use outro nome ou seu sobrenome.",
+    );
+  const p: Player = {
+    id: randomBytes(8).toString("hex"),
+    tokenHash: hash(secret),
+    name,
+    mascot,
+    route: 0,
+    position: 0,
+    badges: [],
+    correct: 0,
+    attempts: 0,
+    seen: [],
+    phase: "roll",
+    lastSeen: Date.now(),
+    muted: false,
+    kicked: false,
+    lastChat: 0,
+    stats: {},
+  };
+  r.players.push(p);
+  system(r, `${name} entrou na missão.`);
+  return p;
+}
+export function identity(r: Room, secret: string) {
+  const h = hash(secret);
+  if (h === r.hostHash) return { isHost: true, player: undefined };
+  const player = r.players.find((p) => p.tokenHash === h && !p.kicked);
+  if (!player) throw new GameError("Sua sessão não é válida nesta sala.", 403);
+  return { isHost: false, player };
+}
+const active = (r: Room) => r.players.filter((p) => !p.kicked);
+function compare(a: Player, b: Player) {
+  return (
+    a.badges.length - b.badges.length ||
+    a.position - b.position ||
+    a.correct - b.correct
+  );
+}
+function finish(r: Room, reason: string, winners?: string[]) {
+  r.phase = "finished";
+  r.deadline = 0;
+  r.finishReason = reason;
+  const a = active(r);
+  const best = [...a].sort((x, y) => compare(y, x))[0];
+  r.winnerIds =
+    winners ?? a.filter((p) => best && compare(p, best) === 0).map((p) => p.id);
+  system(r, `Missão encerrada. ${reason}`);
+}
+function newRound(r: Room) {
+  r.phase = "playing";
+  r.round++;
+  r.deadline = Date.now() + r.settings.roundSeconds * 1000;
+  for (const p of active(r)) {
+    p.phase = "roll";
+    p.assignment = undefined;
+    p.lastRoll = undefined;
+    p.lastEffect = undefined;
+  }
+  system(r, `Rodada ${r.round}: todos podem lançar o dado.`);
+}
+export function start(r: Room) {
+  if (r.phase !== "lobby") throw new GameError("A partida já foi iniciada.");
+  const a = active(r);
+  if (!a.length) throw new GameError("Aguarde ao menos um aluno entrar.");
+  const routes = shuffle([0, 1, 2]);
+  shuffle(a).forEach((p, i) => {
+    p.route = routes[i % 3];
+  });
+  system(
+    r,
+    "Rotas iniciais sorteadas de forma equilibrada. Colete as insígnias e volte à base!",
+  );
+  newRound(r);
+}
+export function tile(
+  position: number,
+): "base" | "event" | "portal" | "mini" | "card" {
+  if (position === 0 || position >= 30) return "base";
+  if ([4, 10, 16, 24].includes(position)) return "event";
+  if ([8, 20, 27].includes(position)) return "portal";
+  if (position % 3 === 0) return "mini";
+  return "card";
+}
+function move(r: Room, p: Player, delta: number) {
+  p.position = Math.min(30, Math.max(0, p.position + delta));
+  if (p.position === 30 && p.badges.length < r.settings.topics.length) {
+    p.position = 26;
+    p.lastEffect =
+      "Faltam insígnias. Volte à estação 26 para continuar estudando.";
+  }
+}
+function assign(r: Room, p: Player, mini: boolean) {
+  const missing = r.settings.topics.filter((t) => !p.badges.includes(t));
+  const topic = missing.length
+    ? missing[(r.round - 1) % missing.length]
+    : r.settings.topics[(r.round - 1) % r.settings.topics.length];
+  const kinds: ChallengeKind[] = mini ? ["order", "match", "debug"] : ["quiz"];
+  let pool = CHALLENGES.filter(
+    (q) => q.topic === topic && kinds.includes(q.kind),
+  );
+  const fresh = pool.filter((q) => !p.seen.includes(q.id));
+  if (fresh.length) pool = fresh;
+  const original = pick(pool);
+  const indexes = shuffle(original.options.map((_, i) => i));
+  const q = {
+    ...original,
+    options: indexes.map((i) => original.options[i]),
+    answer: original.answer.map((i) => indexes.indexOf(i)),
+  };
+  p.seen.push(q.id);
+  p.seen = p.seen.slice(-80);
+  p.assignment = { challenge: q, answered: false };
+  p.phase = "challenge";
+}
+export function roll(r: Room, p: Player) {
+  if (r.phase !== "playing" || p.phase !== "roll")
+    throw new GameError("Você já lançou o dado nesta rodada.");
+  p.lastRoll = randomInt(1, 7);
+  move(r, p, p.lastRoll);
+  p.lastEffect = `Dado: ${p.lastRoll}.`;
+  const kind = tile(p.position);
+  if (kind === "event") {
+    const delta = pick([-2, -1, 1, 2]);
+    move(r, p, delta);
+    p.lastEffect =
+      delta > 0
+        ? `Vento solar! Avance ${delta} casa(s).`
+        : `Meteoro! Volte ${Math.abs(delta)} casa(s).`;
+    p.phase = "done";
+  } else if (kind === "portal") {
+    p.route = (p.route + pick([1, 2])) % 3;
+    p.lastEffect = "Portal: você mudou de rota. Resolva a carta para seguir.";
+    assign(r, p, false);
+  } else if (kind === "base" && p.position === 30) {
+    p.phase = "done";
+    p.lastEffect = "Retornou à base com todas as insígnias!";
+  } else assign(r, p, kind === "mini");
+  settle(r);
+}
+export function answer(r: Room, p: Player, response: number[]) {
+  if (
+    r.phase !== "playing" ||
+    p.phase !== "challenge" ||
+    !p.assignment ||
+    p.assignment.answered
+  )
+    throw new GameError("Este desafio não está mais disponível.");
+  const a = p.assignment,
+    q = a.challenge;
+  const expected =
+    q.kind === "order"
+      ? q.options.length
+      : q.kind === "match"
+        ? q.labels!.length
+        : 1;
+  if (
+    response.length !== expected ||
+    response.some(
+      (i) => !Number.isInteger(i) || i < 0 || i >= q.options.length,
+    ) ||
+    ((q.kind === "order" || q.kind === "match") &&
+      new Set(response).size !== response.length)
+  )
+    throw new GameError("Complete o desafio antes de confirmar.");
+  a.response = response;
+  applyResult(
+    r,
+    p,
+    response.every((v, i) => v === q.answer[i]),
+  );
+  settle(r);
+}
+function applyResult(r: Room, p: Player, correct: boolean) {
+  const a = p.assignment!;
+  a.answered = true;
+  a.correct = correct;
+  p.attempts++;
+  p.stats[a.challenge.topic] ??= { correct: 0, attempts: 0 };
+  p.stats[a.challenge.topic]!.attempts++;
+  if (correct) {
+    p.correct++;
+    p.stats[a.challenge.topic]!.correct++;
+    if (!p.badges.includes(a.challenge.topic)) p.badges.push(a.challenge.topic);
+  }
+  const s = r.settings;
+  a.delta = correct
+    ? randomInt(s.winMin, s.winMax + 1)
+    : -randomInt(s.loseMin, s.loseMax + 1);
+  move(r, p, a.delta);
+  p.lastEffect = correct
+    ? `Acertou! Avance ${a.delta} casa(s).`
+    : `Revise a explicação. Volte ${-a.delta} casa(s).`;
+  p.phase = "done";
+}
+function settle(r: Room) {
+  if (r.phase !== "playing" || active(r).some((p) => p.phase !== "done"))
+    return;
+  r.phase = "review";
+  r.deadline = Date.now() + 9000;
+  system(r, "Rodada concluída. Confira as explicações e o tabuleiro.");
+}
+export function tick(r: Room) {
+  if (r.expires < Date.now())
+    throw new GameError("Esta sala expirou após 24 horas.", 410);
+  if (r.phase === "playing" && Date.now() >= r.deadline) {
+    for (const p of active(r)) {
+      if (p.phase === "challenge" && p.assignment) applyResult(r, p, false);
+      else if (p.phase === "roll") {
+        p.phase = "done";
+        p.lastEffect = "Não lançou nesta rodada. Sua posição foi mantida.";
+      }
+    }
+    settle(r);
+  }
+  if (r.phase === "review" && Date.now() >= r.deadline) nextRound(r);
+}
+export function nextRound(r: Room) {
+  if (r.phase !== "review")
+    throw new GameError("A rodada ainda está em andamento.");
+  const winners = active(r)
+    .filter(
+      (p) => p.position >= 30 && p.badges.length >= r.settings.topics.length,
+    )
+    .map((p) => p.id);
+  if (winners.length)
+    finish(r, "Retorno à base com todas as insígnias.", winners);
+  else if (r.round >= r.settings.maxRounds)
+    finish(
+      r,
+      "Limite de rodadas atingido. Classificação por insígnias, posição e acertos.",
+    );
+  else if (!active(r).length) finish(r, "Não há mais participantes.");
+  else newRound(r);
+}
+export function hostAction(r: Room, action: string, playerId?: string) {
+  if (action === "start") start(r);
+  else if (action === "next") nextRound(r);
+  else if (action === "finish") {
+    if (r.phase === "finished") return;
+    finish(r, "Encerrada pelo professor.");
+  } else {
+    const p = r.players.find((p) => p.id === playerId && !p.kicked);
+    if (!p) throw new GameError("Participante não encontrado.");
+    if (action === "mute") {
+      p.muted = !p.muted;
+      system(
+        r,
+        `${p.name}: chat ${p.muted ? "silenciado" : "liberado"} pelo professor.`,
+      );
+    }
+    if (action === "kick") {
+      p.kicked = true;
+      system(r, `${p.name} foi removido da sala.`);
+      settle(r);
+    }
+  }
+}
+export function chat(r: Room, p: Player | undefined, text: string) {
+  if (p?.muted)
+    throw new GameError("Seu chat foi silenciado pelo professor.", 403);
+  if (p && Date.now() - p.lastChat < 1800)
+    throw new GameError(
+      "Aguarde um instante antes de enviar outra mensagem.",
+      429,
+    );
+  if (p) p.lastChat = Date.now();
+  r.messages.push({
+    id: randomBytes(8).toString("hex"),
+    playerId: p?.id ?? "host",
+    name: p?.name ?? "Professor(a)",
+    text,
+    at: Date.now(),
+  });
+  r.messages = r.messages.slice(-100);
+}
+export function view(r: Room, secret: string): GameView {
+  const { isHost, player } = identity(r, secret);
+  if (player) player.lastSeen = Date.now();
+  const players = active(r).map((p) => ({
+    id: p.id,
+    name: p.name,
+    mascot: p.mascot,
+    route: p.route,
+    position: p.position,
+    badges: p.badges,
+    correct: p.correct,
+    attempts: p.attempts,
+    phase: p.phase,
+    lastRoll: p.lastRoll,
+    lastEffect: p.lastEffect,
+    muted: p.muted,
+    online: Date.now() - p.lastSeen < 20000,
+  }));
+  const a = player?.assignment;
+  const q = a?.challenge;
+  return {
+    code: r.code,
+    name: r.name,
+    settings: r.settings,
+    phase: r.phase,
+    round: r.round,
+    deadline: r.deadline,
+    serverTime: Date.now(),
+    expires: r.expires,
+    players,
+    messages: r.messages,
+    winnerIds: r.winnerIds,
+    finishReason: r.finishReason,
+    isHost,
+    me: players.find((p) => p.id === player?.id),
+    challenge:
+      q && !a?.answered
+        ? {
+            id: q.id,
+            topic: q.topic,
+            kind: q.kind,
+            title: q.title,
+            prompt: q.prompt,
+            options: q.options,
+            labels: q.labels,
+            code: q.code,
+          }
+        : undefined,
+    feedback: a?.answered
+      ? {
+          correct: !!a.correct,
+          delta: a.delta ?? 0,
+          explanation: q!.explanation,
+          answer: q!.answer.map((i) => q!.options[i]),
+        }
+      : undefined,
+    report: isHost
+      ? r.players
+          .filter((p) => !p.kicked)
+          .map((p) => ({
+            name: p.name,
+            stats: p.stats,
+            correct: p.correct,
+            attempts: p.attempts,
+          }))
+      : undefined,
+  };
+}

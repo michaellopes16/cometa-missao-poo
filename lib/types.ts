@@ -1,0 +1,130 @@
+export const TOPICS = {
+  fundamentos: "Classes e objetos",
+  encapsulamento: "Encapsulamento",
+  construtores: "Construtores",
+  relacoes: "Agregação e composição",
+  heranca: "Herança e polimorfismo",
+} as const;
+export type Topic = keyof typeof TOPICS;
+export const MASCOTS = ["Astro", "Pulsar", "Zênite", "Byte", "Terra"] as const;
+export const ROUTES = ["Órbita Cristal", "Vale Lunar", "Rota Aurora"];
+export type ChallengeKind = "quiz" | "order" | "match" | "debug";
+export type Challenge = {
+  id: string;
+  topic: Topic;
+  kind: ChallengeKind;
+  title: string;
+  prompt: string;
+  code?: string;
+  options: string[];
+  labels?: string[];
+  answer: number[];
+  explanation: string;
+};
+export type PublicChallenge = Omit<Challenge, "answer" | "explanation">;
+export type Settings = {
+  topics: Topic[];
+  roundSeconds: number;
+  maxRounds: number;
+  winMin: number;
+  winMax: number;
+  loseMin: number;
+  loseMax: number;
+  capacity: number;
+};
+export type Assignment = {
+  challenge: Challenge;
+  answered: boolean;
+  correct?: boolean;
+  delta?: number;
+  response?: number[];
+};
+export type Player = {
+  id: string;
+  tokenHash: string;
+  name: string;
+  mascot: number;
+  route: number;
+  position: number;
+  badges: Topic[];
+  correct: number;
+  attempts: number;
+  seen: string[];
+  phase: "roll" | "challenge" | "done";
+  assignment?: Assignment;
+  lastRoll?: number;
+  lastEffect?: string;
+  lastSeen: number;
+  muted: boolean;
+  kicked: boolean;
+  lastChat: number;
+  stats: Partial<Record<Topic, { correct: number; attempts: number }>>;
+};
+export type Chat = {
+  id: string;
+  playerId: string;
+  name: string;
+  text: string;
+  at: number;
+  system?: boolean;
+};
+export type Room = {
+  code: string;
+  name: string;
+  hostHash: string;
+  settings: Settings;
+  phase: "lobby" | "playing" | "review" | "finished";
+  round: number;
+  deadline: number;
+  created: number;
+  expires: number;
+  players: Player[];
+  messages: Chat[];
+  winnerIds: string[];
+  finishReason?: string;
+  version: number;
+};
+export type PublicPlayer = Pick<
+  Player,
+  | "id"
+  | "name"
+  | "mascot"
+  | "route"
+  | "position"
+  | "badges"
+  | "correct"
+  | "attempts"
+  | "phase"
+  | "lastRoll"
+  | "lastEffect"
+  | "muted"
+> & { online: boolean };
+export type GameView = {
+  code: string;
+  name: string;
+  settings: Settings;
+  phase: Room["phase"];
+  round: number;
+  deadline: number;
+  serverTime: number;
+  expires: number;
+  players: PublicPlayer[];
+  messages: Chat[];
+  winnerIds: string[];
+  finishReason?: string;
+  isHost: boolean;
+  me?: PublicPlayer;
+  challenge?: PublicChallenge;
+  feedback?: {
+    correct: boolean;
+    delta: number;
+    explanation: string;
+    answer: string[];
+  };
+  report?: {
+    name: string;
+    stats: Player["stats"];
+    correct: number;
+    attempts: number;
+  }[];
+};
