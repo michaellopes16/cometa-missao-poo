@@ -689,7 +689,7 @@ export default function Game() {
                     <div className={`physical-die die-${game.me.lastRoll}`} aria-label={`Dado: ${game.me.lastRoll}`}>
                       {Array.from({length:9}, (_, i)=><i key={i} className={({1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]} as Record<number,number[]>)[game.me!.lastRoll!].includes(i)?"pip":""}/>) }
                     </div>
-                    <div><span>RESULTADO DO DADO</span><strong>Você tirou {game.me.lastRoll}</strong><p>{game.me.pendingMove ? `Destino: casa ${game.me.pendingMove.position} · ${ROUTES[game.me.pendingMove.route]}` : `Casa atual: ${game.me.position} · ${ROUTES[game.me.route]}`}</p></div>
+                    <div><span>RESULTADO DO DADO</span><strong>Você tirou {game.me.lastRoll}</strong><p>{game.me.pendingMove ? `${game.feedback ? "Movimento da resposta" : "Destino do dado"}: casa ${game.me.pendingMove.position} · ${ROUTES[game.me.pendingMove.route]}` : `Casa atual: ${game.me.position} · ${ROUTES[game.me.route]}`}</p></div>
                   </div>
                 )}
                 {game.feedback&&<AnswerFeedback key={`${game.round}-${game.feedback.challengeId??"legacy"}`} game={game}/>}
