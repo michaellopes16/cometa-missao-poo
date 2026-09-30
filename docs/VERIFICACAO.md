@@ -1,12 +1,23 @@
 # Verificação da BETA 1.6.0-beta.1 · Missão COMETA
 
-Verificação local em 30/09/2026.
+Verificação local e da publicação em 30/09/2026.
+
+Publicação de produção: https://cometa-missao-poo.vercel.app/.
+Estado READY: dpl_DShFNEbxCsrh3JNUkrQjY7MWLSmo, commit c568993ecd3c45f95625851354abdb7528949fc8.
 
 51 testes passaram, incluindo oito cenários de resultado: erro comum e resultado após confirmar a casa, erro em estação com recuo configurado em zero, mudança de rota na mesma casa, avanço limitado à chegada, acerto com insígnia, retorno por estação pendente após acerto, erro sem deslocamento e prazo esgotado. Typecheck e build local passaram.
 
 A resposta registra origem, destino e rotas reais, sem alterar regras de avanço, recuo ou insígnias. O painel informa acerto, erro ou ausência de resposta no prazo, recebe foco uma vez ao responder e respeita a preferência de movimento reduzido. O resultado permanece visível durante e após a confirmação do movimento, até a próxima rodada ou carta.
 
 Nome Missão COMETA no cabeçalho, deck, rodapé, conta do professor e metadados; páginas iniciais apresentam diferentes disciplinas e sinalizam BETA. Contas, salas, banco e endereço de publicação são preservados.
+
+O teste de 40 alunos passou localmente e na publicação BETA: oito arenas, turnos exclusivos, concorrência, isolamento e metadados de movimento real antes e depois de confirmar a casa. A última alteração posterior nesse teste apenas distingue o texto “Movimento da resposta” do destino do dado.
+
+O GitHub confirmou testes e build para o código final, execução 36666682823. A consulta dos registros da implantação final, nos 15 minutos da verificação, não encontrou respostas HTTP 5xx.
+
+No navegador, uma sala fictícia de Matemática confirmou o erro com “Que pena, você errou!” e “Você vai precisar voltar 2 casas até o acesso da estação”, com explicação, destino e instrução do atalho. A recarga da página preservou o jogo e o retorno à estação funcionou. Evidência: [resultado de erro](beta-resultado-erro-20260930.jpg).
+
+Após voltar por atalho e responder corretamente, o painel verde mostrou “Muito bem, você acertou!”, “Você vai avançar 1 casa” e a insígnia conquistada, mantendo resultado e recompensa identificados. Evidência: [resultado de acerto](beta-resultado-acerto-20260930.jpg).
 
 ## Verificações anteriores preservadas
 
