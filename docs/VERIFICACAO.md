@@ -6,7 +6,17 @@ Verificação em 30/09/2026. As 111 questões iniciais (86 POO e 25 Web) têm t�
 
 A integração local de 40 alunos/oito arenas, contas e bancos persistentes passou, assim como a API nos quatro idiomas e a visão autorizada do banco legado com traduções. O build gerou 18 arquivos JavaScript para o navegador; a amostragem de três explicações exclusivas do catálogo de questões não encontrou essas explicações nos arquivos públicos.
 
-O catálogo de conteúdo é importado somente no servidor. A seleção de versões do painel do professor utiliza os dados já autorizados da API. Questões inéditas exigem versões cadastradas; nenhuma tradução de texto arbitrário foi anunciada como disponível. A publicação ainda depende da autenticação Vercel pendente da versão anterior.
+O catálogo de conteúdo é importado somente no servidor. A seleção de versões do painel do professor utiliza os dados já autorizados da API. Questões inéditas exigem versões cadastradas; nenhuma tradução de texto arbitrário foi anunciada como disponível.
+
+## Publicação confirmada em 30/09/2026
+
+- GitHub: commit `14bc4bd6a4af3362aad855c9f03c205e16aaa446`; [CI 36789507471](https://github.com/michaellopes16/cometa-missao-poo/actions/runs/36789507471) concluída com sucesso.
+- Vercel: `dpl_BpwVZusKS114tKRuQHeSdYcCZvMq`, estado `READY`, alvo `production`, origem `git`, commit `14bc4bd6a4af3362aad855c9f03c205e16aaa446`. Alias de produção confirmado: https://cometa-missao-poo.vercel.app/.
+- O painel conectou o repositório GitHub já autorizado ao projeto existente; `main` agora é a branch de produção. O bloqueio da autorização da CLI foi resolvido para esta publicação usando o fluxo de deploy por Git do próprio painel.
+- As três suítes de integração passaram no endereço de produção: 40 alunos em oito arenas, contas/bancos de disciplinas persistentes e API em quatro idiomas. A troca de idioma preserva carta, posição e turno; explicação e gabarito permanecem privados antes da resposta; o banco legado de 86 questões recebe as três traduções completas na visão autorizada do professor.
+- Navegador: página inicial em português, inglês, espanhol e italiano; preferência italiana preservada após recarregar e ao abrir a página do professor. As mensagens de erro observadas no console pertenciam à extensão do navegador, não à aplicação.
+
+![Interface italiana da BETA 1.7.1 no endereço de produção.](figures/beta-1.7.1-publicada.jpg)
 
 ## Verificação anterior preservada
 

@@ -150,6 +150,8 @@ Os caminhos adicionais são Corredor Nebulosa, Circuito Solar e Trilha Cometa. A
 
 Endereço de produção: **https://cometa-missao-poo.vercel.app**. Projeto Vercel: `cometa-missao-poo`, equipe `mlb-9659s-projects`. PostgreSQL Neon gratuito em São Paulo; `DATABASE_URL` e `TEACHER_KEY` configuradas em Production e Preview. A chave é a mesma fornecida no arquivo local e não faz parte deste ZIP.
 
+Em 30/09/2026, o repositório `michaellopes16/cometa-missao-poo` foi conectado ao projeto existente. A branch `main` publica em produção. A BETA 1.7.1, com as 111 questões iniciais em quatro idiomas, foi publicada a partir do commit `14bc4bd6a4af3362aad855c9f03c205e16aaa446`. Execute os testes e revise as alterações antes de enviá-las para `main`.
+
 Para associar uma nova cópia ao projeto existente e atualizar o mesmo endereço:
 
 ```sh
