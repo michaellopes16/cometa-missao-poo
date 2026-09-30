@@ -1,16 +1,28 @@
 # Verificação da versão 1.5.0
 
-Verificação local em 30/09/2026.
+Publicação de produção em 30/09/2026: https://cometa-missao-poo.vercel.app
+Estado READY: dpl_D6RhRg1CkYvYBjfV3QDqLjTpMMQ8.
+Next.js 16.3.6, Node.js 24, PostgreSQL Neon e funções em São Paulo (gru1).
+
+Verificação local e da publicação em 30/09/2026.
 
 43 testes de regras, validação, estações, arenas, bancos e autenticação passaram. Typecheck e build de produção local passaram.
 
-O teste de contas passou no servidor local: cadastro com chave institucional, rejeição de cadastro não autorizado, login, cookie HttpOnly/SameSite, logout, recuperação com rotação do código e revogação de sessões, isolamento entre dois professores, biblioteca inicial POO (86) e Web (25), CRUD com revisão, importação de Matemática, reutilização em outra turma, cópia automática das edições em sala e vínculo de uma sala anterior com a sessão original do dono. As credenciais fictícias não acompanham o código.
+O teste de contas passou no servidor local e na publicação com PostgreSQL: cadastro com chave institucional, rejeição de cadastro não autorizado, login, cookie HttpOnly/SameSite, logout, recuperação com rotação do código e revogação de sessões, isolamento entre dois professores, biblioteca inicial POO (86) e Web (25), CRUD com revisão, importação de Matemática, reutilização em outra turma, cópia automática das edições em sala e vínculo de uma sala anterior com a sessão original do dono. As credenciais fictícias não acompanham o código.
 
-O teste de 40 alunos passou: oito arenas, turno exclusivo, ações desatualizadas, respostas concorrentes, isolamento de chat, moderação, banco exclusivo do dono e relatório por arena.
+O teste de 40 alunos passou no servidor local e na publicação: oito arenas, turno exclusivo, ações desatualizadas, respostas concorrentes, isolamento de chat, moderação, banco exclusivo do dono e relatório por arena.
 
 O botão de exclusão recebeu texto rosa claro, fundo escuro e borda visível. A biblioteca não acompanha a expiração de 24 horas das salas. Questões copiadas para uma sala não mudam quando a disciplina é editada. A autorização e persistência são verificadas pela API; não foi digitada automaticamente uma chave institucional no navegador.
 
 A migração acrescenta a tabela cometa_teachers e seu índice de sessões, sem excluir ou recriar tabelas existentes. As edições simultâneas de uma disciplina usam revisão, e gravações de conta/sala no PostgreSQL usam transações e bloqueio de linha.
+
+## Navegador e registros da nova publicação
+
+A central /professor carregou no navegador com Entrar, Criar conta e Recuperar, campos de e-mail e senha e controles legíveis. A prévia está em [cometa-professor-v1-5-20260930.jpg](cometa-professor-v1-5-20260930.jpg). As operações autenticadas e a persistência foram verificadas pela API com contas fictícias; não foi criada automaticamente uma conta de professor na interface.
+
+A consulta de registros desta implantação durante os testes não encontrou respostas HTTP 5xx. As mensagens amostradas classificadas como erro pela plataforma eram avisos do driver pg sobre nomenclatura de sslmode em requisições HTTP 200. A validação estrita do certificado foi mantida.
+
+O GitHub confirmou sucesso de testes e build para o commit a676502e7a852af87b45b67b1f197d3e89eedfc4, execução 36660311932.
 
 ## Verificação anterior preservada
 
