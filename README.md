@@ -1,6 +1,6 @@
-# COMETA · Missão POO
+# Missão COMETA · BETA
 
-Jogo educativo de tabuleiro e cartas para turmas de programação orientada a objetos, com temática espacial, personagens COMETA e desafios em Java. Inclui um código de turma, até oito arenas independentes, fila de turnos, chat moderado e painel do professor. O banco pode ser adaptado a outras disciplinas.
+Jogo educativo de tabuleiro e cartas para diferentes disciplinas, com temática espacial e personagens COMETA. Inclui bancos iniciais de POO e Programação Web e permite preparar outros conteúdos. Inclui um código de turma, até oito arenas independentes, fila de turnos, chat moderado e painel do professor. O banco pode ser adaptado a outras disciplinas.
 
 ## Jogar
 
@@ -13,7 +13,7 @@ Jogo educativo de tabuleiro e cartas para turmas de programação orientada a ob
 
 Cada turno tem de 30 a 300 segundos e seu relógio começa quando o jogador é ativado. Quem não lança mantém sua posição; uma carta não puxada ou um desafio não respondido conta como erro. Ao esgotar o tempo, movimentos pendentes são resolvidos automaticamente para a fila não travar. Após os cinco turnos há 5 segundos de revisão entre rodadas, que o professor pode antecipar. Deslocamentos extras não ativam outra casa na mesma rodada. O relatório CSV separa acertos e tentativas por tema; a posição no tabuleiro não é uma nota pedagógica.
 
-Conteúdos: classes e objetos, encapsulamento, construtores, agregação/composição e herança/polimorfismo (opcional). As explicações aparecem após a resposta. O jogo não executa código Java enviado por alunos.
+Banco inicial de POO: classes e objetos, encapsulamento, construtores, agregação/composição e herança/polimorfismo (opcional). As explicações aparecem após a resposta. O jogo não executa código Java enviado por alunos.
 
 ## Executar localmente
 
@@ -174,3 +174,7 @@ Os bancos pertencem à conta e ficam no PostgreSQL sem o prazo das partidas. Ao 
 Um professor não acessa bancos ou salas de outra conta. Os alunos continuam entrando por código. A atualização não recria o banco nem apaga salas existentes. Uma edição da disciplina em outra aba provoca aviso de versão, evitando sobrescrever alterações silenciosamente.
 
 O botão de excluir questões tem fundo escuro, texto rosa claro e borda visível.
+
+## BETA 1.6.0-beta.1 · Missão COMETA
+
+O nome e as páginas iniciais apresentam o jogo como Missão COMETA, para diferentes disciplinas. O painel de resultado mostra explicitamente acerto, erro ou tempo esgotado, o movimento real e o destino. Retornos às estações e desvios de rota têm suas próprias instruções. O resultado fica destacado antes dos controles de movimento, recebe foco após a resposta e continua visível após confirmar a casa. O deslocamento informado considera os limites do tabuleiro e as regras das estações; uma troca de rota na mesma casa não aparece como um recuo.

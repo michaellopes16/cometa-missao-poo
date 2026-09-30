@@ -33,6 +33,13 @@ export type Settings = {
   loseMax: number;
   capacity: number;
 };
+export type AnswerMovement = {
+  from: number;
+  to: number;
+  fromRoute: number;
+  toRoute: number;
+  kind: "advance" | "retreat" | "stay" | "station-return" | "route-change";
+};
 export type Assignment = {
   challenge: Challenge;
   answered: boolean;
@@ -41,6 +48,8 @@ export type Assignment = {
   response?: number[];
   reward?: Topic;
   badgeEarned?: Topic;
+  movement?: AnswerMovement;
+  timedOut?: boolean;
 };
 export type PendingMove = {
   position: number;
@@ -166,8 +175,11 @@ export type GameView = {
   challenge?: PublicChallenge;
   stationReward?: Topic;
   feedback?: {
+    challengeId?: string;
     correct: boolean;
     delta: number;
+    movement?: AnswerMovement;
+    timedOut?: boolean;
     explanation: string;
     answer: string[];
     badgeEarned?: Topic;

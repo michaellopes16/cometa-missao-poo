@@ -39,9 +39,11 @@ for(const s of current){let v=(await read(code,s.data.token)).data;
  if(v.me.phase==="deck"){assert(!v.challenge);const drawn=await play(s,"draw");assert.equal(drawn.status,200);v=drawn.data;const q=v.challenge;assert(q&&!q.answer&&!q.explanation);challengeCount++;
   const answer=q.kind==="order"?q.options.map((_,i)=>i):q.kind==="match"?q.labels.map((_,i)=>i):[0];
   const race=await Promise.all([play(s,"answer",{answer}),play(s,"answer",{answer})]);assert.deepEqual(race.map(r=>r.status).sort(),[200,400]);v=race.find(r=>r.status===200).data;
+  assert.equal(typeof v.feedback.correct,"boolean");assert(v.feedback.movement);const movement=v.feedback.movement;
+  assert.equal(v.feedback.delta,movement.to-movement.from);assert.equal(v.me.pendingMove.position,movement.to);assert.equal(v.me.pendingMove.route,movement.toRoute);
   while(v.me.pendingMove){const m=v.me.pendingMove;const p=await play(s,"place",{position:m.position,route:m.route});assert.equal(p.status,200);v=p.data;}
  }
- assert.equal(v.me.phase,"done");const observed=(await read(code,token,"&arena="+v.arenaId)).data;assert.equal(observed.turn.playerId,observed.turn.order[1]);
+ assert.equal(v.me.phase,"done");if(v.feedback){assert(v.feedback.movement);assert.equal(v.me.position,v.feedback.movement.to);}const observed=(await read(code,token,"&arena="+v.arenaId)).data;assert.equal(observed.turn.playerId,observed.turn.order[1]);
 }
 assert(challengeCount>0);
 const msg="Mensagem exclusiva da arena "+fv.arenaId;

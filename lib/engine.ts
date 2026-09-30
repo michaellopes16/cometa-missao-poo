@@ -326,6 +326,7 @@ export function answer(r: Room, p: Player, response: number[]) {
 }
 function applyResult(r: Room, p: Player, correct: boolean) {
   const a = p.assignment!;
+  const from = p.position, fromRoute = p.route;
   a.answered = true;
   a.correct = correct;
   p.attempts++;
@@ -345,20 +346,25 @@ function applyResult(r: Room, p: Player, correct: boolean) {
     ? randomInt(s.winMin, s.winMax + 1)
     : -randomInt(s.loseMin, s.loseMax + 1);
   const reason = correct
-    ? `${a.badgeEarned ? `Insígnia conquistada: ${gameStations(r).find(s=>s.topic===a.badgeEarned)!.badge}! ` : ""}Acertou! Avance ${a.delta} casa(s).`
-    : `Revise a explicação. Volte ${-a.delta} casa(s).`;
+    ? `${a.badgeEarned ? `Insígnia conquistada: ${gameStations(r).find(s=>s.topic===a.badgeEarned)!.badge}! ` : ""}Você acertou a questão. Confirme o avanço destacado no tabuleiro.`
+    : `${a.timedOut ? "O tempo terminou sem uma resposta." : "Que pena, você errou a questão."} Confirme o movimento destacado no tabuleiro.`;
   if(!correct && a.reward && !p.badges.includes(a.reward)) {
     const station=gameStations(r).find(s=>s.topic===a.reward)!;
     p.blockedStation=a.reward;
-    const message=`Insígnia pendente: ${station.badge}. Recue ao acesso da estação. Na próxima rodada, use Voltar por atalho na coleção; a passagem fica bloqueada até acertar.`;
+    const message=`${a.timedOut?"O tempo terminou sem uma resposta.":"Que pena, você errou a carta da estação."} Insígnia pendente: ${station.badge}. Recue ao acesso da estação. Na sua próxima vez, use Voltar por atalho na coleção; a passagem fica bloqueada até acertar.`;
     p.pendingMove={position:station.houses[0]-1,route:p.route,reason:message,after:"done",shortcut:true};
     p.phase="move";p.lastEffect=message;
   } else if(!correct && JUNCTIONS.includes(p.position)) {
     const route=(p.route+1)%3;
-    const message=`Erro no entroncamento: desvio obrigatório para ${ROUTES[route]}. O próximo trecho tem outros obstáculos e desafios.`;
+    const message=`${a.timedOut?"O tempo terminou sem uma resposta.":"Que pena, você errou no entroncamento."} Mude para ${ROUTES[route]} na mesma casa. O próximo trecho tem outros obstáculos e desafios.`;
     p.pendingMove={position:p.position,route,reason:message,after:"done",shortcut:true};
     p.phase="move";p.lastEffect=message;
   } else requestMove(r, p, a.delta, reason, "done");
+  const to = p.pendingMove?.position ?? from, toRoute = p.pendingMove?.route ?? fromRoute;
+  const kind = toRoute !== fromRoute ? "route-change"
+    : p.blockedStation && !p.badges.includes(p.blockedStation) ? "station-return"
+    : to > from ? "advance" : to < from ? "retreat" : "stay";
+  a.movement = {from,to,fromRoute,toRoute,kind};
 }
 function settle(r:Room,p:Player){
  const a=getArena(r,p.arenaId);
@@ -373,7 +379,7 @@ function timeoutTurn(r:Room,a:Arena){
  // Resolve only this arena's current player. Other arenas and waiting players are untouched.
  for(let i=0;p.pendingMove&&a.order[a.cursor]===p.id&&i<3;i++){const m=p.pendingMove;place(r,p,m.position,m.route);}
  if(a.order[a.cursor]!==p.id||a.phase!=="playing")return;
- if((p.phase==="challenge"||p.phase==="deck")&&p.assignment){applyResult(r,p,false);const m=p.pendingMove;if(m){p.position=m.position;p.route=m.route;p.pendingMove=undefined;}}
+ if((p.phase==="challenge"||p.phase==="deck")&&p.assignment){p.assignment.timedOut=true;applyResult(r,p,false);const m=p.pendingMove;if(m){p.position=m.position;p.route=m.route;p.pendingMove=undefined;}}
  else if(p.phase==="roll")p.lastEffect="Seu tempo terminou. A posição foi mantida.";
  p.phase="done";settle(r,p);
 }
@@ -493,8 +499,11 @@ export function view(r: Room, secret: string, selectedArenaId?:number, includeBa
         : undefined,
     feedback: a?.answered
       ? {
+          challengeId: q!.id,
           correct: !!a.correct,
-          delta: a.delta ?? 0,
+          delta: a.movement ? a.movement.to - a.movement.from : a.delta ?? 0,
+          movement: a.movement,
+          timedOut: !!a.timedOut,
           explanation: q!.explanation,
           answer: q!.answer.map((i) => q!.options[i]),
           badgeEarned: a.badgeEarned,

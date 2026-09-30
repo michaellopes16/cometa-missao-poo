@@ -1,3 +1,15 @@
+# Verificação da BETA 1.6.0-beta.1 · Missão COMETA
+
+Verificação local em 30/09/2026.
+
+51 testes passaram, incluindo oito cenários de resultado: erro comum e resultado após confirmar a casa, erro em estação com recuo configurado em zero, mudança de rota na mesma casa, avanço limitado à chegada, acerto com insígnia, retorno por estação pendente após acerto, erro sem deslocamento e prazo esgotado. Typecheck e build local passaram.
+
+A resposta registra origem, destino e rotas reais, sem alterar regras de avanço, recuo ou insígnias. O painel informa acerto, erro ou ausência de resposta no prazo, recebe foco uma vez ao responder e respeita a preferência de movimento reduzido. O resultado permanece visível durante e após a confirmação do movimento, até a próxima rodada ou carta.
+
+Nome Missão COMETA no cabeçalho, deck, rodapé, conta do professor e metadados; páginas iniciais apresentam diferentes disciplinas e sinalizam BETA. Contas, salas, banco e endereço de publicação são preservados.
+
+## Verificações anteriores preservadas
+
 # Verificação da versão 1.5.0
 
 Publicação de produção em 30/09/2026: https://cometa-missao-poo.vercel.app

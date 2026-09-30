@@ -37,6 +37,7 @@ import TurnQueue from "./TurnQueue";
 import { gameStations, topicName } from "@/lib/curriculum";
 import Board from "./Board";
 import Challenge from "./Challenge";
+import AnswerFeedback from "./AnswerFeedback";
 import BadgeInventory from "./BadgeInventory";
 import { SpaceIcon, TopicIcon } from "./BoardSymbols";
 import { STATIONS, stationAt } from "@/lib/stations";
@@ -269,10 +270,10 @@ export default function Game() {
   return (
     <div className="app">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="COMETA início">
+        <a className="brand" href="/" aria-label="Missão COMETA início">
           <Rocket />
           <span>
-            COMETA<small>MISSÃO POO</small>
+            Missão COMETA<small>JOGO DE CONHECIMENTO · BETA</small>
           </span>
         </a>
         <div className="topbar-right">
@@ -331,7 +332,7 @@ export default function Game() {
                   <Flag size={18} /> MISSÃO ESPACIAL
                 </span>
                 <strong>
-                  Aprenda POO.
+                  Aprenda jogando.
                   <br />
                   Encontre o caminho de volta.
                 </strong>
@@ -396,7 +397,7 @@ export default function Game() {
                   placeholder={
                     screen === "join"
                       ? "Como devemos chamar você?"
-                      : "Ex.: POO · Informática S4"
+                      : "Ex.: Conhecimento · Informática S4"
                   }
                 />
               </label>
@@ -691,6 +692,7 @@ export default function Game() {
                     <div><span>RESULTADO DO DADO</span><strong>Você tirou {game.me.lastRoll}</strong><p>{game.me.pendingMove ? `Destino: casa ${game.me.pendingMove.position} · ${ROUTES[game.me.pendingMove.route]}` : `Casa atual: ${game.me.position} · ${ROUTES[game.me.route]}`}</p></div>
                   </div>
                 )}
+                {game.feedback&&<AnswerFeedback key={`${game.round}-${game.feedback.challengeId??"legacy"}`} game={game}/>}
                 {game.phase === "finished" ? (
                   <section className="final-card">
                     <Trophy size={40} />
@@ -753,14 +755,14 @@ export default function Game() {
                       <h2>Casa {game.me.pendingMove.position} · {ROUTES[game.me.pendingMove.route]}</h2>
                       <p>{game.me.pendingMove.reason}</p>
                       <p className="muted">Arraste seu personagem até a casa iluminada. Você também pode confirmar pelo botão.</p>
-                      {game.feedback && <div className="movement-feedback"><strong>{game.feedback.badgeEarned?`Insígnia coletada: ${stations.find(s=>s.topic===game.feedback!.badgeEarned)!.badge}`:game.feedback.correct ? "Resposta correta!" : "Vamos revisar."}</strong><p>{game.feedback.explanation}</p><details><summary>Ver resposta correta</summary><pre>{game.feedback.answer.join("\n")}</pre></details></div>}
+
                     </div>
                     <button className="button primary" disabled={busy || !connected || game.phase !== "playing"} onClick={()=>action("place",{position:game.me!.pendingMove!.position,route:game.me!.pendingMove!.route})}>Confirmar casa {game.me.pendingMove.position}</button>
                   </section>
                 ) : game.me?.phase === "deck" ? (
                   <section className="deck-panel">
                     <button className="card-deck" aria-label="Puxar uma carta do deck" disabled={busy || !connected || game.phase !== "playing"} onClick={()=>action("draw")}>
-                      <div className="card-back"><Rocket size={38}/><strong>COMETA</strong><span>{game.curriculum.subject}</span><Sparkles size={24}/></div>
+                      <div className="card-back"><Rocket size={38}/><strong>Missão COMETA</strong><span>{game.curriculum.subject}</span><Sparkles size={24}/></div>
                     </button>
                     <div><div className="eyebrow">{game.stationReward?"CARTA DA ESTAÇÃO":"CARTA DE TREINO"}</div><h2>{game.stationReward?stations.find(s=>s.houses.includes(game.me!.position))?.name:"O que a missão reserva?"}</h2><p>{game.stationReward?`Você parou na casa ${game.me.position} da estação. Acerte a carta para conquistar ${stations.find(s=>s.topic===game.stationReward)!.badge}.`:`Você chegou à casa ${game.me.position}. Esta carta treina seus conhecimentos e altera seu avanço. As insígnias são coletadas nas estações.`}</p><button className="button primary" disabled={busy || !connected} onClick={()=>action("draw")}>{busy ? "Puxando carta..." : "Puxar uma carta"}</button></div>
                   </section>
@@ -775,32 +777,6 @@ export default function Game() {
                     onAnswer={(answer) => action("answer", { answer })}
                   />
                   </div>
-                ) : game.feedback ? (
-                  <section
-                    className={`feedback ${game.feedback.correct ? "correct" : "incorrect"}`}
-                  >
-                    <h2>
-                      {game.feedback.badgeEarned?`Insígnia coletada: ${stations.find(s=>s.topic===game.feedback!.badgeEarned)!.badge}`:game.feedback.correct
-                        ? "Boa, explorador!"
-                        : "Vamos aprender com essa tentativa."}
-                    </h2>
-                    <strong>
-                      {game.feedback.delta >= 0
-                        ? `+${game.feedback.delta}`
-                        : game.feedback.delta}{" "}
-                      casas
-                    </strong>
-                    <p>{game.feedback.explanation}</p>
-                    <details>
-                      <summary>Ver resposta correta</summary>
-                      <pre>{game.feedback.answer.join("\n")}</pre>
-                    </details>
-                    <p className="muted">
-                      {game.phase === "review"
-                        ? "A próxima rodada começa em instantes."
-                        : "Seu turno terminou. Acompanhe na fila quem está jogando."}
-                    </p>
-                  </section>
                 ) : (
                   <section className="turn-card">
                     <div>
@@ -985,7 +961,7 @@ export default function Game() {
         </main>
       )}
       <footer>
-        COMETA <span>•</span> Oficina de jogos e aprendizagem <span>•</span>{" "}
+        Missão COMETA <span>•</span> Oficina de jogos e aprendizagem <span>•</span>{" "}
         IFCE Campus Cedro
       </footer>
     </div>
