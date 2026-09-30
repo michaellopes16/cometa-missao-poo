@@ -99,6 +99,8 @@ export type Arena = {
   finishReason?:string;
 };
 export type Room = {
+  teacherId?:string;
+  sourceSubjectId?:string;
   code: string;
   name: string;
   hostHash: string;
@@ -137,6 +139,7 @@ export type PublicPlayer = Pick<
 > & { online: boolean };
 export type ArenaSummary = Arena & {players:PublicPlayer[]};
 export type GameView = {
+  teacherAccount?:boolean;
   code: string;
   name: string;
   settings: Settings;

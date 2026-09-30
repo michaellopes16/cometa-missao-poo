@@ -1455,6 +1455,8 @@ input[type="checkbox"] {
 .question-list pre {font-size:14px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#0a1829;padding:12px;border-radius:7px;}
 .question-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
 .question-actions button {font-size:14px;padding:9px 12px;}
+.button.danger {background:#432332;color:#ffd3dc;border:1px solid #da7890;}
+.button.danger:hover:not(:disabled) {background:#653044;border-color:#ff9fb2;color:#fff;}
 .question-disabled {opacity:.7;}
 .question-editor {padding:24px;border-radius:14px;background:#1a2e46;border:1px solid #6ebbad;margin-bottom:22px;scroll-margin-top:20px;}
 .question-editor label,.curriculum-editor label {display:flex;flex-direction:column;gap:8px;font-size:16px;margin-bottom:14px;}
@@ -1467,3 +1469,43 @@ input[type="checkbox"] {
 .bank-footnote {font-size:14px;line-height:1.7;color:#a4bbd8;margin:20px 0;}
 @media(max-width:900px) {.teacher-section-heading{flex-direction:column}.teacher-actions{justify-content:flex-start}.curriculum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.arena-grid,.question-list{grid-template-columns:1fr}.teacher-nav button{padding:11px;font-size:14px}.teacher-nav select{margin-left:0;}}
 @media(max-width:650px) {.classroom-stats{gap:8px}.classroom-stats>div{padding:12px;display:flex;flex-direction:column}.classroom-stats svg{width:20px;height:20px}.classroom-stats strong{font-size:21px}.classroom-stats span{font-size:12px}.teacher-section-heading h2{font-size:24px}.curriculum-grid,.editor-two{grid-template-columns:1fr}.turn-queue-heading{align-items:flex-start;flex-direction:column}.turn-order li{min-width:130px}.teacher-nav button{flex:1}.bank-toolbar>label{min-width:100%}.bank-toolbar select{width:100%;max-width:none}.question-editor{padding:17px}.teacher-layout .game-heading{margin-bottom:10px;}}
+.teacher-auth-layout {max-width:1180px;padding:0 30px;margin:64px auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+.teacher-auth-layout h1 {font-size:44px;line-height:1.15;letter-spacing:-1px;}
+.teacher-auth-layout>section>p {font-size:18px;color:var(--muted);}
+.account-benefits {margin-top:35px;}
+.account-benefits p {display:flex;align-items:center;gap:14px;margin:20px 0;}
+.account-benefits svg {color:var(--mint);flex-shrink:0;}
+.teacher-auth-panel {max-width:900px;margin:60px auto;padding:25px;}
+.teacher-auth-layout small {font-size:14px;color:var(--muted);}
+.teacher-workspace {max-width:1320px;margin:36px auto 70px;padding:0 32px;}
+.teacher-workspace h1 {font-size:34px;margin-bottom:12px;}
+.teacher-workspace .teacher-nav {margin:25px 0 30px;}
+.teacher-workspace .teacher-nav button {display:flex;align-items:center;gap:9px;}
+.account-email {color:var(--muted);word-break:break-word;}
+.subject-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+.subject-card {padding:25px;background:linear-gradient(135deg,#182a40,#111d30);border:1px solid #364862;border-radius:18px;display:flex;flex-direction:column;}
+.subject-card h3 {font-size:23px;line-height:1.3;overflow-wrap:anywhere;}
+.subject-card p {color:var(--muted);}
+.subject-card-icon {display:flex;width:47px;height:47px;align-items:center;justify-content:center;background:#244453;color:var(--mint);border-radius:12px;margin-bottom:20px;}
+.subject-card .teacher-actions {margin-top:auto;padding-top:22px;}
+.subject-card .eyebrow {font-size:11px;letter-spacing:1px;}
+.subject-topics {display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px;}
+.subject-topics span {font-size:13px;padding:7px 9px;background:#24364f;color:#c7d4e8;border-radius:7px;}
+.subject-card small {font-size:13px;color:var(--muted);}
+.room-code {font:24px 'Space Grotesk',sans-serif;color:var(--mint);letter-spacing:2px;margin-bottom:16px;}
+.new-subject-form,.create-room-form {background:#172a41;border:1px solid #516780;border-radius:15px;padding:24px;margin:25px 0;}
+.new-subject-form {display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:18px;}
+.new-subject-form label {margin-bottom:0;}
+.subject-heading {display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:24px;}
+.subject-heading label {flex:1;min-width:200px;margin:0;}
+.persistent-bank-status {display:flex;align-items:center;gap:10px;background:#163a3b;color:#bdffee;border:1px solid #3f7a71;padding:15px 18px;border-radius:10px;margin-bottom:24px;flex-wrap:wrap;}
+.persistent-bank-status button {margin-left:auto;}
+.recovery-card {display:flex;gap:20px;background:#352e20;border:1px solid #a29062;border-radius:14px;padding:25px;margin:25px 0;}
+.recovery-card>svg {color:var(--gold);flex-shrink:0;}
+.recovery-card code {display:block;overflow-wrap:anywhere;font-size:16px;color:#ffe6b2;margin:20px 0;}
+.legacy-import {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px;background:#1d304c;border:1px solid #5272a8;border-radius:13px;margin:25px 0;}
+.legacy-import p {margin-bottom:0;}
+.account-room-link {grid-column:1/-1;}
+.create-room-form>label {max-width:600px;}
+@media(max-width:1050px) {.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-auth-layout{gap:32px}.new-subject-form{grid-template-columns:1fr 1fr}.new-subject-form button{grid-column:1/-1}.teacher-auth-layout h1{font-size:36px}}
+@media(max-width:650px) {.teacher-auth-layout{grid-template-columns:1fr;margin:30px auto;padding:0 20px;gap:25px}.teacher-auth-layout h1{font-size:32px}.account-benefits{display:none}.teacher-workspace{padding:0 17px}.subject-grid{grid-template-columns:1fr}.subject-card{padding:21px}.teacher-workspace h1{font-size:28px}.new-subject-form{grid-template-columns:1fr}.legacy-import{flex-direction:column;align-items:stretch}.recovery-card{padding:18px;gap:10px}.subject-heading{align-items:stretch}.subject-heading label{min-width:100%}.subject-heading>.button.primary{width:100%}.teacher-workspace .teacher-nav{gap:5px}.teacher-workspace .teacher-nav button{font-size:14px;padding:13px 10px}.account-email{font-size:14px}}

@@ -1,4 +1,4 @@
-import { Pool } from "pg";
+import { Pool, PoolClient } from "pg";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { Room } from "./types";
@@ -9,7 +9,7 @@ const g = globalThis as unknown as {
   gameLock?: Promise<unknown>;
 };
 const directory = path.join(process.cwd(), ".data");
-function local() {
+export function local() {
   if (process.env.DATABASE_URL) return false;
   if (process.env.VERCEL || (process.env.NODE_ENV === "production" && process.env.LOCAL_GAME_STORE !== "1"))
     throw new GameError(
@@ -28,7 +28,7 @@ export async function pool() {
   if (!g.gameInit) {
     g.gameInit = g.gamePool
       .query(
-        "CREATE TABLE IF NOT EXISTS cometa_rooms(code text PRIMARY KEY, state jsonb NOT NULL, expires_at timestamptz NOT NULL); CREATE TABLE IF NOT EXISTS cometa_limits(key text PRIMARY KEY, count int NOT NULL, expires_at timestamptz NOT NULL)",
+        "CREATE TABLE IF NOT EXISTS cometa_rooms(code text PRIMARY KEY, state jsonb NOT NULL, expires_at timestamptz NOT NULL); CREATE TABLE IF NOT EXISTS cometa_limits(key text PRIMARY KEY, count int NOT NULL, expires_at timestamptz NOT NULL); CREATE TABLE IF NOT EXISTS cometa_teachers(id text PRIMARY KEY, email text UNIQUE NOT NULL, state jsonb NOT NULL); CREATE INDEX IF NOT EXISTS cometa_teacher_sessions_idx ON cometa_teachers USING gin ((state->'sessions'))",
       )
       .then(() => {})
       .catch((e) => {
@@ -75,7 +75,7 @@ export async function create(r: Room) {
 }
 export async function withRoom<T>(
   code: string,
-  fn: (r: Room) => T,
+  fn: (r: Room, client?: PoolClient) => T | Promise<T>,
 ): Promise<T> {
   if (!/^[A-F0-9]{8}$/.test(code))
     throw new GameError("Código de sala inválido.");
@@ -89,7 +89,7 @@ export async function withRoom<T>(
         throw new GameError("Sala não encontrada. Confira o código.", 404);
       }
       normalizeRoutes(room);
-      const result = fn(room);
+      const result = await fn(room);
       room.version++;
       await fs.writeFile(file + ".tmp", JSON.stringify(room), { mode: 0o600 });
       await fs.rename(file + ".tmp", file);
@@ -107,7 +107,7 @@ export async function withRoom<T>(
       throw new GameError("Sala não encontrada. Confira o código.", 404);
     const room = result.rows[0].state as Room;
     normalizeRoutes(room);
-    const response = fn(room);
+    const response = await fn(room,c);
     room.version++;
     await c.query("UPDATE cometa_rooms SET state=$2 WHERE code=$1", [
       code,

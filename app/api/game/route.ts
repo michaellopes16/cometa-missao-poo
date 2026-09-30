@@ -7,33 +7,9 @@ import { validateOrigin, validateTeacherKey } from "@/lib/config";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 export const dynamic = "force-dynamic";
-const settings = z
-  .object({
-    topics: z
-      .array(
-        z.enum([
-          "fundamentos",
-          "encapsulamento",
-          "construtores",
-          "relacoes",
-          "heranca",
-        ]),
-      )
-      .min(1)
-      .max(5)
-      .transform((a) => [...new Set(a)]),
-    roundSeconds: z.number().int().min(30).max(300),
-    maxRounds: z.number().int().min(5).max(50),
-    winMin: z.number().int().min(1).max(6),
-    winMax: z.number().int().min(1).max(6),
-    loseMin: z.number().int().min(0).max(4),
-    loseMax: z.number().int().min(0).max(4),
-    capacity: z.number().int().min(1).max(40),
-  })
-  .refine(
-    (v) => v.winMin <= v.winMax && v.loseMin <= v.loseMax,
-    "Intervalos de movimento inválidos.",
-  );
+import { settingsSchema as settings } from "@/lib/game-settings";
+import { teacherBySession,persistRoomBank } from "@/lib/teacher-store";
+import { TEACHER_COOKIE } from "@/lib/teacher-auth";
 const input = z.object({
   action: z.enum([
     "create",
@@ -83,8 +59,9 @@ function response(data: unknown, status = 200) {
     headers: { "Cache-Control": "no-store" },
   });
 }
-function secret(req: NextRequest) {
+function secret(req: NextRequest, hasAccount=false) {
   const t = req.headers.get("authorization")?.replace(/^Bearer /, "");
+  if(!t&&hasAccount)return "";
   if (!t || !/^[a-f0-9]{64}$/.test(t))
     throw new engine.GameError("Entre na sala para continuar.", 401);
   return t;
@@ -105,13 +82,14 @@ function fail(e: unknown) {
 }
 export async function GET(req: NextRequest) {
   try {
+    const teacher=await teacherBySession(req.cookies.get(TEACHER_COOKIE)?.value);
     const code = req.nextUrl.searchParams.get("code") ?? "",
-      t = secret(req);
+      t = secret(req,!!teacher);
     return response(
       await store.withRoom(code, (r) => {
-        engine.identity(r, t);
+        engine.identity(r, t,teacher?.id);
         engine.tick(r);
-        return engine.view(r,t,req.nextUrl.searchParams.has("arena")?Number(req.nextUrl.searchParams.get("arena")):undefined,req.nextUrl.searchParams.get("bank")==="1");
+        return engine.view(r,t,req.nextUrl.searchParams.has("arena")?Number(req.nextUrl.searchParams.get("arena")):undefined,req.nextUrl.searchParams.get("bank")==="1",teacher?.id);
       }),
     );
   } catch (e) {
@@ -155,11 +133,12 @@ export async function POST(req: NextRequest) {
       });
       return response({ token: t, code: b.code, view: v }, 201);
     }
-    const t = secret(req);
-    await store.rateLimit("action:" + engine.hash(t), 100, 60000);
+    const teacher=await teacherBySession(req.cookies.get(TEACHER_COOKIE)?.value);
+    const t = secret(req,!!teacher);
+    await store.rateLimit("action:" + engine.hash(t || "teacher:"+teacher!.id), 100, 60000);
     if (!b.code) throw new engine.GameError("Código obrigatório.");
-    const v = await store.withRoom(b.code, (r) => {
-      const id = engine.identity(r, t);
+    const v = await store.withRoom(b.code, async (r,client) => {
+      const id = engine.identity(r, t,teacher?.id);
       engine.tick(r);
       if (["roll","return","place","draw","answer"].includes(b.action)){
         if(!id.player)throw new engine.GameError("Entre como explorador para jogar.",403);
@@ -206,7 +185,9 @@ export async function POST(req: NextRequest) {
           engine.answer(r, id.player, b.answer);
         }
       }
-      return engine.view(r,t,id.isHost?b.arenaId:undefined,b.includeBank||["question-save","question-delete","curriculum-save","bank-import"].includes(b.action));
+      const bankChanged=["question-save","question-delete","curriculum-save","bank-import"].includes(b.action);
+      if(bankChanged&&r.teacherId)await persistRoomBank(r,r.teacherId,client);
+      return engine.view(r,t,id.isHost?b.arenaId:undefined,b.includeBank||bankChanged,teacher?.id);
     });
     return response(v);
   } catch (e) {

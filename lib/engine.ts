@@ -126,7 +126,8 @@ export function joinRoom(
   syncRoom(r);
   return p;
 }
-export function identity(r: Room, secret: string) {
+export function identity(r: Room, secret: string, teacherId?:string) {
+  if(teacherId&&r.teacherId===teacherId)return {isHost:true,player:undefined};
   const h = hash(secret);
   if (h === r.hostHash) return { isHost: true, player: undefined };
   const player = r.players.find((p) => p.tokenHash === h && !p.kicked);
@@ -426,9 +427,9 @@ export function chat(r: Room, p: Player | undefined, text: string, arenaId?:numb
   });
   r.messages = r.messages.slice(-400);
 }
-export function view(r: Room, secret: string, selectedArenaId?:number, includeBank=false): GameView {
+export function view(r: Room, secret: string, selectedArenaId?:number, includeBank=false,teacherId?:string): GameView {
   ensureRoom(r);
-  const { isHost, player } = identity(r, secret);
+  const { isHost, player } = identity(r, secret,teacherId);
   if (player) player.lastSeen = Date.now();
   const arenaId=player?.arenaId??selectedArenaId??r.arenas[0]?.id??0;
   if(player&&selectedArenaId!==undefined&&selectedArenaId!==player.arenaId)throw new GameError("Você só pode acessar sua própria arena.",403);
@@ -468,6 +469,7 @@ export function view(r: Room, secret: string, selectedArenaId?:number, includeBa
     winnerIds: arena?.winnerIds??[],
     finishReason: arena?.finishReason,
     isHost,
+    teacherAccount:!!(isHost&&r.teacherId),
     classroomPhase:r.phase,
     arenaId,arenaCount:r.arenas.length,totalPlayers:allPlayers.length,
     arenas:isHost?r.arenas.map(a=>({...a,players:allPlayers.filter(p=>p.arenaId===a.id)})):undefined,

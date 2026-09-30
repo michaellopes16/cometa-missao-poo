@@ -4,7 +4,7 @@ Jogo educativo de tabuleiro e cartas para turmas de programação orientada a ob
 
 ## Jogar
 
-1. O professor abre **Sou professor**, informa a chave da instituição, escolhe os conteúdos e cria uma sala.
+1. O professor abre **Sou professor**, cria sua conta com e-mail, senha e chave da instituição (somente no cadastro). Guarda o código privado de recuperação e escolhe uma disciplina para criar a sala. Nas próximas aulas, entra com e-mail e senha.
 2. Compartilha o convite ou código de 8 caracteres. Cada aluno entra pelo próprio dispositivo, escolhe um nome e um personagem.
 3. Ao iniciar, o servidor distribui os alunos aleatoriamente e de forma equilibrada entre as três rotas iniciais. O caminho sorteado aparece em destaque para cada aluno; os entroncamentos ligam as três rotas, cada uma com impulsos, meteoros e famílias de cartas diferentes.
 4. Cada arena recebe até cinco alunos, na ordem de entrada. Só o jogador indicado na fila pode lançar o dado; as outras arenas jogam em paralelo. O professor inicia uma arena ou todas as que aguardam. Cada aluno vê sua posição na fila e quem está jogando. O resultado permanece visível. Arraste o seu avatar à casa iluminada (ou use Confirmar casa). Apenas o destino validado pelo servidor é aceito. Depois, puxe uma carta do deck para revelar uma questão ou minijogo. Impulsos, meteoros e desvios também pedem a confirmação do movimento.
@@ -25,7 +25,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Abra http://localhost:3000. Para testar professor e aluno, use navegadores ou perfis diferentes. A sessão permanece no mesmo navegador após recarregar ou fechar a aba. O botão **Sair** apaga a credencial local: não há recuperação de contas nesta versão.
+Abra http://localhost:3000. Para testar professor e aluno, use navegadores ou perfis diferentes. A sessão permanece no mesmo navegador após recarregar ou fechar a aba. O botão **Sair** encerra a sessão da sala. A conta do professor continua acessível por e-mail e senha; use **Sair da conta** na central do professor para encerrar o login.
 
 A chave `TEACHER_KEY` é validada tanto no ambiente local quanto na Vercel. Use o nome correto `.env.local` (e não `.evn.local`), informe a mesma chave no formulário e reinicie o servidor depois de alterar o arquivo.
 
@@ -41,7 +41,7 @@ A aplicação está preparada para Next.js na Vercel com PostgreSQL externo. Nã
    - `DATABASE_URL`: conexão PostgreSQL completa, incluindo a configuração TLS do provedor.
    - `TEACHER_KEY`: segredo forte e exclusivo, compartilhado somente com os professores.
    - Não defina `LOCAL_GAME_STORE` na Vercel.
-4. Faça o deploy. As duas tabelas são criadas na primeira requisição ao banco. Para inicializar antes, use `npm run db:init` com `DATABASE_URL` disponível no ambiente do processo. A conta do banco precisa de permissão de criação de tabelas, ou um administrador deve executar `schema.sql` antes.
+4. Faça o deploy. As três tabelas são criadas na primeira requisição ao banco. Para inicializar antes, use `npm run db:init` com `DATABASE_URL` disponível no ambiente do processo. A conta do banco precisa de permissão de criação de tabelas, ou um administrador deve executar `schema.sql` antes.
 5. Verifique a criação de uma sala e a entrada de dois dispositivos no endereço publicado antes de aplicar com a turma.
 
 A configuração inclui região `gru1`. A infraestrutura usa atualizações a cada 2 segundos com a aba visível (8 segundos em segundo plano), sem conexão WebSocket persistente. Cada arena tem sua própria fila e relógio; chat e posições propagam na próxima atualização. O relógio usa referência do servidor. Rodadas vencidas são processadas na próxima requisição; não dependem de cron.
@@ -52,10 +52,10 @@ A interface permite até 40 participantes por sala. A integração da versão 1.
 
 - Chat isolado por arena (o professor pode enviar avisos à turma), mensagens de até 300 caracteres e histórico das 100 mensagens mais recentes (incluindo avisos).
 - O professor pode silenciar ou remover participantes e exportar o relatório.
-- Identificação por apelido e credencial aleatória de sessão; não há cadastro, e-mail nem verificação de identidade. O código permite entrar enquanto a sala está aberta: compartilhe apenas com a turma.
-- Credenciais são guardadas no navegador e somente seus hashes entram no banco. Gabaritos não são enviados no estado público antes da resposta.
+- Alunos são identificados por apelido e credencial aleatória de sessão; não precisam de cadastro nem e-mail. O código permite entrar enquanto a sala está aberta: compartilhe apenas com a turma.
+- Sessões dos alunos ficam no navegador. Sessões de professor usam cookie HttpOnly, Secure na publicação e SameSite=Lax; apenas hashes de sessão entram no banco. Senhas usam scrypt com sal individual. Gabaritos não são enviados no estado público antes da resposta.
 - Salas ficam inacessíveis após 24 horas. No PostgreSQL, registros vencidos são excluídos ao criar outra sala; não há garantia de exclusão física exata em 24 horas. Para retenção estrita, agende a limpeza administrativa do banco. No modo local, remova os arquivos de teste de `.data/` quando não forem necessários.
-- Professores devem orientar alunos a usar apelidos e evitar dados pessoais no chat. A chave do professor não é um sistema de contas institucionais; SSO e recuperação de sessões podem ser acrescentados depois.
+- Professores devem orientar alunos a usar apelidos e evitar dados pessoais no chat. O e-mail identifica a conta do professor; esta versão não envia mensagens de verificação nem de recuperação. A recuperação usa o código privado exibido no cadastro, troca o código e revoga as sessões anteriores. A chave da instituição autoriza novos cadastros; não é solicitada no login.
 
 ## Verificar
 
@@ -69,6 +69,7 @@ Com o servidor em execução:
 
 ```sh
 node tests/integration.mjs
+node tests/teacher-integration.mjs
 ```
 
 A integração cria uma turma de teste e 40 participantes, testa oito arenas, turno exclusivo, ações desatualizadas, autorização do dono, respostas concorrentes, chat por arena, moderação, CRUD e importação de questões e relatório da turma. Para outro endereço use `TEST_BASE_URL`; se a chave estiver configurada use `TEST_TEACHER_KEY`. Execute apenas no ambiente de teste autorizado, pois o teste grava dados.
@@ -114,7 +115,7 @@ Os caminhos adicionais são Corredor Nebulosa, Circuito Solar e Trilha Cometa. A
 
 ## Publicar e atualizar pelo terminal
 
-Versão 1.4.0 publicada em **https://cometa-missao-poo.vercel.app** em 29/09/2026. Projeto Vercel: `cometa-missao-poo`, equipe `mlb-9659s-projects`. PostgreSQL Neon gratuito em São Paulo; `DATABASE_URL` e `TEACHER_KEY` configuradas em Production e Preview. A chave é a mesma fornecida no arquivo local e não faz parte deste ZIP.
+Endereço de produção: **https://cometa-missao-poo.vercel.app**. Projeto Vercel: `cometa-missao-poo`, equipe `mlb-9659s-projects`. PostgreSQL Neon gratuito em São Paulo; `DATABASE_URL` e `TEACHER_KEY` configuradas em Production e Preview. A chave é a mesma fornecida no arquivo local e não faz parte deste ZIP.
 
 Para associar uma nova cópia ao projeto existente e atualizar o mesmo endereço:
 
@@ -160,6 +161,16 @@ Uma estação com tema desativado não bloqueia nem concede insígnia. A coleç�
 - Banco de questões: filtros por conteúdo e formato, busca, editor com validação de gabarito, exportação e importação JSON. A última questão ativa de um conteúdo não pode ser removida durante a partida.
 - Antes de iniciar qualquer arena, o professor pode renomear a disciplina, os cinco conteúdos, suas estações e insígnias, habilitando de um a cinco conteúdos. Cada conteúdo ativo precisa de ao menos uma questão; um banco com somente múltipla escolha também funciona em todas as rotas. Importar substitui o banco da sala e requer arenas ainda não iniciadas.
 
-As salas e seus bancos duram 24 horas. Exporte o banco para reutilizá-lo em outra turma; esta versão não inclui uma biblioteca persistente de professor ou recuperação de sessão. Alunos que chegam após o início entram em uma nova arena de espera; o professor inicia o novo grupo pelo painel. Arenas em andamento não recebem novos jogadores na fila.
+Na versão 1.4, os bancos acompanhavam o prazo de 24 horas das salas. A versão 1.5 acrescenta contas e bibliotecas persistentes; o prazo de 24 horas passa a valer somente para as partidas. Alunos que chegam após o início entram em uma nova arena de espera; o professor inicia o novo grupo pelo painel. Arenas em andamento não recebem novos jogadores na fila.
 
 Salas da versão anterior migram automaticamente para grupos de cinco, preservando posição e insígnias. A carta e o movimento ainda pendentes são descartados durante a migração e a primeira fila é iniciada novamente.
+
+## Versão 1.5.0 · Conta e biblioteca de disciplinas
+
+A central `/professor` oferece cadastro, login, logout e recuperação por código privado. Cada conta começa com 86 questões de POO e 25 de Programação Web; é possível criar bancos vazios, duplicar, renomear e adaptar conteúdos, estações e insígnias. Cada banco comporta até 250 questões; a conta comporta até 50 bancos, incluindo cópias de ajustes em sala.
+
+Os bancos pertencem à conta e ficam no PostgreSQL sem o prazo das partidas. Ao criar uma sala, o professor escolhe a disciplina e o servidor carrega uma cópia independente. Edições na biblioteca não alteram salas em andamento. Edições feitas na sala são salvas também em um banco identificado pela turma. Salas anteriores ainda abertas podem ser vinculadas à conta usando a sessão original do dono. Bancos de salas já expiradas só podem ser recuperados de um arquivo exportado anteriormente.
+
+Um professor não acessa bancos ou salas de outra conta. Os alunos continuam entrando por código. A atualização não recria o banco nem apaga salas existentes. Uma edição da disciplina em outra aba provoca aviso de versão, evitando sobrescrever alterações silenciosamente.
+
+O botão de excluir questões tem fundo escuro, texto rosa claro e borda visível.

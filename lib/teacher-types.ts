@@ -1,0 +1,5 @@
+import { Challenge,Curriculum,Topic,GameView } from './types';
+export type Subject={id:string;name:string;curriculum:Curriculum;topics:Topic[];questions:Challenge[];revision:number;updatedAt:number;roomCode?:string};
+export type Teacher={id:string;name:string;email:string;passwordHash:string;recoveryHash:string;sessions:{hash:string;expires:number}[];subjects:Subject[];createdAt:number};
+export type TeacherView={teacher:{id:string;name:string;email:string};subjects:(Omit<Subject,'questions'>&{questionCount:number})[];subject?:Subject;rooms:{code:string;name:string;phase:string;players:number;arenas:number;expires:number;subject:string}[]};
+export function subjectGame(s:Subject):GameView{return {code:'',name:s.name,isHost:true,phase:'lobby',expires:0,classroomPhase:'lobby',round:0,deadline:0,serverTime:Date.now(),settings:{topics:s.topics,roundSeconds:120,maxRounds:20,winMin:1,winMax:3,loseMin:0,loseMax:1,capacity:40},players:[],messages:[],winnerIds:[],arenaId:0,arenaCount:0,totalPlayers:0,arenas:[],turn:{serial:0,order:[],position:0},curriculum:s.curriculum,questionCount:s.questions.filter(q=>q.enabled!==false).length,questions:s.questions};}

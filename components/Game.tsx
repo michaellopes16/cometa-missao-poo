@@ -41,7 +41,7 @@ import BadgeInventory from "./BadgeInventory";
 import { SpaceIcon, TopicIcon } from "./BoardSymbols";
 import { STATIONS, stationAt } from "@/lib/stations";
 import { COLORS } from "@/lib/board";
-type Session = { code: string; token: string };
+type Session = { code: string; token?: string; account?:boolean };
 const defaults: Settings = {
   topics: ["fundamentos", "encapsulamento", "construtores", "relacoes", "heranca"],
   roundSeconds: 120,
@@ -116,7 +116,7 @@ export default function Game() {
       const seq = ++sequence.current;
       try {
         const r = await fetch(`/api/game?code=${session!.code}${arenaId?`&arena=${arenaId}`:""}${hostTab==="questions"?"&bank=1":""}`, {
-          headers: { Authorization: `Bearer ${session!.token}` },
+          headers: session!.token?{ Authorization: `Bearer ${session!.token}` }:{},
           cache: "no-store",
         });
         const data = await r.json();
@@ -155,7 +155,7 @@ export default function Game() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          ...(session ? { Authorization: `Bearer ${session.token}` } : {}),
+          ...(session?.token ? { Authorization: `Bearer ${session.token}` } : {}),
         },
         body: JSON.stringify({
           action,
@@ -359,7 +359,7 @@ export default function Game() {
               </button>
               <button
                 className={screen === "create" ? "active" : ""}
-                onClick={() => setScreen("create")}
+                onClick={() => location.assign("/professor")}
               >
                 Sou professor
               </button>
@@ -570,6 +570,7 @@ export default function Game() {
               Reconectando... Suas ações confirmadas estão salvas.
             </div>
           )}
+          {game.isHost&&<div className="account-room-link"><a className="button ghost" href="/professor"><BookOpen size={17}/>{game.teacherAccount?"Minha conta e disciplinas":"Guardar questões na minha conta"}</a></div>}
           {game.isHost&&<nav className="teacher-nav" aria-label="Painel do professor">{([["arenas","Arenas da turma"],["board","Acompanhar arena"],["questions","Banco de questões"]] as const).map(([key,label])=><button key={key} className={hostTab===key?"active":""} onClick={()=>setHostTab(key)}>{label}</button>)}{hostTab==="board"&&<select aria-label="Arena acompanhada" value={arenaId??game.arenaId} onChange={e=>setArenaId(Number(e.target.value))}>{game.arenas?.map(a=><option key={a.id} value={a.id}>Arena {a.id} · {a.players.length} alunos</option>)}</select>}</nav>}
           {game.isHost&&hostTab==="arenas"&&<ArenaDashboard game={game} busy={busy||!connected} onWatch={id=>{setArenaId(id);setHostTab("board");}} onAction={action} onExport={exportReport}/>}
           {game.isHost&&hostTab==="questions"&&<QuestionManager game={game} busy={busy||!connected} onAction={action}/>}

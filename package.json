@@ -1,15 +1,16 @@
 {
   "name": "cometa-missao-poo",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/*.test.ts",
+    "test": "node --import tsx --test --test-isolation=none tests/*.test.ts",
     "db:init": "node --import tsx scripts/init-db.ts",
-    "test:integration": "node tests/integration.mjs"
+    "test:integration": "node tests/integration.mjs",
+    "test:teacher": "node tests/teacher-integration.mjs"
   },
   "dependencies": {
     "next": "16.3.6",

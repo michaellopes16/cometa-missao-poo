@@ -1,3 +1,19 @@
+# Verificação da versão 1.5.0
+
+Verificação local em 30/09/2026.
+
+43 testes de regras, validação, estações, arenas, bancos e autenticação passaram. Typecheck e build de produção local passaram.
+
+O teste de contas passou no servidor local: cadastro com chave institucional, rejeição de cadastro não autorizado, login, cookie HttpOnly/SameSite, logout, recuperação com rotação do código e revogação de sessões, isolamento entre dois professores, biblioteca inicial POO (86) e Web (25), CRUD com revisão, importação de Matemática, reutilização em outra turma, cópia automática das edições em sala e vínculo de uma sala anterior com a sessão original do dono. As credenciais fictícias não acompanham o código.
+
+O teste de 40 alunos passou: oito arenas, turno exclusivo, ações desatualizadas, respostas concorrentes, isolamento de chat, moderação, banco exclusivo do dono e relatório por arena.
+
+O botão de exclusão recebeu texto rosa claro, fundo escuro e borda visível. A biblioteca não acompanha a expiração de 24 horas das salas. Questões copiadas para uma sala não mudam quando a disciplina é editada. A autorização e persistência são verificadas pela API; não foi digitada automaticamente uma chave institucional no navegador.
+
+A migração acrescenta a tabela cometa_teachers e seu índice de sessões, sem excluir ou recriar tabelas existentes. As edições simultâneas de uma disciplina usam revisão, e gravações de conta/sala no PostgreSQL usam transações e bloqueio de linha.
+
+## Verificação anterior preservada
+
 # Verificação da versão 1.4.0
 
 Publicação de produção em 29/09/2026: https://cometa-missao-poo.vercel.app
