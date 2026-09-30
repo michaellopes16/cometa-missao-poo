@@ -20,6 +20,8 @@ import {
   ROUTES,
 } from "./types";
 import { DEFAULT_CURRICULUM, gameStations } from "./curriculum";
+import { Locale } from './i18n';
+import { questionInLanguage } from './i18n/questions';
 export class GameError extends Error {
   constructor(
     message: string,
@@ -216,6 +218,7 @@ function assign(r: Room, p: Player, mini: boolean) {
     ...original,
     options: indexes.map((i) => original.options[i]),
     answer: original.answer.map((i) => indexes.indexOf(i)),
+    translations:original.translations?Object.fromEntries(Object.entries(original.translations).map(([locale,value])=>[locale,value?{...value,options:indexes.map(i=>value.options[i])}:undefined])):undefined,
   };
   p.seen.push(q.id);
   p.seen = p.seen.slice(-80);
@@ -433,7 +436,7 @@ export function chat(r: Room, p: Player | undefined, text: string, arenaId?:numb
   });
   r.messages = r.messages.slice(-400);
 }
-export function view(r: Room, secret: string, selectedArenaId?:number, includeBank=false,teacherId?:string): GameView {
+export function view(r: Room, secret: string, selectedArenaId?:number, includeBank=false,teacherId?:string,locale:Locale="pt"): GameView {
   ensureRoom(r);
   const { isHost, player } = identity(r, secret,teacherId);
   if (player) player.lastSeen = Date.now();
@@ -460,7 +463,7 @@ export function view(r: Room, secret: string, selectedArenaId?:number, includeBa
   }));
   const players=allPlayers.filter(p=>p.arenaId===arenaId);
   const a = player?.assignment;
-  const q = a?.challenge;
+  const q = a?.challenge?questionInLanguage(a.challenge,locale):undefined;
   return {
     code: r.code,
     name: r.name,
@@ -495,6 +498,7 @@ export function view(r: Room, secret: string, selectedArenaId?:number, includeBa
             options: q.options,
             labels: q.labels,
             code: q.code,
+            contentLocale:q.contentLocale,
           }
         : undefined,
     feedback: a?.answered

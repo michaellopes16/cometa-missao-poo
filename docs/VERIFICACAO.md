@@ -1,3 +1,13 @@
+# Verificação da BETA 1.7.0-beta.1 · Idiomas
+
+Verificação em 30/09/2026. Interface em português, inglês, espanhol e italiano; preferência persistida e sincronizada entre abas do navegador. Versões opcionais das questões são cadastradas pelo professor, sem tradução automática dos bancos iniciais.
+
+57 testes passaram, incluindo troca de idioma sem alterar atribuição, ordem das opções, gabarito, posição ou fila; validação de traduções; ausência de resposta/explicação privada antes da tentativa; recuo real e retorno por atalho em cada idioma. Typecheck e build de produção passaram. A integração local passou com 40 alunos/oito arenas, contas e persistência de disciplinas, além de requisições HTTP nos quatro idiomas para a mesma carta e feedback após responder.
+
+As figuras metodológicas do fluxo geral e da arquitetura foram verificadas e adicionadas ao README em PNG, SVG e PDF vetoriais. Representam a BETA 1.6; os fluxos de jogo e infraestrutura continuam válidos na 1.7.
+
+## Verificação anterior preservada
+
 # Verificação da BETA 1.6.0-beta.1 · Missão COMETA
 
 Verificação local e da publicação em 30/09/2026.

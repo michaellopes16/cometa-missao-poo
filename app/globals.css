@@ -1534,3 +1534,12 @@ input[type="checkbox"] {
 .create-room-form>label {max-width:600px;}
 @media(max-width:1050px) {.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.teacher-auth-layout{gap:32px}.new-subject-form{grid-template-columns:1fr 1fr}.new-subject-form button{grid-column:1/-1}.teacher-auth-layout h1{font-size:36px}}
 @media(max-width:650px) {.teacher-auth-layout{grid-template-columns:1fr;margin:30px auto;padding:0 20px;gap:25px}.teacher-auth-layout h1{font-size:32px}.account-benefits{display:none}.teacher-workspace{padding:0 17px}.subject-grid{grid-template-columns:1fr}.subject-card{padding:21px}.teacher-workspace h1{font-size:28px}.new-subject-form{grid-template-columns:1fr}.legacy-import{flex-direction:column;align-items:stretch}.recovery-card{padding:18px;gap:10px}.subject-heading{align-items:stretch}.subject-heading label{min-width:100%}.subject-heading>.button.primary{width:100%}.teacher-workspace .teacher-nav{gap:5px}.teacher-workspace .teacher-nav button{font-size:14px;padding:13px 10px}.account-email{font-size:14px}}
+.language-selector{display:flex;align-items:center;gap:8px;color:var(--muted,#b7c4d6);font-size:13px;white-space:nowrap}
+.language-selector select{width:auto;min-width:112px;padding:8px 10px;background:#12213b;color:#f3f7ff;border:1px solid #48607f;border-radius:9px;cursor:pointer;font:inherit}
+.language-selector select:focus-visible{outline:3px solid #69f5de;outline-offset:3px}
+.question-translations{padding:18px;border:1px solid #48607f;border-radius:12px;margin:18px 0}
+.question-translations summary{cursor:pointer;font-weight:700;color:#d8e9ff}
+.question-translations fieldset{border:1px solid #48607f;border-radius:10px;padding:16px;margin-top:16px;min-width:0}
+.question-translations legend{padding:0 8px;color:#69f5de;font-weight:700}
+.content-language-notice{padding:10px 12px;background:#23314b;border-left:3px solid #ffdb84;border-radius:6px;font-size:13px;color:#f0dfb8}
+@media(max-width:600px){.language-selector>span{display:none}.language-selector select{min-width:100px}.topbar-right{flex-wrap:wrap;gap:8px}}

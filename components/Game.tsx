@@ -1,4 +1,7 @@
 "use client";
+import { useI18n } from './LanguageProvider';
+import LanguageSelector from './LanguageSelector';
+import { LANGUAGE_TAGS } from '@/lib/i18n';
 import { useEffect, useRef, useState } from "react";
 import {
   Rocket,
@@ -69,6 +72,8 @@ function Mascot({
   );
 }
 export default function Game() {
+ const { t, locale } = useI18n();
+
   const [session, setSession] = useState<Session | null>(null),
     [game, setGame] = useState<GameView | null>(null),
     [screen, setScreen] = useState<"join" | "create">("join"),
@@ -117,7 +122,7 @@ export default function Game() {
       const seq = ++sequence.current;
       try {
         const r = await fetch(`/api/game?code=${session!.code}${arenaId?`&arena=${arenaId}`:""}${hostTab==="questions"?"&bank=1":""}`, {
-          headers: session!.token?{ Authorization: `Bearer ${session!.token}` }:{},
+          headers: { "Accept-Language":locale,...(session!.token?{ Authorization: `Bearer ${session!.token}` }:{}) },
           cache: "no-store",
         });
         const data = await r.json();
@@ -141,7 +146,7 @@ export default function Game() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [session,arenaId,hostTab]);
+  }, [session,arenaId,hostTab,locale]);
   useEffect(() => {
     const log=chatEnd.current?.parentElement;
     if(log)log.scrollTo({top:log.scrollHeight,behavior:"smooth"});
@@ -156,6 +161,7 @@ export default function Game() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "Accept-Language":locale,
           ...(session?.token ? { Authorization: `Bearer ${session.token}` } : {}),
         },
         body: JSON.stringify({
@@ -165,7 +171,7 @@ export default function Game() {
         }),
       });
       const result = await r.json();
-      if (!r.ok) throw Error(result.error || "Não foi possível concluir.");
+      if (!r.ok) throw Error(result.error || t("Não foi possível concluir."));
       if (result.token) {
         const s = { token: result.token, code: result.code };
         localStorage.setItem("cometa-session", JSON.stringify(s));
@@ -175,7 +181,7 @@ export default function Game() {
       if (action === "chat") setMessage("");
       return true;
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Falha de conexão.");
+      setError(e instanceof Error ? e.message : t("Falha de conexão."));
       return false;
     } finally {
       setBusy(false);
@@ -185,7 +191,7 @@ export default function Game() {
     if (
       game &&
       !confirm(
-        "Sair apagará sua sessão neste navegador. Para continuar depois, cancele e apenas feche a aba. Deseja sair?",
+        t("Sair apagará sua sessão neste navegador. Para continuar depois, cancele e apenas feche a aba. Deseja sair?"),
       )
     )
       return;
@@ -213,12 +219,12 @@ export default function Game() {
     const rows = [
       [
         "Aluno",
-        "Arena",
+        t("Arena"),
         "Acertos",
         "Tentativas",
-        ...game.settings.topics.flatMap((t) => [
-          `${topicName(game,t)} - acertos`,
-          `${topicName(game,t)} - tentativas`,
+        ...game.settings.topics.flatMap((topic) => [
+          `${topicName(game,topic)} - acertos`,
+          `${topicName(game,topic)} - tentativas`,
         ]),
       ],
       ...game.report.map((p) => [
@@ -226,9 +232,9 @@ export default function Game() {
         p.arenaId,
         p.correct,
         p.attempts,
-        ...game.settings.topics.flatMap((t) => [
-          p.stats[t]?.correct ?? 0,
-          p.stats[t]?.attempts ?? 0,
+        ...game.settings.topics.flatMap((topic) => [
+          p.stats[topic]?.correct ?? 0,
+          p.stats[topic]?.attempts ?? 0,
         ]),
       ]),
     ];
@@ -270,42 +276,43 @@ export default function Game() {
   return (
     <div className="app">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="Missão COMETA início">
+        <a className="brand" href="/" aria-label={t("Missão COMETA início")}>
           <Rocket />
           <span>
-            Missão COMETA<small>JOGO DE CONHECIMENTO · BETA</small>
+            Missão COMETA<small>{t("JOGO DE CONHECIMENTO · BETA")}</small>
           </span>
         </a>
         <div className="topbar-right">
+          <LanguageSelector/>
           {game ? (
             <>
               <span className="room-code">
-                SALA <b>{game.code}</b>
+                {t("SALA ")}<b>{game.code}</b>
               </span>
               <button
                 className="icon-btn"
                 onClick={share}
-                aria-label="Copiar convite"
+                aria-label={t("Copiar convite")}
               >
                 {copied ? <Check /> : <Copy />}
               </button>
               <button
                 className="icon-btn"
                 onClick={exit}
-                aria-label="Sair da sala"
+                aria-label={t("Sair da sala")}
               >
                 <LogOut />
               </button>
             </>
           ) : (
-            <span className="top-caption">Aprender. Explorar. Conectar.</span>
+            <span className="top-caption">{t("Aprender. Explorar. Conectar.")}</span>
           )}
         </div>
       </header>
       {error && (
         <div role="alert" className="alert">
-          <span>{error}</span>
-          <button onClick={() => setError("")} aria-label="Fechar aviso">
+          <span>{t(error)}</span>
+          <button onClick={() => setError("")} aria-label={t("Fechar aviso")}>
             ×
           </button>
         </div>
@@ -314,40 +321,30 @@ export default function Game() {
         <main className="start-layout">
           <section className="intro">
             <div className="eyebrow">
-              <Sparkles size={17} /> EXPEDIÇÃO DE CONHECIMENTO
-            </div>
+              <Sparkles size={17} /> {t("EXPEDIÇÃO DE CONHECIMENTO ")}</div>
             <h1>
-              Uma galáxia.
-              <br />
-              Muitas <span>possibilidades.</span>
+              {t("Uma galáxia. ")}<br />
+              {t("Muitas ")}<span>{t("possibilidades.")}</span>
             </h1>
             <p>
-              Escolha seu explorador, embarque com a turma e desvende os
-              desafios da sua disciplina.
-            </p>
+              {t("Escolha seu explorador, embarque com a turma e desvende os desafios da sua disciplina. ")}</p>
             <div className="mission-art">
               <div className="art-photo" />
               <div className="art-caption">
                 <span>
-                  <Flag size={18} /> MISSÃO ESPACIAL
-                </span>
+                  <Flag size={18} /> {t("MISSÃO ESPACIAL ")}</span>
                 <strong>
-                  Aprenda jogando.
-                  <br />
-                  Encontre o caminho de volta.
-                </strong>
+                  {t("Aprenda jogando. ")}<br />
+                  {t("Encontre o caminho de volta. ")}</strong>
               </div>
             </div>
             <div className="intro-stats">
               <span>
-                <Users size={19} /> Até 40 exploradores
-              </span>
+                <Users size={19} /> {t("Até 40 exploradores ")}</span>
               <span>
-                <BookOpen size={19} /> Conteúdos da sua turma
-              </span>
+                <BookOpen size={19} /> {t("Conteúdos da sua turma ")}</span>
               <span>
-                <MessageCircle size={19} /> Chat da tripulação
-              </span>
+                <MessageCircle size={19} /> {t("Chat da tripulação ")}</span>
             </div>
           </section>
           <section className="entry-panel">
@@ -356,24 +353,22 @@ export default function Game() {
                 className={screen === "join" ? "active" : ""}
                 onClick={() => setScreen("join")}
               >
-                Sou explorador
-              </button>
+                {t("Sou explorador ")}</button>
               <button
                 className={screen === "create" ? "active" : ""}
                 onClick={() => location.assign("/professor")}
               >
-                Sou professor
-              </button>
+                {t("Sou professor ")}</button>
             </div>
             <h2>
               {screen === "join"
-                ? "Pronto para a missão?"
-                : "Organize sua expedição"}
+                ? t("Pronto para a missão?")
+                : t("Organize sua expedição")}
             </h2>
             <p className="muted">
               {screen === "join"
-                ? "Entre com o código compartilhado pelo professor."
-                : "Crie uma sala e convide a turma para jogar."}
+                ? t("Entre com o código compartilhado pelo professor.")
+                : t("Crie uma sala e convide a turma para jogar.")}
             </p>
             <form
               onSubmit={(e) => {
@@ -387,7 +382,7 @@ export default function Game() {
               }}
             >
               <label>
-                {screen === "join" ? "Seu nome" : "Nome da turma ou partida"}
+                {screen === "join" ? t("Seu nome") : t("Nome da turma ou partida")}
                 <input
                   required
                   minLength={2}
@@ -396,27 +391,26 @@ export default function Game() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder={
                     screen === "join"
-                      ? "Como devemos chamar você?"
-                      : "Ex.: Conhecimento · Informática S4"
+                      ? t("Como devemos chamar você?")
+                      : t("Ex.: Conhecimento · Informática S4")
                   }
                 />
               </label>
               {screen === "join" ? (
                 <>
                   <label>
-                    Código da sala
-                    <input
+                    {t("Código da sala ")}<input
                       required
                       pattern="[A-Fa-f0-9]{8}"
                       maxLength={8}
                       className="code-input"
                       value={code}
                       onChange={(e) => setCode(e.target.value.toUpperCase())}
-                      placeholder="EX.: A4B8C2D6"
+                      placeholder={t("EX.: A4B8C2D6")}
                     />
                   </label>
                   <fieldset className="mascot-select">
-                    <legend>Escolha seu explorador</legend>
+                    <legend>{t("Escolha seu explorador")}</legend>
                     <div>
                       {MASCOTS.map((m, i) => (
                         <button
@@ -436,16 +430,15 @@ export default function Game() {
               ) : (
                 <>
                   <label>
-                    Chave do professor
-                    <input
+                    {t("Chave do professor ")}<input
                       type="password"
                       value={teacherKey}
                       onChange={(e) => setTeacherKey(e.target.value)}
-                      placeholder="Chave de acesso da instituição"
+                      placeholder={t("Chave de acesso da instituição")}
                     />
                   </label>
                   <fieldset className="topic-select">
-                    <legend>Conteúdos da missão</legend>
+                    <legend>{t("Conteúdos da missão")}</legend>
                     {Object.entries(TOPICS).map(([key, title]) => (
                       <label key={key}>
                         <input
@@ -456,7 +449,7 @@ export default function Game() {
                               ...s,
                               topics: e.target.checked
                                 ? [...s.topics, key as Topic]
-                                : s.topics.filter((t) => t !== key),
+                                : s.topics.filter((topic) => topic !== key),
                             }))
                           }
                         />
@@ -466,23 +459,23 @@ export default function Game() {
                   </fieldset>
                   <details className="advanced">
                     <summary>
-                      <Settings2 size={16} /> Configurar a partida{" "}
+                      <Settings2 size={16} /> {t("Configurar a partida")}{" "}
                       <ChevronDown size={16} />
                     </summary>
                     <div className="setting-grid">
                       {(
                         [
-                          ["roundSeconds", "Segundos por turno", 30, 300],
-                          ["maxRounds", "Máximo de rodadas", 5, 50],
-                          ["capacity", "Vagas na sala", 1, 40],
-                          ["winMin", "Avanço mínimo", 1, 6],
-                          ["winMax", "Avanço máximo", 1, 6],
-                          ["loseMin", "Recuo mínimo", 0, 4],
-                          ["loseMax", "Recuo máximo", 0, 4],
+                          ["roundSeconds", t("Segundos por turno"), 30, 300],
+                          ["maxRounds", t("Máximo de rodadas"), 5, 50],
+                          ["capacity", t("Vagas na sala"), 1, 40],
+                          ["winMin", t("Avanço mínimo"), 1, 6],
+                          ["winMax", t("Avanço máximo"), 1, 6],
+                          ["loseMin", t("Recuo mínimo"), 0, 4],
+                          ["loseMax", t("Recuo máximo"), 0, 4],
                         ] as const
                       ).map(([key, label, min, max]) => (
                         <label key={key}>
-                          {label}
+                          {t(label)}
                           <input
                             type="number"
                             min={min}
@@ -511,34 +504,33 @@ export default function Game() {
               >
                 <Rocket size={18} />
                 {busy
-                  ? "Conectando..."
+                  ? t("Conectando...")
                   : screen === "join"
-                    ? "Entrar na missão"
-                    : "Criar sala"}
+                    ? t("Entrar na missão")
+                    : t("Criar sala")}
               </button>
             </form>
             <div className="entry-note">
               <ShieldCheck size={17} />
               {screen === "join"
-                ? "Sem cadastro. Use seu nome e o código da sala."
-                : "A chave do professor é definida pelo responsável na configuração do jogo."}
+                ? t("Sem cadastro. Use seu nome e o código da sala.")
+                : t("A chave do professor é definida pelo responsável na configuração do jogo.")}
             </div>
           </section>
         </main>
       ) : !game ? (
         <div className="loading">
           <Rocket className="float" />
-          <h2>Conectando à expedição...</h2>
+          <h2>{t("Conectando à expedição...")}</h2>
           <button className="button ghost" onClick={exit}>
-            Voltar ao início
-          </button>
+            {t("Voltar ao início ")}</button>
         </div>
       ) : (
         <main className={`game-layout ${game.isHost&&hostTab!=="board"?"teacher-layout":""}`}>
           <div className="game-heading">
             <div>
               <div className="eyebrow">
-                {game.isHost ? "CENTRAL DO PROFESSOR" : "PAINEL DO EXPLORADOR"}
+                {game.isHost ? t("CENTRAL DO PROFESSOR") : t("PAINEL DO EXPLORADOR")}
               </div>
               <h1>{game.name}</h1>
             </div>
@@ -546,18 +538,16 @@ export default function Game() {
               {game.phase === "lobby" || (game.isHost && hostTab !== "board") ? (
                 <>
                   <Users size={20} />
-                  {game.totalPlayers}/{game.settings.capacity} na turma
-                </>
+                  {game.totalPlayers}/{game.settings.capacity} {t("na turma ")}</>
               ) : game.phase === "finished" ? (
                 <>
                   <Trophy size={20} />
-                  Missão concluída
-                </>
+                  {t("Missão concluída ")}</>
               ) : (
                 <>
                   <Timer size={20} />
                   <span>
-                    Rodada {game.round}/{game.settings.maxRounds}
+                    {t("Rodada ")}{game.round}/{game.settings.maxRounds}
                   </span>
                   <b>
                     {Math.floor(time / 60)}:{String(time % 60).padStart(2, "0")}
@@ -568,18 +558,17 @@ export default function Game() {
           </div>
           {!connected && (
             <div className="alert" role="status">
-              Reconectando... Suas ações confirmadas estão salvas.
-            </div>
+              {t("Reconectando... Suas ações confirmadas estão salvas. ")}</div>
           )}
-          {game.isHost&&<div className="account-room-link"><a className="button ghost" href="/professor"><BookOpen size={17}/>{game.teacherAccount?"Minha conta e disciplinas":"Guardar questões na minha conta"}</a></div>}
-          {game.isHost&&<nav className="teacher-nav" aria-label="Painel do professor">{([["arenas","Arenas da turma"],["board","Acompanhar arena"],["questions","Banco de questões"]] as const).map(([key,label])=><button key={key} className={hostTab===key?"active":""} onClick={()=>setHostTab(key)}>{label}</button>)}{hostTab==="board"&&<select aria-label="Arena acompanhada" value={arenaId??game.arenaId} onChange={e=>setArenaId(Number(e.target.value))}>{game.arenas?.map(a=><option key={a.id} value={a.id}>Arena {a.id} · {a.players.length} alunos</option>)}</select>}</nav>}
+          {game.isHost&&<div className="account-room-link"><a className="button ghost" href="/professor"><BookOpen size={17}/>{game.teacherAccount?t("Minha conta e disciplinas"):t("Guardar questões na minha conta")}</a></div>}
+          {game.isHost&&<nav className="teacher-nav" aria-label={t("Painel do professor")}>{([["arenas",t("Arenas da turma")],["board",t("Acompanhar arena")],["questions",t("Banco de questões")]] as const).map(([key,label])=><button key={key} className={hostTab===key?"active":""} onClick={()=>setHostTab(key)}>{t(label)}</button>)}{hostTab==="board"&&<select aria-label={t("Arena acompanhada")} value={arenaId??game.arenaId} onChange={e=>setArenaId(Number(e.target.value))}>{game.arenas?.map(a=><option key={a.id} value={a.id}>{t("Arena ")}{a.id} · {a.players.length} {t("alunos")}</option>)}</select>}</nav>}
           {game.isHost&&hostTab==="arenas"&&<ArenaDashboard game={game} busy={busy||!connected} onWatch={id=>{setArenaId(id);setHostTab("board");}} onAction={action} onExport={exportReport}/>}
           {game.isHost&&hostTab==="questions"&&<QuestionManager game={game} busy={busy||!connected} onAction={action}/>}
           {(!game.isHost||hostTab==="board")&&<><div className="mobile-tabs">
             {(
               [
-                ["mission", "Missão"],
-                ["crew", "Tripulação"],
+                ["mission", t("Missão")],
+                ["crew", t("Tripulação")],
                 ["chat", "Chat"],
               ] as const
             ).map(([key, title]) => (
@@ -596,11 +585,10 @@ export default function Game() {
             {game.arenaId>0&&<TurnQueue game={game}/>}
             {game.phase === "lobby" ? (
               <div className="lobby-card">
-                <div className="eyebrow">PREPARAÇÃO PARA O LANÇAMENTO</div>
-                <h2>A tripulação está chegando.</h2>
+                <div className="eyebrow">{t("PREPARAÇÃO PARA O LANÇAMENTO")}</div>
+                <h2>{t("A tripulação está chegando.")}</h2>
                 <p>
-                  Você está na arena {game.arenaId}. As rotas serão sorteadas quando o professor iniciar este grupo.
-                </p>
+                  {t("Você está na arena ")}{game.arenaId}{t(". As rotas serão sorteadas quando o professor iniciar este grupo. ")}</p>
                 <button className="code-banner" onClick={share}>
                   {game.code}
                   <Copy size={22} />
@@ -615,32 +603,28 @@ export default function Game() {
                       </div>
                     ))
                   ) : (
-                    <p className="muted">Aguardando o primeiro explorador...</p>
+                    <p className="muted">{t("Aguardando o primeiro explorador...")}</p>
                   )}
                 </div>
                 <div className="rules-box">
-                  <h3>Plano de voo</h3>
+                  <h3>{t("Plano de voo")}</h3>
                   <ol>
-                    <li>Sua rota inicial é sorteada entre três caminhos, equilibrando a turma. Os três caminhos têm casas e desafios diferentes e visitam as mesmas estações.</li>
-                    <li>Na sua vez, lance o dado, mova o personagem e puxe uma carta. Os colegas aguardam a fila da arena; outras arenas jogam independentemente.</li>
+                    <li>{t("Sua rota inicial é sorteada entre três caminhos, equilibrando a turma. Os três caminhos têm casas e desafios diferentes e visitam as mesmas estações.")}</li>
+                    <li>{t("Na sua vez, lance o dado, mova o personagem e puxe uma carta. Os colegas aguardam a fila da arena; outras arenas jogam independentemente.")}</li>
                     <li>
-                      Casas de carta e minijogo testam seus conhecimentos.
+                      {t("Casas de carta e minijogo testam seus conhecimentos. ")}</li>
+                    <li>
+                      {t("Acertos avançam ")}{game.settings.winMin} {"a"}{" "}
+                      {game.settings.winMax} {t("casas; erros recuam")}{" "}
+                      {game.settings.loseMin} {t("a ")}{game.settings.loseMax}.
                     </li>
                     <li>
-                      Acertos avançam {game.settings.winMin} a{" "}
-                      {game.settings.winMax} casas; erros recuam{" "}
-                      {game.settings.loseMin} a {game.settings.loseMax}.
-                    </li>
-                    <li>
-                      Pare na estação e acerte a carta para conquistar a insígnia. O dado e os impulsos não ultrapassam uma estação cuja insígnia falta.
-                    </li>
-                    <li>Se errar na estação, recue ao acesso e use Voltar por atalho na próxima rodada. Sem essa insígnia, você não pode passar. Nos entroncamentos, errar desvia para outra rota.</li>
+                      {t("Pare na estação e acerte a carta para conquistar a insígnia. O dado e os impulsos não ultrapassam uma estação cuja insígnia falta. ")}</li>
+                    <li>{t("Se errar na estação, recue ao acesso e use Voltar por atalho na próxima rodada. Sem essa insígnia, você não pode passar. Nos entroncamentos, errar desvia para outra rota.")}</li>
                   </ol>
                   <p>
-                    {game.settings.roundSeconds}s por turno ·{" "}
-                    {game.settings.maxRounds} rodadas · Quem não lançar mantém a
-                    posição. Desafios sem resposta contam como erro.
-                  </p>
+                    {game.settings.roundSeconds}{t("s por turno ·")}{" "}
+                    {game.settings.maxRounds} {t("rodadas · Quem não lançar mantém a posição. Desafios sem resposta contam como erro. ")}</p>
                 </div>
                 {game.isHost ? (
                   <button
@@ -649,38 +633,35 @@ export default function Game() {
                     onClick={() => action("start")}
                   >
                     <Rocket size={19} />
-                    Iniciar esta arena
-                  </button>
+                    {t("Iniciar esta arena ")}</button>
                 ) : (
                   <div className="waiting">
                     <Timer size={18} />
-                    Aguarde o professor iniciar sua arena.
-                  </div>
+                    {t("Aguarde o professor iniciar sua arena. ")}</div>
                 )}
               </div>
             ) : (
               <>
                 {game.me && <section className="route-assignment" style={{"--route-color":COLORS[game.me.initialRoute??game.me.route]} as React.CSSProperties}>
-                  <div className="route-token"><Dices size={24}/></div><div><span>SUA ROTA INICIAL FOI SORTEADA</span><h2>{ROUTES[game.me.initialRoute??game.me.route]}</h2><p>O sorteio equilibra a turma entre três rotas. Todas visitam as cinco estações. Impulsos, meteoros e cartas variam por rota; errar no entroncamento muda seu caminho.</p>{game.me.route!==(game.me.initialRoute??game.me.route)&&<small>Agora você está em {ROUTES[game.me.route]}.</small>}</div>
-                  <a className="collection-counter" href="#sua-colecao"><ShieldCheck size={22}/><strong>{game.me.badges.length}/{game.settings.topics.length}</strong><span>insígnias</span></a>
+                  <div className="route-token"><Dices size={24}/></div><div><span>{t("SUA ROTA INICIAL FOI SORTEADA")}</span><h2>{t(ROUTES[game.me.initialRoute??game.me.route])}</h2><p>{t("O sorteio equilibra a turma entre três rotas. Todas visitam as cinco estações. Impulsos, meteoros e cartas variam por rota; errar no entroncamento muda seu caminho.")}</p>{game.me.route!==(game.me.initialRoute??game.me.route)&&<small>{t("Agora você está em ")}{t(ROUTES[game.me.route])}.</small>}</div>
+                  <a className="collection-counter" href="#sua-colecao"><ShieldCheck size={22}/><strong>{game.me.badges.length}/{game.settings.topics.length}</strong><span>{t("insígnias")}</span></a>
                 </section>}
                 <div className="board-panel">
                   <div className="board-title">
                     <span>
-                      <Flag size={17} /> MAPA DA EXPEDIÇÃO
-                    </span>
+                      <Flag size={17} /> {t("MAPA DA EXPEDIÇÃO ")}</span>
                     <span>
-                      {game.me ? ROUTES[game.me.route] : "3 rotas · 30 casas em cada"}
+                      {game.me ? t(ROUTES[game.me.route]) : t("3 rotas · 30 casas em cada")}
                     </span>
                   </div>
                   <Board game={game} busy={busy || !connected} onPlace={(position, route) => action("place", { position, route })} />
                   <div className="legend">
-                    <span><SpaceIcon kind="card" size={17}/>Carta de treino</span>
-                    <span><SpaceIcon kind="mini" size={17}/>Minijogo</span>
-                    <span><SpaceIcon kind="powerup" size={17}/>Impulso: avança</span>
-                    <span><SpaceIcon kind="powerdown" size={17}/>Meteoro: recua</span>
-                    <span><SpaceIcon kind="junction" size={17}/>Entroncamento: erro desvia</span>
-                    <span><ShieldCheck size={17}/>Símbolo do conteúdo: estação</span>
+                    <span><SpaceIcon kind="card" size={17}/>{t("Carta de treino")}</span>
+                    <span><SpaceIcon kind="mini" size={17}/>{t("Minijogo")}</span>
+                    <span><SpaceIcon kind="powerup" size={17}/>{t("Impulso: avança")}</span>
+                    <span><SpaceIcon kind="powerdown" size={17}/>{t("Meteoro: recua")}</span>
+                    <span><SpaceIcon kind="junction" size={17}/>{t("Entroncamento: erro desvia")}</span>
+                    <span><ShieldCheck size={17}/>{t("Símbolo do conteúdo: estação")}</span>
                   </div>
                 </div>
 
@@ -689,90 +670,84 @@ export default function Game() {
                     <div className={`physical-die die-${game.me.lastRoll}`} aria-label={`Dado: ${game.me.lastRoll}`}>
                       {Array.from({length:9}, (_, i)=><i key={i} className={({1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]} as Record<number,number[]>)[game.me!.lastRoll!].includes(i)?"pip":""}/>) }
                     </div>
-                    <div><span>RESULTADO DO DADO</span><strong>Você tirou {game.me.lastRoll}</strong><p>{game.me.pendingMove ? `${game.feedback ? "Movimento da resposta" : "Destino do dado"}: casa ${game.me.pendingMove.position} · ${ROUTES[game.me.pendingMove.route]}` : `Casa atual: ${game.me.position} · ${ROUTES[game.me.route]}`}</p></div>
+                    <div><span>{t("RESULTADO DO DADO")}</span><strong>{t("Você tirou ")}{game.me.lastRoll}</strong><p>{game.me.pendingMove ? `${game.feedback ? t("Movimento da resposta") : t("Destino do dado")}: ${t("Casa {n} · {route}",{n:game.me.pendingMove.position,route:t(ROUTES[game.me.pendingMove.route])})}` : t(`Casa atual: ${game.me.position} · ${ROUTES[game.me.route]}`)}</p></div>
                   </div>
                 )}
                 {game.feedback&&<AnswerFeedback key={`${game.round}-${game.feedback.challengeId??"legacy"}`} game={game}/>}
                 {game.phase === "finished" ? (
                   <section className="final-card">
                     <Trophy size={40} />
-                    <div className="eyebrow">MISSÃO CUMPRIDA</div>
+                    <div className="eyebrow">{t("MISSÃO CUMPRIDA")}</div>
                     <h2>
                       {game.winnerIds.length
                         ? game.players
                             .filter((p) => game.winnerIds.includes(p.id))
                             .map((p) => p.name)
                             .join(" e ")
-                        : "Expedição encerrada"}
+                        : t("Expedição encerrada")}
                     </h2>
-                    <p>{game.finishReason}</p>
+                    <p>{t(game.finishReason)}</p>
                     <p className="muted">
-                      O ranking do jogo e o desempenho nos conteúdos são
-                      acompanhados separadamente.
-                    </p>
+                      {t("O ranking do jogo e o desempenho nos conteúdos são acompanhados separadamente. ")}</p>
                     {game.isHost && (
                       <button className="button primary" onClick={exportReport}>
                         <Download size={18} />
-                        Baixar relatório de aprendizagem
-                      </button>
+                        {t("Baixar relatório de aprendizagem ")}</button>
                     )}
                   </section>
                 ) : game.isHost ? (
                   <section className="host-controls">
                     <div>
-                      <h2>Arena {game.arenaId} · acompanhe o turno</h2>
+                      <h2>{t("Arena ")}{game.arenaId} {t("· acompanhe o turno")}</h2>
                       <p>
-                        Agora joga {game.players.find(p=>p.id===game.turn.playerId)?.name??"a tripulação"}. Cada participante tem até {game.settings.roundSeconds}s.
-                      </p>
+                        {t("Agora joga ")}{game.players.find(p=>p.id===game.turn.playerId)?.name??t("a tripulação")}{t(". Cada participante tem até ")}{game.settings.roundSeconds}{t("s. ")}</p>
                     </div>
-                    {game.phase === "playing"&&<button className="button ghost" disabled={busy} onClick={()=>action("skip")}>Encerrar turno atual</button>}
+                    {game.phase === "playing"&&<button className="button ghost" disabled={busy} onClick={()=>action("skip")}>{t("Encerrar turno atual")}</button>}
                     {game.phase === "review" && (
                       <button
                         className="button primary"
                         onClick={() => action("next")}
                         disabled={busy}
                       >
-                        Continuar
-                      </button>
+                        {t("Continuar ")}</button>
                     )}
                     <button
                       className="button ghost"
                       disabled={busy}
                       onClick={() => {
                         if (
-                          confirm("Encerrar a partida e mostrar o resultado?")
+                          confirm(t("Encerrar a partida e mostrar o resultado?"))
                         )
                           action("finish");
                       }}
                     >
-                      Encerrar esta arena
-                    </button>
+                      {t("Encerrar esta arena ")}</button>
                   </section>
                 ) : game.me?.phase === "move" && game.me.pendingMove ? (
                   <section className="turn-card movement-card">
                     <div>
-                      <div className="eyebrow">MOVIMENTE SEU EXPLORADOR</div>
-                      <h2>Casa {game.me.pendingMove.position} · {ROUTES[game.me.pendingMove.route]}</h2>
-                      <p>{game.me.pendingMove.reason}</p>
-                      <p className="muted">Arraste seu personagem até a casa iluminada. Você também pode confirmar pelo botão.</p>
+                      <div className="eyebrow">{t("MOVIMENTE SEU EXPLORADOR")}</div>
+                      <h2>{t("Casa ")}{game.me.pendingMove.position} · {t(ROUTES[game.me.pendingMove.route])}</h2>
+                      <p>{t(game.me.pendingMove.reason)}</p>
+                      <p className="muted">{t("Arraste seu personagem até a casa iluminada. Você também pode confirmar pelo botão.")}</p>
 
                     </div>
-                    <button className="button primary" disabled={busy || !connected || game.phase !== "playing"} onClick={()=>action("place",{position:game.me!.pendingMove!.position,route:game.me!.pendingMove!.route})}>Confirmar casa {game.me.pendingMove.position}</button>
+                    <button className="button primary" disabled={busy || !connected || game.phase !== "playing"} onClick={()=>action("place",{position:game.me!.pendingMove!.position,route:game.me!.pendingMove!.route})}>{t("Confirmar casa ")}{game.me.pendingMove.position}</button>
                   </section>
                 ) : game.me?.phase === "deck" ? (
                   <section className="deck-panel">
-                    <button className="card-deck" aria-label="Puxar uma carta do deck" disabled={busy || !connected || game.phase !== "playing"} onClick={()=>action("draw")}>
+                    <button className="card-deck" aria-label={t("Puxar uma carta do deck")} disabled={busy || !connected || game.phase !== "playing"} onClick={()=>action("draw")}>
                       <div className="card-back"><Rocket size={38}/><strong>Missão COMETA</strong><span>{game.curriculum.subject}</span><Sparkles size={24}/></div>
                     </button>
-                    <div><div className="eyebrow">{game.stationReward?"CARTA DA ESTAÇÃO":"CARTA DE TREINO"}</div><h2>{game.stationReward?stations.find(s=>s.houses.includes(game.me!.position))?.name:"O que a missão reserva?"}</h2><p>{game.stationReward?`Você parou na casa ${game.me.position} da estação. Acerte a carta para conquistar ${stations.find(s=>s.topic===game.stationReward)!.badge}.`:`Você chegou à casa ${game.me.position}. Esta carta treina seus conhecimentos e altera seu avanço. As insígnias são coletadas nas estações.`}</p><button className="button primary" disabled={busy || !connected} onClick={()=>action("draw")}>{busy ? "Puxando carta..." : "Puxar uma carta"}</button></div>
+                    <div><div className="eyebrow">{game.stationReward?t("CARTA DA ESTAÇÃO"):t("CARTA DE TREINO")}</div><h2>{game.stationReward?stations.find(s=>s.houses.includes(game.me!.position))?.name:t("O que a missão reserva?")}</h2><p>{game.stationReward?t(`Você parou na casa ${game.me.position} da estação. Acerte a carta para conquistar ${stations.find(s=>s.topic===game.stationReward)!.badge}.`):t(`Você chegou à casa ${game.me.position}. Esta carta treina seus conhecimentos e altera seu avanço. As insígnias são coletadas nas estações.`)}</p><button className="button primary" disabled={busy || !connected} onClick={()=>action("draw")}>{busy ? t("Puxando carta...") : t("Puxar uma carta")}</button></div>
                   </section>
                 ) : game.challenge ? (
                   <div>
-                    {game.stationReward&&<div className="station-challenge-note"><TopicIcon topic={game.stationReward} size={24}/><span>Vale a insígnia {stations.find(s=>s.topic===game.stationReward)!.badge}. Acerte esta carta para adicioná-la à coleção.</span></div>}
+                    {game.stationReward&&<div className="station-challenge-note"><TopicIcon topic={game.stationReward} size={24}/><span>{t("Vale a insígnia ")}{stations.find(s=>s.topic===game.stationReward)!.badge}{t(". Acerte esta carta para adicioná-la à coleção.")}</span></div>}
                   <Challenge
                     key={`${game.round}-${game.challenge.id}`}
                     q={game.challenge}
-                    topicLabel={topicName(game,game.challenge.topic)}
+                    topicLabel={t(topicName(game,game.challenge.topic))}
                     busy={busy}
                     onAnswer={(answer) => action("answer", { answer })}
                   />
@@ -781,13 +756,13 @@ export default function Game() {
                   <section className="turn-card">
                     <div>
                       <h2>
-                        {game.me?.blockedStation ? "Conquiste a insígnia para liberar a passagem." : game.me?.phase === "roll"
-                          ? "Sua próxima descoberta começa aqui."
-                          : "Aguarde sua vez na fila."}
+                        {game.me?.blockedStation ? t("Conquiste a insígnia para liberar a passagem.") : game.me?.phase === "roll"
+                          ? t("Sua próxima descoberta começa aqui.")
+                          : t("Aguarde sua vez na fila.")}
                       </h2>
                       <p>
                         {game.me?.lastEffect ??
-                          (game.me?.phase === "wait" || game.me?.phase === "done" ? "Aguarde sua vez na fila. O dado será liberado no seu turno." : game.me?.blockedStation ? "Use o atalho abaixo para voltar à estação e tentar outra carta." : "Lance o dado para descobrir sua próxima casa.")}
+                          (game.me?.phase === "wait" || game.me?.phase === "done" ? t("Aguarde sua vez na fila. O dado será liberado no seu turno.") : game.me?.blockedStation ? t("Use o atalho abaixo para voltar à estação e tentar outra carta.") : t("Lance o dado para descobrir sua próxima casa."))}
                       </p>
                     </div>
                     {game.me?.phase === "roll" ? (
@@ -799,13 +774,12 @@ export default function Game() {
                         onClick={() => game.me?.blockedStation ? action("return",{topic:game.me.blockedStation}) : action("roll")}
                       >
                         <Dices size={22} />
-                        {game.me?.blockedStation ? "Voltar por atalho" : busy ? "Lançando..." : "Lançar dado"}
+                        {game.me?.blockedStation ? t("Voltar por atalho") : busy ? t("Lançando...") : t("Lançar dado")}
                       </button>
                     ) : (
                       <span className="waiting">
                         <Timer size={18} />
-                        Aguarde seu próximo turno
-                      </span>
+                        {t("Aguarde seu próximo turno ")}</span>
                     )}
                   </section>
                 )}
@@ -817,11 +791,10 @@ export default function Game() {
               <div className="panel-title">
                 <h2>
                   <Users size={18} />
-                  Tripulação
-                </h2>
+                  {t("Tripulação ")}</h2>
                 <span>{game.players.length}</span>
               </div>
-              <p className="ranking-note">Insígnias · casa · acertos</p>
+              <p className="ranking-note">{t("Insígnias · casa · acertos")}</p>
               <div className="crew-list">
                 {rank.map((p, i) => (
                   <div
@@ -833,19 +806,19 @@ export default function Game() {
                     <div className="crew-info">
                       <strong>
                         {p.name}
-                        {p.id === game.me?.id ? " (você)" : ""}
+                        {p.id === game.me?.id ? t(" (você)") : ""}
                       </strong>
                       <small>
-                        Peão {game.players.findIndex((a) => a.id === p.id) + 1}{" "}
+                        {t("Peão ")}{game.players.findIndex((a) => a.id === p.id) + 1}{" "}
                         ·{" "}
                         {game.phase === "lobby"
-                          ? "Pronto para embarcar"
-                          : `${p.badges.length} insígnias · casa ${p.position} · ${p.correct} acertos`}
+                          ? t("Pronto para embarcar")
+                          : t(`${p.badges.length} insígnias · casa ${p.position} · ${p.correct} acertos`)}
                       </small>
                       <small className={p.online ? "online" : ""}>
-                        {p.online ? "Online" : "Ausente"}
+                        {p.online ? t("Online") : "Ausente"}
                         {game.phase === "playing"
-                          ? ` · ${p.phase === "done" ? "Concluiu" : p.phase === "challenge" ? "Em desafio" : p.phase === "move" ? "Movendo avatar" : p.phase === "deck" ? "Puxando carta" : p.phase==="wait" ? "Na fila" : "Vai lançar"}`
+                          ? ` · ${p.phase === "done" ? t("Concluiu") : p.phase === "challenge" ? t("Em desafio") : p.phase === "move" ? t("Movendo avatar") : p.phase === "deck" ? t("Puxando carta") : p.phase==="wait" ? t("Na fila") : t("Vai lançar")}`
                           : ""}
                       </small>
                     </div>
@@ -864,10 +837,10 @@ export default function Game() {
                         </button>
                         <button
                           onClick={() => {
-                            if (confirm(`Remover ${p.name} da sala?`))
+                            if (confirm(t(`Remover ${p.name} da sala?`)))
                               action("kick", { playerId: p.id });
                           }}
-                          aria-label={`Remover ${p.name}`}
+                          aria-label={t(`Remover ${p.name}`)}
                           disabled={busy}
                         >
                           <UserX size={15} />
@@ -880,27 +853,25 @@ export default function Game() {
               {game.isHost && game.report && game.phase !== "lobby" && (
                 <button className="button ghost full" onClick={exportReport}>
                   <Download size={16} />
-                  Relatório de aprendizagem
-                </button>
+                  {t("Relatório de aprendizagem ")}</button>
               )}
             </section>
             <section className="chat-panel">
               <div className="panel-title">
                 <h2>
                   <MessageCircle size={18} />
-                  Chat da missão
-                </h2>
+                  {t("Chat da missão ")}</h2>
                 <span className="live-dot" />
               </div>
               <div
                 className="chat-messages"
                 role="log"
-                aria-label="Mensagens da sala"
+                aria-label={t("Mensagens da sala")}
               >
                 {game.messages.map((m) =>
                   m.system ? (
                     <div className="system-msg" key={m.id}>
-                      {m.text}
+                      {t(m.text)}
                     </div>
                   ) : (
                     <div
@@ -910,7 +881,7 @@ export default function Game() {
                       <div>
                         <strong>{m.name}</strong>
                         <time>
-                          {new Date(m.at).toLocaleTimeString("pt-BR", {
+                          {new Date(m.at).toLocaleTimeString(LANGUAGE_TAGS[locale], {
                             hour: "2-digit",
                             minute: "2-digit",
                           })}
@@ -931,12 +902,12 @@ export default function Game() {
                 }}
               >
                 <input
-                  aria-label="Mensagem para a sala"
+                  aria-label={t("Mensagem para a sala")}
                   maxLength={300}
                   placeholder={
                     game.me?.muted
-                      ? "Chat silenciado"
-                      : "Converse com a tripulação..."
+                      ? t("Chat silenciado")
+                      : t("Converse com a tripulação...")
                   }
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
@@ -945,23 +916,21 @@ export default function Game() {
                 <button
                   className="icon-btn"
                   type="submit"
-                  aria-label="Enviar mensagem"
+                  aria-label={t("Enviar mensagem")}
                   disabled={!message.trim() || busy || game.me?.muted}
                 >
                   <Send size={18} />
                 </button>
               </form>
               <small className="chat-hint">
-                Respeite os colegas. Compartilhe ideias, sem antecipar
-                respostas.
-              </small>
+                {t("Respeite os colegas. Compartilhe ideias, sem antecipar respostas. ")}</small>
             </section>
                 {game.me && <div id="sua-colecao"><BadgeInventory game={game} busy={busy||!connected} onReturn={topic=>action("return",{topic})}/></div>}
           </aside></>}
         </main>
       )}
       <footer>
-        Missão COMETA <span>•</span> Oficina de jogos e aprendizagem <span>•</span>{" "}
+        Missão COMETA <span>•</span> {t("Oficina de jogos e aprendizagem ")}<span>•</span>{" "}
         IFCE Campus Cedro
       </footer>
     </div>

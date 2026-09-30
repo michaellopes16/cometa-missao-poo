@@ -2,6 +2,24 @@
 
 Jogo educativo de tabuleiro e cartas para diferentes disciplinas, com temática espacial e personagens COMETA. Inclui bancos iniciais de POO e Programação Web e permite preparar outros conteúdos. Inclui um código de turma, até oito arenas independentes, fila de turnos, chat moderado e painel do professor. O banco pode ser adaptado a outras disciplinas.
 
+## Como a aplicação funciona
+
+As figuras descrevem a implementação da BETA 1.6, com o fluxo de uso e a arquitetura tecnológica.
+
+### Fluxo geral
+
+![Fluxo geral da Missão COMETA: preparação da disciplina, criação da sala, arenas, turnos, cartas, coleção de insígnias e vitória.](docs/figures/missao-cometa-fluxo-geral.png)
+
+**Figura 1.** O professor prepara e salva o banco da disciplina e cria uma sala com código único. Os alunos são organizados em até oito arenas de cinco participantes, com turnos exclusivos e rotas iniciais sorteadas. Cada turno envolve movimento validado e, conforme a casa, uma carta ou um efeito. A coleção exige acertar nas estações; erros podem exigir retorno por atalho. Vence a primeira chegada à base com todas as insígnias dos temas ativos, encerrando apenas aquela arena. O professor acompanha os grupos e exporta os resultados por tema.
+
+### Fluxo tecnológico
+
+![Arquitetura da Missão COMETA: navegadores Next.js e React, APIs de professor e jogo na Vercel, regras no servidor e persistência Neon PostgreSQL.](docs/figures/missao-cometa-fluxo-tecnologico.png)
+
+**Figura 2.** Os navegadores enviam ações às APIs Next.js por HTTPS/JSON. A API do professor gerencia autenticação, disciplinas e bancos; a API do jogo gerencia a sala, arenas e jogadas, incluindo o acompanhamento pelo professor. O servidor valida ações, aplica regras e persiste o estado no PostgreSQL Neon com transações e bloqueio da linha da sala. O cliente recebe uma visão autorizada do estado por polling. A entrega do código passa pelo GitHub, testes, verificação de tipos e build, seguida da publicação na Vercel; a figura não pressupõe deploy automático.
+
+As figuras e as legendas também estão disponíveis em [formatos para artigo e edição](docs/figures/README.md): PNG de 3600 × 2560 pixels, SVG vetorial e PDF vetorial com fontes incorporadas. Elas descrevem o funcionamento do sistema; não representam resultados de avaliação pedagógica.
+
 ## Jogar
 
 1. O professor abre **Sou professor**, cria sua conta com e-mail, senha e chave da instituição (somente no cadastro). Guarda o código privado de recuperação e escolhe uma disciplina para criar a sala. Nas próximas aulas, entra com e-mail e senha.
@@ -14,6 +32,16 @@ Jogo educativo de tabuleiro e cartas para diferentes disciplinas, com temática 
 Cada turno tem de 30 a 300 segundos e seu relógio começa quando o jogador é ativado. Quem não lança mantém sua posição; uma carta não puxada ou um desafio não respondido conta como erro. Ao esgotar o tempo, movimentos pendentes são resolvidos automaticamente para a fila não travar. Após os cinco turnos há 5 segundos de revisão entre rodadas, que o professor pode antecipar. Deslocamentos extras não ativam outra casa na mesma rodada. O relatório CSV separa acertos e tentativas por tema; a posição no tabuleiro não é uma nota pedagógica.
 
 Banco inicial de POO: classes e objetos, encapsulamento, construtores, agregação/composição e herança/polimorfismo (opcional). As explicações aparecem após a resposta. O jogo não executa código Java enviado por alunos.
+
+## Idiomas · BETA 1.7
+
+O seletor no cabeçalho oferece **Português, English, Español e Italiano** no jogo e na central do professor. A preferência fica salva no navegador e pode ser alterada durante a partida. Turnos, cartas atribuídas, seleção da resposta, gabaritos, movimentos e insígnias são preservados.
+
+A interface, as instruções e o feedback de acerto/erro acompanham o idioma escolhido. Conteúdo escrito pelo professor (questões, nomes de disciplinas e mensagens no chat) mantém a autoria: não há tradução automática. Os bancos iniciais continuam em português.
+
+No editor de questões, selecione o idioma original e abra **Traduções da questão (opcional)** para cadastrar título, enunciado, opções, itens de associação e explicação em outros idiomas. Mantenha a mesma ordem e quantidade de opções: todos os idiomas compartilham o gabarito original. O servidor embaralha as versões em conjunto e envia apenas o conteúdo autorizado; explicação e resposta correta aparecem após a tentativa. Quando uma tradução não estiver disponível, a questão aparece no idioma original com um aviso.
+
+As traduções são salvas com o banco da disciplina, copiadas para novas salas e preservadas na exportação/importação JSON. Questões antigas continuam funcionando sem alteração. O idioma é uma preferência individual: alunos de uma mesma arena podem usar interfaces diferentes.
 
 ## Executar localmente
 
@@ -70,6 +98,7 @@ Com o servidor em execução:
 ```sh
 node tests/integration.mjs
 node tests/teacher-integration.mjs
+node tests/i18n-integration.mjs
 ```
 
 A integração cria uma turma de teste e 40 participantes, testa oito arenas, turno exclusivo, ações desatualizadas, autorização do dono, respostas concorrentes, chat por arena, moderação, CRUD e importação de questões e relatório da turma. Para outro endereço use `TEST_BASE_URL`; se a chave estiver configurada use `TEST_TEACHER_KEY`. Execute apenas no ambiente de teste autorizado, pois o teste grava dados.

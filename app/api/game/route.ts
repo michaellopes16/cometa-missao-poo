@@ -9,6 +9,7 @@ export const maxDuration = 30;
 export const dynamic = "force-dynamic";
 import { settingsSchema as settings } from "@/lib/game-settings";
 import { teacherBySession,persistRoomBank } from "@/lib/teacher-store";
+import { requestLocale } from "@/lib/i18n";
 import { TEACHER_COOKIE } from "@/lib/teacher-auth";
 const input = z.object({
   action: z.enum([
@@ -89,7 +90,7 @@ export async function GET(req: NextRequest) {
       await store.withRoom(code, (r) => {
         engine.identity(r, t,teacher?.id);
         engine.tick(r);
-        return engine.view(r,t,req.nextUrl.searchParams.has("arena")?Number(req.nextUrl.searchParams.get("arena")):undefined,req.nextUrl.searchParams.get("bank")==="1",teacher?.id);
+        return engine.view(r,t,req.nextUrl.searchParams.has("arena")?Number(req.nextUrl.searchParams.get("arena")):undefined,req.nextUrl.searchParams.get("bank")==="1",teacher?.id,requestLocale(req.headers.get("accept-language")));
       }),
     );
   } catch (e) {
@@ -119,7 +120,7 @@ export async function POST(req: NextRequest) {
       const t = engine.token(),
         r = engine.createRoom(b.name, b.settings, t);
       await store.create(r);
-      return response({ token: t, code: r.code, view: engine.view(r, t) }, 201);
+      return response({ token: t, code: r.code, view: engine.view(r, t,undefined,false,undefined,requestLocale(req.headers.get("accept-language"))) }, 201);
     }
     if (b.action === "join") {
       await store.rateLimit("join:" + engine.hash(ip), 80, 60000);
@@ -129,7 +130,7 @@ export async function POST(req: NextRequest) {
       const v = await store.withRoom(b.code, (r) => {
         engine.tick(r);
         engine.joinRoom(r, b.name!, b.mascot!, t);
-        return engine.view(r,t);
+        return engine.view(r,t,undefined,false,undefined,requestLocale(req.headers.get("accept-language")));
       });
       return response({ token: t, code: b.code, view: v }, 201);
     }
@@ -187,7 +188,7 @@ export async function POST(req: NextRequest) {
       }
       const bankChanged=["question-save","question-delete","curriculum-save","bank-import"].includes(b.action);
       if(bankChanged&&r.teacherId)await persistRoomBank(r,r.teacherId,client);
-      return engine.view(r,t,id.isHost?b.arenaId:undefined,b.includeBank||bankChanged,teacher?.id);
+      return engine.view(r,t,id.isHost?b.arenaId:undefined,b.includeBank||bankChanged,teacher?.id,requestLocale(req.headers.get("accept-language")));
     });
     return response(v);
   } catch (e) {

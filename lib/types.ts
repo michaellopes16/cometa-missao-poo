@@ -9,6 +9,7 @@ export type Topic = keyof typeof TOPICS;
 export const MASCOTS = ["Astro", "Pulsar", "Zênite", "Byte", "Terra"] as const;
 export const ROUTES = ["Órbita Cristal", "Vale Lunar", "Rota Aurora"];
 export type ChallengeKind = "quiz" | "order" | "match" | "debug";
+export type QuestionTranslation = {title:string;prompt:string;options:string[];labels?:string[];explanation:string};
 export type Challenge = {
   id: string;
   topic: Topic;
@@ -21,8 +22,10 @@ export type Challenge = {
   answer: number[];
   explanation: string;
   enabled?: boolean;
+  language?:'pt'|'en'|'es'|'it';
+  translations?:Partial<Record<'pt'|'en'|'es'|'it',QuestionTranslation>>;
 };
-export type PublicChallenge = Omit<Challenge, "answer" | "explanation">;
+export type PublicChallenge = Omit<Challenge, "answer" | "explanation" | 'translations'> & {contentLocale?:'pt'|'en'|'es'|'it'};
 export type Settings = {
   topics: Topic[];
   roundSeconds: number;

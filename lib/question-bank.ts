@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { Challenge, Curriculum, Room, Topic } from "./types";
 import { GameError } from "./engine";
 export const topicSchema=z.enum(["fundamentos","encapsulamento","construtores","relacoes","heranca"]);
+const translationSchema=z.object({title:z.string().trim().min(2).max(120),prompt:z.string().trim().min(5).max(2000),options:z.array(z.string().trim().min(1).max(600)).min(2).max(12),labels:z.array(z.string().trim().min(1).max(300)).min(2).max(12).optional(),explanation:z.string().trim().min(5).max(2000)});
 export const questionSchema=z.object({
  id:z.string().regex(/^[a-zA-Z0-9_-]+$/).max(60).optional(),
  topic:topicSchema,kind:z.enum(["quiz","order","match","debug"]),
@@ -11,10 +12,13 @@ export const questionSchema=z.object({
  labels:z.array(z.string().trim().min(1).max(300)).min(2).max(12).optional(),
  answer:z.array(z.number().int().min(0)).min(1).max(12),
  explanation:z.string().trim().min(5).max(2000),enabled:z.boolean().default(true),
+ language:z.enum(['pt','en','es','it']).default('pt'),
+ translations:z.object({pt:translationSchema.optional(),en:translationSchema.optional(),es:translationSchema.optional(),it:translationSchema.optional()}).optional(),
 }).superRefine((q,ctx)=>{
  const n=q.kind==="order"?q.options.length:q.kind==="match"?q.labels?.length:1;
  if(!n||q.answer.length!==n||q.answer.some(i=>i>=q.options.length)||((q.kind==="order"||q.kind==="match")&&new Set(q.answer).size!==q.answer.length))ctx.addIssue({code:"custom",message:"Confira o gabarito: marque uma resposta; ordenação e associação precisam de uma escolha distinta por item."});
  if(new Set(q.options).size!==q.options.length)ctx.addIssue({code:"custom",message:"As opções precisam ser diferentes entre si."});
+ for(const translated of Object.values(q.translations??{}))if(translated&&(translated.options.length!==q.options.length||new Set(translated.options).size!==translated.options.length||(q.kind==='match'&&translated.labels?.length!==q.labels?.length)))ctx.addIssue({code:'custom',message:'Uma tradução precisa manter a quantidade e a ordem das opções e dos itens do original.'});
 });
 const contentSchema=z.object({name:z.string().trim().min(2).max(64),station:z.string().trim().min(2).max(64),badge:z.string().trim().min(2).max(64)});
 export const curriculumSchema=z.object({subject:z.string().trim().min(2).max(100),topics:z.object({fundamentos:contentSchema,encapsulamento:contentSchema,construtores:contentSchema,relacoes:contentSchema,heranca:contentSchema})});
