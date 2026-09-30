@@ -25,6 +25,7 @@ import {
   Trophy,
   Settings2,
   ChevronDown,
+  QrCode,
 } from "lucide-react";
 import {
   GameView,
@@ -35,6 +36,8 @@ import {
   Topic,
 } from "@/lib/types";
 import ArenaDashboard from "./ArenaDashboard";
+import RoomInvite from "./RoomInvite";
+import { roomCode, roomInviteUrl, roomProjectionPath, shouldResumeRoom } from '@/lib/room-invite';
 import QuestionManager from "./QuestionManager";
 import TurnQueue from "./TurnQueue";
 import { gameStations, topicName } from "@/lib/curriculum";
@@ -79,6 +82,7 @@ export default function Game() {
     [screen, setScreen] = useState<"join" | "create">("join"),
     [name, setName] = useState(""),
     [code, setCode] = useState(""),
+    [invitedCode, setInvitedCode] = useState<string | null>(null),
     [mascot, setMascot] = useState(0),
     [teacherKey, setTeacherKey] = useState(""),
     [settings, setSettings] = useState(defaults),
@@ -100,11 +104,14 @@ export default function Game() {
     setConnected(true);
   }
   useEffect(() => {
+    const invited = roomCode(new URLSearchParams(location.search).get("sala"));
+    if (invited) { setCode(invited); setInvitedCode(invited); }
     try {
       const saved = localStorage.getItem("cometa-session");
-      if (saved) setSession(JSON.parse(saved));
-      const invited = new URLSearchParams(location.search).get("sala");
-      if (invited) setCode(invited.toUpperCase());
+      if (saved) {
+        const previous = JSON.parse(saved);
+        if (shouldResumeRoom(previous?.code, invited)) setSession(previous);
+      }
     } catch {}
   }, []);
   useEffect(() => {
@@ -206,7 +213,7 @@ export default function Game() {
     if (!game) return;
     try {
       await navigator.clipboard.writeText(
-        `${location.origin}?sala=${game.code}`,
+        roomInviteUrl(location.origin, game.code),
       );
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -289,6 +296,7 @@ export default function Game() {
               <span className="room-code">
                 {t("SALA ")}<b>{game.code}</b>
               </span>
+              {game.isHost && <a className="icon-btn" href={roomProjectionPath(game.code)} aria-label={t('Exibir código e QR Code')} title={t('Exibir código e QR Code')}><QrCode/></a>}
               <button
                 className="icon-btn"
                 onClick={share}
@@ -370,6 +378,7 @@ export default function Game() {
                 ? t("Entre com o código compartilhado pelo professor.")
                 : t("Crie uma sala e convide a turma para jogar.")}
             </p>
+            {screen === 'join' && invitedCode === code && invitedCode && <p className="invite-received" role="status">{t('Convite recebido. O código da sala já está preenchido.')}</p>}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -562,6 +571,7 @@ export default function Game() {
           )}
           {game.isHost&&<div className="account-room-link"><a className="button ghost" href="/professor"><BookOpen size={17}/>{game.teacherAccount?t("Minha conta e disciplinas"):t("Guardar questões na minha conta")}</a></div>}
           {game.isHost&&<nav className="teacher-nav" aria-label={t("Painel do professor")}>{([["arenas",t("Arenas da turma")],["board",t("Acompanhar arena")],["questions",t("Banco de questões")]] as const).map(([key,label])=><button key={key} className={hostTab===key?"active":""} onClick={()=>setHostTab(key)}>{t(label)}</button>)}{hostTab==="board"&&<select aria-label={t("Arena acompanhada")} value={arenaId??game.arenaId} onChange={e=>setArenaId(Number(e.target.value))}>{game.arenas?.map(a=><option key={a.id} value={a.id}>{t("Arena ")}{a.id} · {a.players.length} {t("alunos")}</option>)}</select>}</nav>}
+          {game.isHost&&hostTab==="arenas"&&<RoomInvite code={game.code}/>}
           {game.isHost&&hostTab==="arenas"&&<ArenaDashboard game={game} busy={busy||!connected} onWatch={id=>{setArenaId(id);setHostTab("board");}} onAction={action} onExport={exportReport}/>}
           {game.isHost&&hostTab==="questions"&&<QuestionManager game={game} busy={busy||!connected} onAction={action}/>}
           {(!game.isHost||hostTab==="board")&&<><div className="mobile-tabs">

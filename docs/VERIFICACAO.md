@@ -1,3 +1,13 @@
+# Verificação da BETA 1.7.2-beta.1 · QR Code e projeção
+
+Verificação em 30/09/2026. O painel de arenas do professor mostra o QR Code, código e link; o cabeçalho também oferece a tela de projeção `/convite?sala=CODIGO`. O QR Code é gerado localmente em SVG, com margem de quatro módulos e alto contraste. A projeção não consulta dados privados nem inicia partidas; o retorno recupera a sessão da mesma sala.
+
+66 testes, typecheck e build de produção passaram. Os convites descartam parâmetros privados, usam o endereço atual (Vercel, localhost ou rede local) e aceitam somente códigos hexadecimais de oito caracteres. O convite para outra sala tem prioridade sobre uma sessão anterior. Novas instruções e avisos estão traduzidos nos quatro idiomas.
+
+O SVG real do componente foi rasterizado e decodificado com um leitor independente nos tamanhos 184 e 400 pixels; ambos retornaram exatamente `https://cometa-missao-poo.vercel.app/?sala=A1B2C3D4`, sem tokens. A publicação e o fluxo visual de entrada serão confirmados após o deploy.
+
+## Verificação anterior preservada
+
 # Verificação da BETA 1.7.1-beta.1 · Questões traduzidas
 
 Verificação em 30/09/2026. As 111 questões iniciais (86 POO e 25 Web) têm título, enunciado, alternativas, itens de associação e explicação em português, inglês, espanhol e italiano. Código, identificadores e palavras-chave permanecem iguais. A prévia das questões no painel do professor também acompanha o idioma.

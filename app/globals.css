@@ -1543,3 +1543,50 @@ input[type="checkbox"] {
 .question-translations legend{padding:0 8px;color:#69f5de;font-weight:700}
 .content-language-notice{padding:10px 12px;background:#23314b;border-left:3px solid #ffdb84;border-radius:6px;font-size:13px;color:#f0dfb8}
 @media(max-width:600px){.language-selector>span{display:none}.language-selector select{min-width:100px}.topbar-right{flex-wrap:wrap;gap:8px}}
+
+/* Classroom invitations: local SVG QR and a dedicated projection screen. */
+.room-invite-card {grid-column:1/-1;display:flex;align-items:center;gap:28px;padding:26px;background:linear-gradient(120deg,#172b39,#172139);border:1px solid #38576b;border-radius:18px;}
+.invite-qr {display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff;color:#0b1325;border-radius:14px;overflow:hidden;}
+.invite-qr svg {display:block;max-width:100%;height:auto;}
+.room-invite-card .invite-qr {width:184px;min-height:184px;}
+.room-invite-details {min-width:0;flex:1;}
+.room-invite-details h2 {font-size:23px;margin:12px 0;}
+.room-invite-details p {color:var(--muted);line-height:1.6;max-width:780px;margin:10px 0;}
+.invite-code-row {display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin:12px 0;}
+.invite-code-row span {color:var(--muted);font-size:13px;}
+.invite-code-row strong {font-family:'Space Grotesk',monospace;font-size:30px;letter-spacing:4px;color:var(--mint);user-select:all;}
+.invite-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px;}
+.invite-link {display:block;overflow-wrap:anywhere;color:var(--mint);font-size:13px;margin-bottom:18px;}
+.invite-copy {min-width:0;}
+.invite-notice {color:var(--mint);font-size:13px;line-height:1.5;margin:12px 0 0;max-width:550px;}
+.invite-received {background:#183a39;color:#b7f9e8;border:1px solid #376c63;border-radius:10px;padding:12px 16px;line-height:1.5;}
+.room-projection {min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 25% 45%,#153a43 0,transparent 55%),#0b1325;}
+.projection-header {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 4vw;border-bottom:1px solid var(--line);}
+.projection-controls {display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.projection-main {width:100%;max-width:1800px;margin:auto;flex:1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:48px;align-content:center;align-items:center;padding:48px 5vw;}
+.projection-code {min-width:0;}
+.projection-code h1 {font-size:clamp(24px,3vw,44px);margin:20px 0 12px;font-weight:500;}
+.projection-digits {display:block;font-family:'Space Grotesk',monospace;font-size:clamp(44px,7.7vw,132px);letter-spacing:.04em;line-height:1.2;color:var(--mint);font-variant-numeric:tabular-nums;white-space:nowrap;user-select:all;}
+.projection-code > p {font-size:clamp(17px,1.5vw,24px);color:#cad8e4;line-height:1.6;max-width:650px;margin:25px 0;}
+.projection-scan {min-width:0;text-align:center;}
+.projection-scan .invite-qr {width:min(100%,400px);aspect-ratio:1;margin:0 auto;padding:0;box-shadow:0 16px 60px #0004;}
+.projection-scan h2 {font-size:clamp(20px,1.7vw,28px);line-height:1.35;margin:24px 0 12px;}
+.projection-scan p {font-size:16px;line-height:1.6;color:var(--muted);max-width:420px;margin:0 auto;}
+.projection-link {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;border-top:1px solid #ffffff18;padding-top:28px;min-width:0;}
+.projection-link span {color:var(--muted);font-size:14px;}
+.projection-link a {color:var(--mint);overflow-wrap:anywhere;font-size:clamp(14px,1.3vw,20px);user-select:all;}
+.room-projection footer {text-align:center;padding:20px;color:var(--muted);font-size:14px;}
+.projection-invalid {flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:32px;text-align:center;}
+@media(max-width:760px){
+ .room-invite-card {flex-direction:column;align-items:flex-start;gap:20px;padding:22px;}
+ .room-invite-card .invite-qr {align-self:center;}
+ .room-invite-details h2 {font-size:21px;}
+ .projection-header {padding:18px;gap:18px;flex-wrap:wrap;}
+ .projection-header .brand {font-size:20px;}
+ .projection-controls {width:100%;justify-content:space-between;gap:10px;}
+ .projection-main {grid-template-columns:minmax(0,1fr);gap:32px;padding:32px 22px;text-align:center;}
+ .projection-digits {font-size:clamp(36px,10.8vw,80px);}
+ .projection-code .invite-actions {justify-content:center;}
+ .projection-scan .invite-qr {width:min(78vw,320px);}
+ .projection-link {flex-direction:column;}
+}

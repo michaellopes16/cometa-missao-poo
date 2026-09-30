@@ -23,7 +23,7 @@ As figuras e as legendas também estão disponíveis em [formatos para artigo e 
 ## Jogar
 
 1. O professor abre **Sou professor**, cria sua conta com e-mail, senha e chave da instituição (somente no cadastro). Guarda o código privado de recuperação e escolhe uma disciplina para criar a sala. Nas próximas aulas, entra com e-mail e senha.
-2. Compartilha o convite ou código de 8 caracteres. Cada aluno entra pelo próprio dispositivo, escolhe um nome e um personagem.
+2. Compartilha o convite, o QR Code ou o código de 8 caracteres. Cada aluno entra pelo próprio dispositivo, escolhe um nome e um personagem.
 3. Ao iniciar, o servidor distribui os alunos aleatoriamente e de forma equilibrada entre as três rotas iniciais. O caminho sorteado aparece em destaque para cada aluno; os entroncamentos ligam as três rotas, cada uma com impulsos, meteoros e famílias de cartas diferentes.
 4. Cada arena recebe até cinco alunos, na ordem de entrada. Só o jogador indicado na fila pode lançar o dado; as outras arenas jogam em paralelo. O professor inicia uma arena ou todas as que aguardam. Cada aluno vê sua posição na fila e quem está jogando. O resultado permanece visível. Arraste o seu avatar à casa iluminada (ou use Confirmar casa). Apenas o destino validado pelo servidor é aceito. Depois, puxe uma carta do deck para revelar uma questão ou minijogo. Impulsos, meteoros e desvios também pedem a confirmação do movimento.
 5. Uma resposta correta rende um avanço aleatório, confirmado arrastando o avatar. A insígnia só é concedida ao parar em uma das três casas da estação daquele tema e acertar sua carta. Erros de treino geram recuo aleatório; na estação, recuam ao acesso e bloqueiam a passagem; no entroncamento, desviam para outra rota. O professor configura os limites: avanço entre 1 e 6 casas; recuo entre 0 e 4.
@@ -32,6 +32,16 @@ As figuras e as legendas também estão disponíveis em [formatos para artigo e 
 Cada turno tem de 30 a 300 segundos e seu relógio começa quando o jogador é ativado. Quem não lança mantém sua posição; uma carta não puxada ou um desafio não respondido conta como erro. Ao esgotar o tempo, movimentos pendentes são resolvidos automaticamente para a fila não travar. Após os cinco turnos há 5 segundos de revisão entre rodadas, que o professor pode antecipar. Deslocamentos extras não ativam outra casa na mesma rodada. O relatório CSV separa acertos e tentativas por tema; a posição no tabuleiro não é uma nota pedagógica.
 
 Banco inicial de POO: classes e objetos, encapsulamento, construtores, agregação/composição e herança/polimorfismo (opcional). As explicações aparecem após a resposta. O jogo não executa código Java enviado por alunos.
+
+## QR Code e projeção · BETA 1.7.2
+
+Na sala, o painel **Arenas da turma** mostra o QR Code, o código e o link do convite. O QR Code é gerado na própria aplicação, sem serviço externo, e abre `/?sala=CODIGO` com a sala já preenchida. O aluno informa seu nome e escolhe um explorador; a entrada continua validada pelo servidor e os grupos de cinco são criados automaticamente.
+
+Use **Exibir em tela grande** no painel ou o ícone de QR Code no cabeçalho do professor para projetar um código grande e um QR Code de alto contraste antes da partida. **Voltar à sala** recupera a sessão do professor; abrir a projeção não inicia as arenas. Também é possível copiar o código ou o link.
+
+Um convite para outra turma tem prioridade sobre uma sessão anterior no navegador. Um convite para a mesma sala preserva a sessão existente. O link e o QR contêm apenas o código público, sem tokens, senhas ou dados de alunos, e valem para todas as arenas da turma. As instruções acompanham os quatro idiomas.
+
+O convite utiliza o endereço em que o jogo foi aberto. Em testes por rede local, abra o jogo pelo IP da máquina acessível aos celulares; em produção, utilize o endereço público da Vercel.
 
 ## Idiomas · BETA 1.7.1
 
