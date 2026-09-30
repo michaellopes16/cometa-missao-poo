@@ -6,6 +6,10 @@ Verificação em 30/09/2026. Interface em português, inglês, espanhol e italia
 
 As figuras metodológicas do fluxo geral e da arquitetura foram verificadas e adicionadas ao README em PNG, SVG e PDF vetoriais. Representam a BETA 1.6; os fluxos de jogo e infraestrutura continuam válidos na 1.7.
 
+GitHub: código da BETA 1.7 no commit 6693d8fa4965fbeba13a79233794f067c4adec98. A execução 36778046605 confirmou testes e build com sucesso.
+
+Publicação da 1.7 pendente de renovação da autenticação da CLI Vercel. A página de autorização manteve Allow Access desabilitado; o conector não disponibilizou a operação deploy_to_vercel. A consulta confirmou que a produção continua na BETA 1.6 (dpl_DShFNEbxCsrh3JNUkrQjY7MWLSmo). A interface publicada da 1.7 ainda precisa de verificação visual após o deploy.
+
 ## Verificação anterior preservada
 
 # Verificação da BETA 1.6.0-beta.1 · Missão COMETA
