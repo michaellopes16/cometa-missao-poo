@@ -38,6 +38,15 @@ export type Assignment = {
   correct?: boolean;
   delta?: number;
   response?: number[];
+  reward?: Topic;
+  badgeEarned?: Topic;
+};
+export type PendingMove = {
+  position: number;
+  route: number;
+  reason: string;
+  after: "land" | "deck" | "done";
+  shortcut?: boolean;
 };
 export type Player = {
   id: string;
@@ -45,12 +54,15 @@ export type Player = {
   name: string;
   mascot: number;
   route: number;
+  initialRoute?: number;
+  blockedStation?: Topic;
   position: number;
   badges: Topic[];
   correct: number;
   attempts: number;
   seen: string[];
-  phase: "roll" | "challenge" | "done";
+  phase: "roll" | "move" | "deck" | "challenge" | "done";
+  pendingMove?: PendingMove;
   assignment?: Assignment;
   lastRoll?: number;
   lastEffect?: string;
@@ -90,6 +102,8 @@ export type PublicPlayer = Pick<
   | "name"
   | "mascot"
   | "route"
+  | "initialRoute"
+  | "blockedStation"
   | "position"
   | "badges"
   | "correct"
@@ -113,13 +127,15 @@ export type GameView = {
   winnerIds: string[];
   finishReason?: string;
   isHost: boolean;
-  me?: PublicPlayer;
+  me?: PublicPlayer & { pendingMove?: PendingMove };
   challenge?: PublicChallenge;
+  stationReward?: Topic;
   feedback?: {
     correct: boolean;
     delta: number;
     explanation: string;
     answer: string[];
+    badgeEarned?: Topic;
   };
   report?: {
     name: string;

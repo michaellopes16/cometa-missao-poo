@@ -31,7 +31,7 @@ const host = await call({
   action: "create",
   name: "Verificação · POO",
   settings,
-  teacherKey: process.env.TEST_TEACHER_KEY || "",
+  teacherKey: process.env.TEST_TEACHER_KEY || process.env.TEACHER_KEY || "",
 });
 assert.equal(host.status, 201);
 const { code, token } = host.data;
@@ -52,6 +52,7 @@ assert.equal(
   403,
 );
 assert.equal((await call({ action: "start", code }, token)).status, 200);
+assert.equal((await call({ action: "return", code, round: 1, topic: "fundamentos" }, students[0].data.token)).status, 400);
 const rolls = await Promise.all(
   students.map((s) => call({ action: "roll", code, round: 1 }, s.data.token)),
 );
@@ -68,12 +69,27 @@ assert.equal(
     .status,
   400,
 );
-const idx = rolls.findIndex((r) => r.data.challenge);
+const landed = [];
+for(const student of students) {
+ let state=(await read(code,student.data.token)).data;
+ while(state.me.pendingMove) {
+  const pending=state.me.pendingMove;
+  const invalid=await call({action:"place",code,round:1,position:pending.position,route:(pending.route+1)%3},student.data.token);
+  assert.equal(invalid.status,400);
+  state=(await call({action:"place",code,round:1,position:pending.position,route:pending.route},student.data.token)).data;
+ }
+ if(state.me.phase==="deck") {
+  assert.equal(state.challenge,undefined);
+  state=(await call({action:"draw",code,round:1},student.data.token)).data;
+ }
+ landed.push(state);
+}
+const idx = landed.findIndex((r) => r.challenge);
 assert(idx >= 0);
-const q = rolls[idx].data.challenge;
+const q = landed[idx].challenge;
 assert(!("answer" in q));
 assert(!("explanation" in q));
-assert(!("report" in rolls[idx].data));
+assert(!("report" in landed[idx]));
 const answer =
   q.kind === "order"
     ? q.options.map((_, i) => i)
@@ -122,7 +138,8 @@ assert.equal((await call({ action: "finish", code }, token)).status, 200);
 const report = (await read(code, token)).data;
 assert.equal(report.phase, "finished");
 assert.equal(report.report.length, 30);
-assert.equal(report.report[idx].attempts, 1);
+// Concurrent joins may be persisted in a different order than the input array.
+assert.equal(report.report.find(p=>p.name===landed[idx].me.name).attempts, 1);
 console.log(
   "PASS: 30 sessões simultâneas, rotas equilibradas, autorização, concorrência de respostas, sincronização de chat, moderação e relatório.",
 );

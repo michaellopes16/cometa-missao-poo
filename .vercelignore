@@ -1,0 +1,10 @@
+.env*
+!.env.example
+.data/
+.next/
+node_modules/
+artifacts/
+docs/
+tests/
+*.zip
+*.tsbuildinfo

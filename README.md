@@ -6,12 +6,12 @@ Jogo educativo de tabuleiro e cartas para turmas de programação orientada a ob
 
 1. O professor abre **Sou professor**, informa a chave da instituição, escolhe os conteúdos e cria uma sala.
 2. Compartilha o convite ou código de 8 caracteres. Cada aluno entra pelo próprio dispositivo, escolhe um nome e um personagem.
-3. Ao iniciar, o servidor distribui os alunos aleatoriamente e de forma equilibrada entre três rotas.
-4. Todos lançam o dado na mesma rodada. Casas de carta apresentam questões; casas de minijogo apresentam ordenação de código, associação de conceitos ou identificação de erros. Portais trocam a rota; eventos alteram a posição.
-5. Uma resposta correta rende uma insígnia do tema e um avanço aleatório. Erros geram recuo aleatório. O professor configura os limites: avanço entre 1 e 6 casas; recuo entre 0 e 4.
-6. Vence quem volta à base (casa 30) com todas as insígnias. Sem todas, retorna à casa 26. Vencedores na mesma rodada empatam. Ao atingir o limite de rodadas ou encerrar manualmente, a classificação usa insígnias, posição e acertos.
+3. Ao iniciar, o servidor distribui os alunos aleatoriamente e de forma equilibrada entre as três rotas iniciais. O caminho sorteado aparece em destaque para cada aluno; os entroncamentos ligam as três rotas, cada uma com impulsos, meteoros e famílias de cartas diferentes.
+4. Todos lançam o dado na mesma rodada. O resultado permanece visível. Arraste o seu avatar à casa iluminada (ou use Confirmar casa). Apenas o destino validado pelo servidor é aceito. Depois, puxe uma carta do deck para revelar uma questão ou minijogo. Impulsos, meteoros e desvios também pedem a confirmação do movimento.
+5. Uma resposta correta rende um avanço aleatório, confirmado arrastando o avatar. A insígnia só é concedida ao parar em uma das três casas da estação daquele tema e acertar sua carta. Erros de treino geram recuo aleatório; na estação, recuam ao acesso e bloqueiam a passagem; no entroncamento, desviam para outra rota. O professor configura os limites: avanço entre 1 e 6 casas; recuo entre 0 e 4.
+6. Vence quem volta à base (casa 30) com todas as insígnias. O dado e os bônus não ultrapassam estações pendentes. Após errar na estação, é obrigatório voltar pelo atalho e acertar antes de continuar. Vencedores na mesma rodada empatam. Ao atingir o limite ou encerrar manualmente, não há vencedor sem coleção completa e chegada à base; o relatório mantém o desempenho da turma.
 
-Cada rodada tem de 30 a 300 segundos. Quem não lança mantém sua posição; um desafio aberto e não respondido conta como erro. Há 9 segundos de revisão entre rodadas, que o professor pode antecipar. Deslocamentos extras não ativam outra casa na mesma rodada. O relatório CSV separa acertos e tentativas por tema; a posição no tabuleiro não é uma nota pedagógica.
+Cada rodada tem de 30 a 300 segundos. Quem não lança mantém sua posição; uma carta não puxada ou um desafio não respondido conta como erro. Ao esgotar o tempo, movimentos pendentes são resolvidos automaticamente para a rodada não travar. Há 9 segundos de revisão entre rodadas, que o professor pode antecipar. Deslocamentos extras não ativam outra casa na mesma rodada. O relatório CSV separa acertos e tentativas por tema; a posição no tabuleiro não é uma nota pedagógica.
 
 Conteúdos: classes e objetos, encapsulamento, construtores, agregação/composição e herança/polimorfismo (opcional). As explicações aparecem após a resposta. O jogo não executa código Java enviado por alunos.
 
@@ -27,7 +27,9 @@ npm run dev
 
 Abra http://localhost:3000. Para testar professor e aluno, use navegadores ou perfis diferentes. A sessão permanece no mesmo navegador após recarregar ou fechar a aba. O botão **Sair** apaga a credencial local: não há recuperação de contas nesta versão.
 
-Com `LOCAL_GAME_STORE=1` e sem `DATABASE_URL`, as salas são guardadas em `.data/`. Esse modo serve apenas para desenvolvimento em um único processo; é bloqueado na Vercel. Nunca publique `.data/` nem arquivos `.env`.
+A chave `TEACHER_KEY` é validada tanto no ambiente local quanto na Vercel. Use o nome correto `.env.local` (e não `.evn.local`), informe a mesma chave no formulário e reinicie o servidor depois de alterar o arquivo.
+
+Com `LOCAL_GAME_STORE=1` e sem `DATABASE_URL`, as salas são guardadas em `.data/`. No modo `npm run dev`, o armazenamento local também é habilitado automaticamente quando não há banco configurado. Esse modo serve apenas para desenvolvimento em um único processo; é bloqueado na Vercel. Nunca publique `.data/` nem arquivos `.env`.
 
 ## Banco e Vercel
 
@@ -44,7 +46,7 @@ A aplicação está preparada para Next.js na Vercel com PostgreSQL externo. Nã
 
 A configuração inclui região `gru1`. A infraestrutura usa atualizações a cada 2 segundos com a aba visível (8 segundos em segundo plano), sem conexão WebSocket persistente. Alunos jogam simultaneamente por rodada; chat e posições propagam na próxima atualização. O relógio usa referência do servidor. Rodadas vencidas são processadas na próxima requisição; não dependem de cron.
 
-A interface permite até 40 participantes por sala. A integração local foi verificada com 30 sessões concorrentes. Isso **não é uma medição de capacidade em produção**: a latência, o pool e os custos do banco devem ser observados na implantação real.
+A interface permite até 40 participantes por sala. A integração local e a publicada foram verificadas com 30 sessões concorrentes. Esse teste funcional não substitui uma medição de capacidade: a latência, o pool e os custos do banco devem ser observados no uso real.
 
 ## Chat e privacidade
 
@@ -81,4 +83,69 @@ A integração cria uma sala de teste e 30 participantes, testa autorização do
 - `public/`: ilustrações fornecidas para este projeto; preserve os direitos dos autores.
 - `.github/workflows/check.yml`: testes e build para alterações no GitHub.
 
-Os desenhos foram reaproveitados das referências fornecidas. A identidade visual do aplicativo usa tons espaciais escuros, verde, lilás e amarelo. Esta versão é um piloto funcional para validação pedagógica; publicação e testes com o banco hospedado dependem da configuração das contas e variáveis acima.
+Os desenhos foram reaproveitados das referências fornecidas, com a cena ampliada. A identidade visual do aplicativo usa tons espaciais escuros, verde, lilás e amarelo. Esta versão é um piloto funcional para validação pedagógica, publicado e testado com o banco hospedado.
+
+## Versão 1.3.0
+
+- Cena espacial ampliada, três rotas independentes de 30 casas cada, início e chegada na mesma base. Cada rota tem seu próprio acesso de três casas às estações. Apenas os entroncamentos permitem mudar de caminho.
+- Personagens com fundo transparente e bases de peças de jogo, sem cartas. Mapa com zoom até 400%, arraste, pinça e atalhos Minha região / Mapa todo.
+- Dado com pontos e resultado numérico persistente.
+- Movimento manual validado no servidor, inclusive após impulsos, meteoros, entroncamentos e respostas. A confirmação por botão permite jogar sem arrastar.
+- Deck de cartas: a pergunta só sai na API depois de puxar a carta. Questões e regras pedagógicas preservadas.
+- Origem de requisição validada para o endereço local, rede local e domínios Vercel do projeto.
+
+## Estações, coleção e atalhos
+
+A partida usa cinco conteúdos por padrão; o professor pode ajustar os temas. Cada conteúdo habilitado corresponde a uma insígnia da coleção. As três rotas passam pelas mesmas estações e têm 30 casas. As casas usam símbolos; o número exato de destino aparece no movimento e no destaque do mapa.
+
+| Estação | Casas válidas | Conteúdo | Insígnia |
+| --- | --- | --- | --- |
+| Observatório Cristal | 3, 4, 5 | Classes e objetos | Explorador de objetos |
+| Domo de Proteção | 9, 10, 11 | Encapsulamento | Guardião de dados |
+| Oficina Estelar | 15, 16, 17 | Construtores | Arquiteto estelar |
+| Central de Conexões | 21, 22, 23 | Agregação e composição | Mestre das conexões |
+| Antena Evolução | 27, 28, 29 | Herança e polimorfismo | Pioneiro da evolução |
+
+Para coletar, é preciso parar em uma das três casas da estação, puxar a carta e acertar. O dado e os impulsos param na primeira estação pendente; cartas de treino fora das estações alteram o movimento sem conceder insígnias. Um recuo, erro ou mudança de circuito não apaga a coleção. Estações de conteúdos desativados servem para treino dos temas da partida e não acrescentam insígnias.
+
+O inventário mostra a coleção, a estação e as casas de cada insígnia. O inventário fica abaixo do chat e usa cinco fichas ilustradas: cristal, gota, engrenagem, elos e estrela. Se houver erro na estação, o personagem recua ao acesso e o dado é bloqueado: na próxima rodada, aparece **Voltar por atalho**. Use antes de lançar o dado: o retorno substitui o movimento da rodada, retorna pela ligação de acesso da própria rota e leva à casa central da estação. O destino é validado; ainda é necessário acertar uma nova carta. Não há acesso antecipado ou insígnia automática pelo atalho.
+
+Os caminhos adicionais são Corredor Nebulosa, Circuito Solar e Trilha Cometa. A distribuição inicial permanece aleatória e equilibrada entre Órbita Cristal, Vale Lunar e Rota Aurora; a interface explica o sorteio e preserva o nome da rota inicial mesmo após mudar de circuito.
+
+## Publicar e atualizar pelo terminal
+
+Versão 1.3.0 publicada em **https://cometa-missao-poo.vercel.app** em 29/09/2026. Projeto Vercel: `cometa-missao-poo`, equipe `mlb-9659s-projects`. PostgreSQL Neon gratuito em São Paulo; `DATABASE_URL` e `TEACHER_KEY` configuradas em Production e Preview. A chave é a mesma fornecida no arquivo local e não faz parte deste ZIP.
+
+Para associar uma nova cópia ao projeto existente e atualizar o mesmo endereço:
+
+```sh
+npx vercel login
+npx vercel link --project cometa-missao-poo --scope mlb-9659s-projects
+npm ci
+npm test
+npm run typecheck
+npm run build
+npx vercel deploy --prod --scope mlb-9659s-projects
+```
+
+Não recrie as variáveis ou o banco para uma atualização comum. O ZIP não inclui `.vercel/`, credenciais ou arquivos de ambiente.
+
+Para uma implantação independente:
+
+Depois de conectar sua conta Vercel e criar/configurar PostgreSQL:
+
+```sh
+npx vercel login
+npx vercel link
+npx vercel env add DATABASE_URL production
+npx vercel env add TEACHER_KEY production
+npx vercel --prod
+```
+
+Os dois comandos `env add` solicitam os valores no terminal. Não envie segredos em mensagens ou inclua-os no ZIP. A pasta `.vercel/` criada por `link` associa o checkout ao mesmo projeto. Para ajustes posteriores, mantenha essa pasta local, altere o código, execute os testes/build e publique novamente com `npx vercel --prod`. Se usar GitHub conectado à Vercel, o envio à branch de produção também pode disparar a atualização.
+
+## Rotas e entroncamentos — versão 1.3
+
+Órbita Cristal favorece o começo e tem meteoros no fim; Vale Lunar dificulta o início e oferece impulsos depois do domo; Aurora concentra meteoros no miolo. Nos entroncamentos (6, 12, 18 e 24), Cristal usa ordenação, Lunar usa associação e Aurora usa depuração. Errar força o desvio para a próxima rota e conserva todas as insígnias. Cada rota tem 30 casas e três casas de acesso por estação. As perguntas originais foram preservadas; a distribuição e os tipos de carta variam.
+
+Uma estação com tema desativado não bloqueia nem concede insígnia. A coleção exigida corresponde a todos os temas habilitados pelo professor (cinco por padrão). Partidas anteriores conservam posição e coleção ao converter os antigos seis circuitos em três.

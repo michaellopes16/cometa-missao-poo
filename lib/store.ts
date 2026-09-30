@@ -11,9 +11,9 @@ const g = globalThis as unknown as {
 const directory = path.join(process.cwd(), ".data");
 function local() {
   if (process.env.DATABASE_URL) return false;
-  if (process.env.VERCEL || process.env.LOCAL_GAME_STORE !== "1")
+  if (process.env.VERCEL || (process.env.NODE_ENV === "production" && process.env.LOCAL_GAME_STORE !== "1"))
     throw new GameError(
-      "O servidor precisa ser configurado pelo responsável antes de abrir salas.",
+      process.env.VERCEL ? "Configure DATABASE_URL com PostgreSQL nas variáveis da Vercel para abrir salas." : "Defina LOCAL_GAME_STORE=1 em .env.local para testar sem banco e reinicie o servidor.",
       503,
     );
   return true;
@@ -38,6 +38,14 @@ export async function pool() {
   }
   await g.gameInit;
   return g.gamePool;
+}
+// Existing rooms keep progress and badges when the former six circuits become three.
+function normalizeRoutes(room:Room) {
+ for(const p of room.players) {
+  p.route=p.route%3;
+  if(p.initialRoute!==undefined)p.initialRoute%=3;
+  if(p.pendingMove)p.pendingMove.route%=3;
+ }
 }
 async function lock<T>(fn: () => Promise<T>): Promise<T> {
   const before = g.gameLock ?? Promise.resolve();
@@ -79,6 +87,7 @@ export async function withRoom<T>(
       } catch {
         throw new GameError("Sala não encontrada. Confira o código.", 404);
       }
+      normalizeRoutes(room);
       const result = fn(room);
       room.version++;
       await fs.writeFile(file + ".tmp", JSON.stringify(room), { mode: 0o600 });
@@ -96,6 +105,7 @@ export async function withRoom<T>(
     if (!result.rows.length)
       throw new GameError("Sala não encontrada. Confira o código.", 404);
     const room = result.rows[0].state as Room;
+    normalizeRoutes(room);
     const response = fn(room);
     room.version++;
     await c.query("UPDATE cometa_rooms SET state=$2 WHERE code=$1", [

@@ -5,6 +5,8 @@ import {
   joinRoom,
   start,
   roll,
+  place,
+  draw,
   answer,
   token,
   view,
@@ -33,6 +35,11 @@ function setup(n = 3) {
   start(r);
   return { r, host, tokens };
 }
+function playRoll(r: Parameters<typeof roll>[0],p: Parameters<typeof roll>[1]) {
+  roll(r,p);
+  while(p.pendingMove) { const pending=p.pendingMove;place(r,p,pending.position,pending.route); }
+  if(p.phase === "deck") draw(r,p);
+}
 test("sorteio inicial equilibra 30 alunos nas três rotas", () => {
   const { r } = setup(30);
   assert.deepEqual(
@@ -42,7 +49,7 @@ test("sorteio inicial equilibra 30 alunos nas três rotas", () => {
 });
 test("sessão inválida é rejeitada e gabaritos não saem na resposta pública", () => {
   const { r, tokens } = setup();
-  roll(r, r.players[0]);
+  playRoll(r, r.players[0]);
   const v = view(r, tokens[0]);
   assert(!JSON.stringify(v).includes("tokenHash"));
   assert(!JSON.stringify(v).includes("hostHash"));
@@ -54,13 +61,13 @@ test("uma resposta só altera a posição uma vez; intervalo e insígnia correto
   for (let i = 0; i < 50; i++) {
     const { r } = setup();
     const p = r.players[0];
-    roll(r, p);
+    playRoll(r, p);
     if (p.assignment) {
       const expected = p.assignment.challenge.answer;
       answer(r, p, expected);
       assert(p.assignment.delta! >= 1 && p.assignment.delta! <= 4);
       assert.equal(p.correct, 1);
-      assert.equal(p.badges.length, 1);
+      assert.equal(p.badges.length, p.assignment.reward ? 1 : 0);
       const pos = p.position;
       assert.throws(() => answer(r, p, expected));
       assert.equal(p.position, pos);
@@ -71,7 +78,7 @@ test("punição respeita limites e a posição nunca fica negativa", () => {
   for (let i = 0; i < 40; i++) {
     const { r } = setup();
     const p = r.players[0];
-    roll(r, p);
+    playRoll(r, p);
     if (p.assignment?.challenge.kind === "quiz") {
       const q = p.assignment.challenge;
       answer(r, p, [(q.answer[0] + 1) % q.options.length]);
@@ -83,7 +90,7 @@ test("punição respeita limites e a posição nunca fica negativa", () => {
 });
 test("prazo encerra rodada e ausência de lançamento não recebe penalidade", () => {
   const { r } = setup();
-  roll(r, r.players[0]);
+  playRoll(r, r.players[0]);
   r.deadline = Date.now() - 1;
   tick(r);
   assert.equal(r.phase, "review");
@@ -121,12 +128,51 @@ test("todos os desafios têm soluções válidas, e há três tipos de minijogo 
     for (const kind of ["quiz", "order", "match", "debug"])
       assert(CHALLENGES.some((q) => q.topic === topic && q.kind === kind));
 });
-test("classificação prioriza posição antes do total de acertos", () => {
+test("encerramento manual não declara vencedor sem coleção e chegada", () => {
   const { r } = setup(2);
   r.players[0].position = 20;
   r.players[0].correct = 1;
   r.players[1].position = 19;
   r.players[1].correct = 50;
   hostAction(r, "finish");
-  assert.deepEqual(r.winnerIds, [r.players[0].id]);
+  assert.deepEqual(r.winnerIds, []);
+});
+
+test("dado aguarda movimento validado e carta só é revelada ao puxar",()=>{
+  const {r,tokens}=setup(2),p=r.players[0];
+  roll(r,p);
+  assert.equal(p.position,0);
+  assert.equal(p.phase,"move");
+  assert(p.lastRoll!>=1&&p.lastRoll!<=6);
+  const pending=p.pendingMove!;
+  assert.throws(()=>place(r,p,pending.position,(pending.route+1)%3));
+  assert.throws(()=>place(r,p,0,pending.route));
+  assert.equal(p.position,0);
+  while(p.pendingMove){const m=p.pendingMove;place(r,p,m.position,m.route);}
+  if(String(p.phase)==="deck") {
+    assert.equal(view(r,tokens[0]).challenge,undefined);
+    assert.throws(()=>answer(r,p,p.assignment!.challenge.answer));
+    draw(r,p);
+    assert(view(r,tokens[0]).challenge);
+    assert.throws(()=>draw(r,p));
+    answer(r,p,p.assignment!.challenge.answer);
+    assert.equal(p.phase,"move");
+    const move=p.pendingMove!;place(r,p,move.position,move.route);
+    assert.equal(p.phase,"done");
+    assert.throws(()=>place(r,p,move.position,move.route));
+  }
+});
+test("tempo esgotado resolve movimentos e decks sem travar a rodada",()=>{
+ const {r}=setup(3);
+ roll(r,r.players[0]);
+ playRoll(r,r.players[1]);
+ r.deadline=Date.now()-1;tick(r);
+ assert.equal(r.phase,"review");
+ assert(r.players.every(p=>p.phase==="done"&&!p.pendingMove));
+});
+
+test("retorno à base exige a coleção completa",()=>{
+ const {r}=setup(2),p=r.players[0];p.position=29;roll(r,p);
+ assert.equal(p.pendingMove!.position,4);assert.match(p.pendingMove!.reason,/Passagem bloqueada/);
+ assert.equal(p.position,29);const m=p.pendingMove!;place(r,p,m.position,m.route);assert.equal(p.position,4);
 });

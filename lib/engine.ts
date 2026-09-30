@@ -5,6 +5,7 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 import { CHALLENGES } from "./challenges";
+import { STATIONS, stationAt, spaceKind, spaceEffect, challengeKinds, JUNCTIONS } from "./stations";
 import {
   GameView,
   Room,
@@ -13,6 +14,7 @@ import {
   ChallengeKind,
   TOPICS,
   Topic,
+  ROUTES,
 } from "./types";
 export class GameError extends Error {
   constructor(
@@ -128,10 +130,11 @@ function finish(r: Room, reason: string, winners?: string[]) {
   r.phase = "finished";
   r.deadline = 0;
   r.finishReason = reason;
+  for (const p of r.players) p.pendingMove = undefined;
   const a = active(r);
   const best = [...a].sort((x, y) => compare(y, x))[0];
   r.winnerIds =
-    winners ?? a.filter((p) => best && compare(p, best) === 0).map((p) => p.id);
+    winners ?? a.filter((p) => p.position >= 30 && r.settings.topics.every(t=>p.badges.includes(t))).map((p) => p.id);
   system(r, `Missão encerrada. ${reason}`);
 }
 function newRound(r: Room) {
@@ -141,6 +144,7 @@ function newRound(r: Room) {
   for (const p of active(r)) {
     p.phase = "roll";
     p.assignment = undefined;
+    p.pendingMove = undefined;
     p.lastRoll = undefined;
     p.lastEffect = undefined;
   }
@@ -153,36 +157,23 @@ export function start(r: Room) {
   const routes = shuffle([0, 1, 2]);
   shuffle(a).forEach((p, i) => {
     p.route = routes[i % 3];
+    p.initialRoute = p.route;
   });
   system(
     r,
-    "Rotas iniciais sorteadas de forma equilibrada. Colete as insígnias e volte à base!",
+    "Sorteio concluído: cada explorador começa em uma das três rotas iniciais, com distribuição equilibrada. As três rotas têm vantagens, obstáculos e cartas diferentes. Todas visitam as cinco estações. Acerte a carta da estação para liberar a passagem; um erro exige voltar pelo atalho. Nos entroncamentos, errar desvia para outra rota!",
   );
   newRound(r);
 }
-export function tile(
-  position: number,
-): "base" | "event" | "portal" | "mini" | "card" {
-  if (position === 0 || position >= 30) return "base";
-  if ([4, 10, 16, 24].includes(position)) return "event";
-  if ([8, 20, 27].includes(position)) return "portal";
-  if (position % 3 === 0) return "mini";
-  return "card";
-}
-function move(r: Room, p: Player, delta: number) {
-  p.position = Math.min(30, Math.max(0, p.position + delta));
-  if (p.position === 30 && p.badges.length < r.settings.topics.length) {
-    p.position = 26;
-    p.lastEffect =
-      "Faltam insígnias. Volte à estação 26 para continuar estudando.";
-  }
-}
+export const tile = spaceKind;
 function assign(r: Room, p: Player, mini: boolean) {
+  const station = stationAt(p.position);
+  const reward = station && r.settings.topics.includes(station.topic) ? station.topic : undefined;
   const missing = r.settings.topics.filter((t) => !p.badges.includes(t));
-  const topic = missing.length
+  const topic = reward ?? (missing.length
     ? missing[(r.round - 1) % missing.length]
-    : r.settings.topics[(r.round - 1) % r.settings.topics.length];
-  const kinds: ChallengeKind[] = mini ? ["order", "match", "debug"] : ["quiz"];
+    : r.settings.topics[(r.round - 1) % r.settings.topics.length]);
+  const kinds: ChallengeKind[] = challengeKinds(p.route,p.position,mini);
   let pool = CHALLENGES.filter(
     (q) => q.topic === topic && kinds.includes(q.kind),
   );
@@ -197,33 +188,73 @@ function assign(r: Room, p: Player, mini: boolean) {
   };
   p.seen.push(q.id);
   p.seen = p.seen.slice(-80);
-  p.assignment = { challenge: q, answered: false };
+  p.assignment = { challenge: q, answered: false, reward };
   p.phase = "challenge";
+}
+function requestMove(r: Room, p: Player, delta: number, reason: string, after: "land" | "done", route = p.route) {
+  let position = Math.min(30, Math.max(0, p.position + delta));
+  const missing = STATIONS.find(s => r.settings.topics.includes(s.topic) && !p.badges.includes(s.topic) && position > s.houses[2]);
+  const shortcut = !!missing && p.position > missing.houses[2];
+  if (missing) {
+    position = missing.houses[1];
+    reason += ` Passagem bloqueada: conquiste ${missing.badge} no ${missing.name} antes de continuar. ${after === "done" ? "Na próxima rodada, use Voltar por atalho para puxar a carta." : "Puxe a carta desta estação."}`;
+    if(after === "done") p.blockedStation = missing.topic;
+  }
+  p.pendingMove = { position, route, reason, after, shortcut };
+  p.lastEffect = reason;
+  p.phase = "move";
 }
 export function roll(r: Room, p: Player) {
   if (r.phase !== "playing" || p.phase !== "roll")
     throw new GameError("Você já lançou o dado nesta rodada.");
+  if(p.blockedStation) throw new GameError("Sua passagem está bloqueada. Use Voltar por atalho na coleção para tentar a insígnia da estação.");
   p.lastRoll = randomInt(1, 7);
-  move(r, p, p.lastRoll);
-  p.lastEffect = `Dado: ${p.lastRoll}.`;
-  const kind = tile(p.position);
-  if (kind === "event") {
-    const delta = pick([-2, -1, 1, 2]);
-    move(r, p, delta);
-    p.lastEffect =
-      delta > 0
-        ? `Vento solar! Avance ${delta} casa(s).`
-        : `Meteoro! Volte ${Math.abs(delta)} casa(s).`;
-    p.phase = "done";
-  } else if (kind === "portal") {
-    p.route = (p.route + pick([1, 2])) % 3;
-    p.lastEffect = "Portal: você mudou de rota. Resolva a carta para seguir.";
-    assign(r, p, false);
-  } else if (kind === "base" && p.position === 30) {
-    p.phase = "done";
-    p.lastEffect = "Retornou à base com todas as insígnias!";
-  } else assign(r, p, kind === "mini");
+  requestMove(r, p, p.lastRoll, `Dado: ${p.lastRoll}. Arraste seu explorador até a casa indicada.`, "land");
+}
+export function returnToStation(r: Room, p: Player, topic: Topic) {
+  const station = STATIONS.find(s => s.topic === topic);
+  if (r.phase !== "playing" || p.phase !== "roll") throw new GameError("Use o atalho antes de lançar o dado na sua rodada.");
+  if (!station || !r.settings.topics.includes(topic) || p.badges.includes(topic) || (p.position < station.houses[0] && p.blockedStation !== topic))
+    throw new GameError("O atalho está disponível apenas para uma estação já alcançada cuja insígnia ainda falta.");
+  if(p.blockedStation && p.blockedStation!==topic) throw new GameError("Conquiste primeiro a insígnia da estação que bloqueia sua passagem.");
+  const reason = `Atalho de retorno: ${station.name}. Este trajeto usa seu movimento da rodada. Pare na casa iluminada e puxe uma carta para tentar a insígnia.`;
+  p.lastRoll = undefined;
+  p.lastEffect = reason;
+  p.pendingMove = { position: station.houses[1], route: p.route, reason, after: "land", shortcut: true };
+  p.phase = "move";
+}
+export function place(r: Room, p: Player, position: number, route: number) {
+  const pending = p.pendingMove;
+  if (r.phase !== "playing" || p.phase !== "move" || !pending)
+    throw new GameError("Não há movimento pendente.");
+  if (position !== pending.position || route !== pending.route)
+    throw new GameError(`Casa incorreta. Leve seu explorador à casa ${pending.position} de ${ROUTES[pending.route]}.`);
+  p.position = position;
+  p.route = route;
+  p.pendingMove = undefined;
+  if (pending.after === "done") p.phase = "done";
+  else if (pending.after === "deck") { assign(r, p, false); p.phase = "deck"; }
+  else {
+    const kind = tile(p.position,p.route);
+    if (kind === "powerup" || kind === "powerdown") {
+      const delta = spaceEffect(p.position,p.route)!;
+      requestMove(r,p,delta,delta>0?`Impulso solar! Avance ${delta} casas.`:`Campo de meteoros! Recue ${-delta} casas.`,"done");
+    } else if (kind === "base" && p.position === 30) {
+      p.phase = "done";
+      p.lastEffect = "Retornou à base com todas as insígnias!";
+    } else {
+      assign(r, p, kind === "mini" || kind === "junction" || (kind === "station" && p.position % 3 === 0));
+      p.phase = "deck";
+      const station = stationAt(p.position);
+      p.lastEffect = p.assignment?.reward && station ? `Você chegou ao ${station.name}! Acerte a carta para coletar ${station.badge}.` : kind === "junction" ? `Entroncamento! Acerte para seguir em ${ROUTES[p.route]}. Se errar, será desviado para ${ROUTES[(p.route+1)%3]}: outro tipo de desafio e obstáculos adiante.` : "Você chegou! Puxe uma carta de treino: acertos avançam, mas as insígnias são conquistadas nas estações.";
+    }
+  }
   settle(r);
+}
+export function draw(r: Room, p: Player) {
+  if (r.phase !== "playing" || p.phase !== "deck" || !p.assignment || p.assignment.answered)
+    throw new GameError("Não há carta disponível para puxar.");
+  p.phase = "challenge";
 }
 export function answer(r: Room, p: Player, response: number[]) {
   if (
@@ -268,17 +299,31 @@ function applyResult(r: Room, p: Player, correct: boolean) {
   if (correct) {
     p.correct++;
     p.stats[a.challenge.topic]!.correct++;
-    if (!p.badges.includes(a.challenge.topic)) p.badges.push(a.challenge.topic);
+    if (a.reward && !p.badges.includes(a.reward)) {
+      p.badges.push(a.reward);
+      a.badgeEarned = a.reward;
+      if(p.blockedStation===a.reward)p.blockedStation=undefined;
+    }
   }
   const s = r.settings;
   a.delta = correct
     ? randomInt(s.winMin, s.winMax + 1)
     : -randomInt(s.loseMin, s.loseMax + 1);
-  move(r, p, a.delta);
-  p.lastEffect = correct
-    ? `Acertou! Avance ${a.delta} casa(s).`
+  const reason = correct
+    ? `${a.badgeEarned ? `Insígnia conquistada: ${STATIONS.find(s=>s.topic===a.badgeEarned)!.badge}! ` : ""}Acertou! Avance ${a.delta} casa(s).`
     : `Revise a explicação. Volte ${-a.delta} casa(s).`;
-  p.phase = "done";
+  if(!correct && a.reward && !p.badges.includes(a.reward)) {
+    const station=STATIONS.find(s=>s.topic===a.reward)!;
+    p.blockedStation=a.reward;
+    const message=`Insígnia pendente: ${station.badge}. Recue ao acesso da estação. Na próxima rodada, use Voltar por atalho na coleção; a passagem fica bloqueada até acertar.`;
+    p.pendingMove={position:station.houses[0]-1,route:p.route,reason:message,after:"done",shortcut:true};
+    p.phase="move";p.lastEffect=message;
+  } else if(!correct && JUNCTIONS.includes(p.position)) {
+    const route=(p.route+1)%3;
+    const message=`Erro no entroncamento: desvio obrigatório para ${ROUTES[route]}. O próximo trecho tem outros obstáculos e desafios.`;
+    p.pendingMove={position:p.position,route,reason:message,after:"done",shortcut:true};
+    p.phase="move";p.lastEffect=message;
+  } else requestMove(r, p, a.delta, reason, "done");
 }
 function settle(r: Room) {
   if (r.phase !== "playing" || active(r).some((p) => p.phase !== "done"))
@@ -292,11 +337,23 @@ export function tick(r: Room) {
     throw new GameError("Esta sala expirou após 24 horas.", 410);
   if (r.phase === "playing" && Date.now() >= r.deadline) {
     for (const p of active(r)) {
-      if (p.phase === "challenge" && p.assignment) applyResult(r, p, false);
-      else if (p.phase === "roll") {
-        p.phase = "done";
-        p.lastEffect = "Não lançou nesta rodada. Sua posição foi mantida.";
+      // Timeouts resolve pending moves to keep simultaneous rounds progressing.
+      if (p.phase === "move" && p.pendingMove) {
+        const pending = p.pendingMove;
+        place(r, p, pending.position, pending.route);
+        if (p.phase === "move" && p.pendingMove) {
+          const next = p.pendingMove;
+          place(r, p, next.position, next.route);
+        }
       }
+      if ((p.phase === "challenge" || p.phase === "deck") && p.assignment) applyResult(r, p, false);
+      if (p.pendingMove) {
+        p.position = p.pendingMove.position;
+        p.route = p.pendingMove.route;
+        p.pendingMove = undefined;
+      }
+      if (p.phase === "roll") p.lastEffect = "Não lançou nesta rodada. Sua posição foi mantida.";
+      p.phase = "done";
     }
     settle(r);
   }
@@ -307,7 +364,7 @@ export function nextRound(r: Room) {
     throw new GameError("A rodada ainda está em andamento.");
   const winners = active(r)
     .filter(
-      (p) => p.position >= 30 && p.badges.length >= r.settings.topics.length,
+      (p) => p.position >= 30 && r.settings.topics.every(t=>p.badges.includes(t)),
     )
     .map((p) => p.id);
   if (winners.length)
@@ -369,6 +426,8 @@ export function view(r: Room, secret: string): GameView {
     name: p.name,
     mascot: p.mascot,
     route: p.route,
+    initialRoute: p.initialRoute,
+    blockedStation: p.blockedStation,
     position: p.position,
     badges: p.badges,
     correct: p.correct,
@@ -395,9 +454,10 @@ export function view(r: Room, secret: string): GameView {
     winnerIds: r.winnerIds,
     finishReason: r.finishReason,
     isHost,
-    me: players.find((p) => p.id === player?.id),
+    me: player ? { ...players.find((p) => p.id === player.id)!, pendingMove: player.pendingMove } : undefined,
+    stationReward: a && !a.answered ? a.reward : undefined,
     challenge:
-      q && !a?.answered
+      q && !a?.answered && player?.phase === "challenge"
         ? {
             id: q.id,
             topic: q.topic,
@@ -415,6 +475,7 @@ export function view(r: Room, secret: string): GameView {
           delta: a.delta ?? 0,
           explanation: q!.explanation,
           answer: q!.answer.map((i) => q!.options[i]),
+          badgeEarned: a.badgeEarned,
         }
       : undefined,
     report: isHost

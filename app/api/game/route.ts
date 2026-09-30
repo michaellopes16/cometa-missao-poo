@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import * as engine from "@/lib/engine";
 import * as store from "@/lib/store";
+import { validateOrigin, validateTeacherKey } from "@/lib/config";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 export const dynamic = "force-dynamic";
@@ -37,6 +38,9 @@ const input = z.object({
     "create",
     "join",
     "roll",
+    "return",
+    "place",
+    "draw",
     "answer",
     "chat",
     "start",
@@ -54,6 +58,9 @@ const input = z.object({
   message: z.string().trim().min(1).max(300).optional(),
   playerId: z.string().max(40).optional(),
   round: z.number().int().optional(),
+  position: z.number().int().min(0).max(30).optional(),
+  route: z.number().int().min(0).max(2).optional(),
+  topic: z.enum(["fundamentos", "encapsulamento", "construtores", "relacoes", "heranca"]).optional(),
 });
 function response(data: unknown, status = 200) {
   return NextResponse.json(data, {
@@ -98,13 +105,7 @@ export async function GET(req: NextRequest) {
 }
 export async function POST(req: NextRequest) {
   try {
-    const origin = req.headers.get("origin");
-    if (
-      origin &&
-      origin !== req.nextUrl.origin &&
-      origin !== `https://${req.headers.get("host")}`
-    )
-      throw new engine.GameError("Origem inválida.", 403);
+    validateOrigin(req.headers.get("origin"), req.url, req.headers.get("host"));
     const raw = await req.text();
     if (raw.length > 5000)
       throw new engine.GameError("Requisição muito grande.", 413);
@@ -119,14 +120,7 @@ export async function POST(req: NextRequest) {
       req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
     if (b.action === "create") {
       await store.rateLimit("create:" + engine.hash(ip), 20, 3600_000);
-      const required = process.env.TEACHER_KEY;
-      if (process.env.VERCEL && !required)
-        throw new engine.GameError(
-          "Configure a chave do professor no servidor.",
-          503,
-        );
-      if (required && !engine.sameSecret(required, b.teacherKey ?? ""))
-        throw new engine.GameError("Chave do professor incorreta.", 403);
+      validateTeacherKey(b.teacherKey ?? "");
       if (!b.name || !b.settings)
         throw new engine.GameError("Informe nome e configurações.");
       const t = engine.token(),
@@ -152,7 +146,7 @@ export async function POST(req: NextRequest) {
     const v = await store.withRoom(b.code, (r) => {
       const id = engine.identity(r, t);
       engine.tick(r);
-      if (["roll", "answer"].includes(b.action) && b.round !== r.round)
+      if (["roll", "return", "place", "draw", "answer"].includes(b.action) && b.round !== r.round)
         throw new engine.GameError("A rodada mudou. Atualize sua tela.", 409);
       if (b.action === "chat") {
         if (!b.message) throw new engine.GameError("Digite uma mensagem.");
@@ -172,6 +166,15 @@ export async function POST(req: NextRequest) {
             "O professor acompanha a partida; entre em outra janela para jogar.",
           );
         if (b.action === "roll") engine.roll(r, id.player);
+        if (b.action === "return") {
+          if (!b.topic) throw new engine.GameError("Escolha a estação de retorno.");
+          engine.returnToStation(r, id.player, b.topic);
+        }
+        if (b.action === "draw") engine.draw(r, id.player);
+        if (b.action === "place") {
+          if (b.position === undefined || b.route === undefined) throw new engine.GameError("Informe a casa de destino.");
+          engine.place(r, id.player, b.position, b.route);
+        }
         if (b.action === "answer") {
           if (!b.answer) throw new engine.GameError("Responda ao desafio.");
           engine.answer(r, id.player, b.answer);

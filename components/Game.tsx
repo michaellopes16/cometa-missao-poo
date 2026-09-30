@@ -33,9 +33,13 @@ import {
 } from "@/lib/types";
 import Board from "./Board";
 import Challenge from "./Challenge";
+import BadgeInventory from "./BadgeInventory";
+import { SpaceIcon, TopicIcon } from "./BoardSymbols";
+import { STATIONS, stationAt } from "@/lib/stations";
+import { COLORS } from "@/lib/board";
 type Session = { code: string; token: string };
 const defaults: Settings = {
-  topics: ["fundamentos", "encapsulamento", "construtores", "relacoes"],
+  topics: ["fundamentos", "encapsulamento", "construtores", "relacoes", "heranca"],
   roundSeconds: 120,
   maxRounds: 20,
   winMin: 1,
@@ -132,7 +136,8 @@ export default function Game() {
     };
   }, [session]);
   useEffect(() => {
-    chatEnd.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const log=chatEnd.current?.parentElement;
+    if(log)log.scrollTo({top:log.scrollHeight,behavior:"smooth"});
   }, [game?.messages.length]);
   async function action(action: string, extra: Record<string, unknown> = {}) {
     if (busy) return;
@@ -599,7 +604,8 @@ export default function Game() {
                 <div className="rules-box">
                   <h3>Plano de voo</h3>
                   <ol>
-                    <li>Lance o dado a cada rodada e explore sua rota.</li>
+                    <li>Sua rota inicial é sorteada entre três caminhos, equilibrando a turma. Os três caminhos têm casas e desafios diferentes e visitam as mesmas estações.</li>
+                    <li>Lance o dado, mova seu personagem à casa indicada e puxe uma carta.</li>
                     <li>
                       Casas de carta e minijogo testam seus conhecimentos.
                     </li>
@@ -609,8 +615,9 @@ export default function Game() {
                       {game.settings.loseMin} a {game.settings.loseMax}.
                     </li>
                     <li>
-                      Conquiste uma insígnia de cada conteúdo e volte à base.
+                      Pare na estação e acerte a carta para conquistar a insígnia. O dado e os impulsos não ultrapassam uma estação cuja insígnia falta.
                     </li>
+                    <li>Se errar na estação, recue ao acesso e use Voltar por atalho na próxima rodada. Sem essa insígnia, você não pode passar. Nos entroncamentos, errar desvia para outra rota.</li>
                   </ol>
                   <p>
                     {game.settings.roundSeconds}s por rodada ·{" "}
@@ -636,27 +643,38 @@ export default function Game() {
               </div>
             ) : (
               <>
+                {game.me && <section className="route-assignment" style={{"--route-color":COLORS[game.me.initialRoute??game.me.route]} as React.CSSProperties}>
+                  <div className="route-token"><Dices size={24}/></div><div><span>SUA ROTA INICIAL FOI SORTEADA</span><h2>{ROUTES[game.me.initialRoute??game.me.route]}</h2><p>O sorteio equilibra a turma entre três rotas. Todas visitam as cinco estações. Impulsos, meteoros e cartas variam por rota; errar no entroncamento muda seu caminho.</p>{game.me.route!==(game.me.initialRoute??game.me.route)&&<small>Agora você está em {ROUTES[game.me.route]}.</small>}</div>
+                  <a className="collection-counter" href="#sua-colecao"><ShieldCheck size={22}/><strong>{game.me.badges.length}/{game.settings.topics.length}</strong><span>insígnias</span></a>
+                </section>}
                 <div className="board-panel">
                   <div className="board-title">
                     <span>
                       <Flag size={17} /> MAPA DA EXPEDIÇÃO
                     </span>
                     <span>
-                      {game.me ? ROUTES[game.me.route] : "3 rotas · 30 casas"}
+                      {game.me ? ROUTES[game.me.route] : "3 rotas · 30 casas em cada"}
                     </span>
                   </div>
-                  <Board game={game} />
+                  <Board game={game} busy={busy || !connected} onPlace={(position, route) => action("place", { position, route })} />
                   <div className="legend">
-                    <span>
-                      <i className="dot" />
-                      Carta
-                    </span>
-                    <span>✦ Minijogo</span>
-                    <span>! Evento</span>
-                    <span>↔ Portal</span>
-                    <span>● Tripulação</span>
+                    <span><SpaceIcon kind="card" size={17}/>Carta de treino</span>
+                    <span><SpaceIcon kind="mini" size={17}/>Minijogo</span>
+                    <span><SpaceIcon kind="powerup" size={17}/>Impulso: avança</span>
+                    <span><SpaceIcon kind="powerdown" size={17}/>Meteoro: recua</span>
+                    <span><SpaceIcon kind="junction" size={17}/>Entroncamento: erro desvia</span>
+                    <span><ShieldCheck size={17}/>Símbolo do conteúdo: estação</span>
                   </div>
                 </div>
+
+                {game.me?.lastRoll !== undefined && (
+                  <div className="dice-result" role="status" aria-live="polite">
+                    <div className={`physical-die die-${game.me.lastRoll}`} aria-label={`Dado: ${game.me.lastRoll}`}>
+                      {Array.from({length:9}, (_, i)=><i key={i} className={({1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]} as Record<number,number[]>)[game.me!.lastRoll!].includes(i)?"pip":""}/>) }
+                    </div>
+                    <div><span>RESULTADO DO DADO</span><strong>Você tirou {game.me.lastRoll}</strong><p>{game.me.pendingMove ? `Destino: casa ${game.me.pendingMove.position} · ${ROUTES[game.me.pendingMove.route]}` : `Casa atual: ${game.me.position} · ${ROUTES[game.me.route]}`}</p></div>
+                  </div>
+                )}
                 {game.phase === "finished" ? (
                   <section className="final-card">
                     <Trophy size={40} />
@@ -712,19 +730,40 @@ export default function Game() {
                       Encerrar partida
                     </button>
                   </section>
+                ) : game.me?.phase === "move" && game.me.pendingMove ? (
+                  <section className="turn-card movement-card">
+                    <div>
+                      <div className="eyebrow">MOVIMENTE SEU EXPLORADOR</div>
+                      <h2>Casa {game.me.pendingMove.position} · {ROUTES[game.me.pendingMove.route]}</h2>
+                      <p>{game.me.pendingMove.reason}</p>
+                      <p className="muted">Arraste seu personagem até a casa iluminada. Você também pode confirmar pelo botão.</p>
+                      {game.feedback && <div className="movement-feedback"><strong>{game.feedback.badgeEarned?`Insígnia coletada: ${STATIONS.find(s=>s.topic===game.feedback!.badgeEarned)!.badge}`:game.feedback.correct ? "Resposta correta!" : "Vamos revisar."}</strong><p>{game.feedback.explanation}</p><details><summary>Ver resposta correta</summary><pre>{game.feedback.answer.join("\n")}</pre></details></div>}
+                    </div>
+                    <button className="button primary" disabled={busy || !connected || game.phase !== "playing"} onClick={()=>action("place",{position:game.me!.pendingMove!.position,route:game.me!.pendingMove!.route})}>Confirmar casa {game.me.pendingMove.position}</button>
+                  </section>
+                ) : game.me?.phase === "deck" ? (
+                  <section className="deck-panel">
+                    <button className="card-deck" aria-label="Puxar uma carta do deck" disabled={busy || !connected || game.phase !== "playing"} onClick={()=>action("draw")}>
+                      <div className="card-back"><Rocket size={38}/><strong>COMETA</strong><span>MISSÃO POO</span><Sparkles size={24}/></div>
+                    </button>
+                    <div><div className="eyebrow">{game.stationReward?"CARTA DA ESTAÇÃO":"CARTA DE TREINO"}</div><h2>{game.stationReward?stationAt(game.me.position)?.name:"O que a missão reserva?"}</h2><p>{game.stationReward?`Você parou na casa ${game.me.position} da estação. Acerte a carta para conquistar ${STATIONS.find(s=>s.topic===game.stationReward)!.badge}.`:`Você chegou à casa ${game.me.position}. Esta carta treina seus conhecimentos e altera seu avanço. As insígnias são coletadas nas estações.`}</p><button className="button primary" disabled={busy || !connected} onClick={()=>action("draw")}>{busy ? "Puxando carta..." : "Puxar uma carta"}</button></div>
+                  </section>
                 ) : game.challenge ? (
+                  <div>
+                    {game.stationReward&&<div className="station-challenge-note"><TopicIcon topic={game.stationReward} size={24}/><span>Vale a insígnia {STATIONS.find(s=>s.topic===game.stationReward)!.badge}. Acerte esta carta para adicioná-la à coleção.</span></div>}
                   <Challenge
                     key={`${game.round}-${game.challenge.id}`}
                     q={game.challenge}
                     busy={busy}
                     onAnswer={(answer) => action("answer", { answer })}
                   />
+                  </div>
                 ) : game.feedback ? (
                   <section
                     className={`feedback ${game.feedback.correct ? "correct" : "incorrect"}`}
                   >
                     <h2>
-                      {game.feedback.correct
+                      {game.feedback.badgeEarned?`Insígnia coletada: ${STATIONS.find(s=>s.topic===game.feedback!.badgeEarned)!.badge}`:game.feedback.correct
                         ? "Boa, explorador!"
                         : "Vamos aprender com essa tentativa."}
                     </h2>
@@ -749,13 +788,13 @@ export default function Game() {
                   <section className="turn-card">
                     <div>
                       <h2>
-                        {game.me?.phase === "roll"
+                        {game.me?.blockedStation ? "Conquiste a insígnia para liberar a passagem." : game.me?.phase === "roll"
                           ? "Sua próxima descoberta começa aqui."
                           : "Movimento registrado!"}
                       </h2>
                       <p>
                         {game.me?.lastEffect ??
-                          "Lance o dado para descobrir sua próxima casa."}
+                          (game.me?.blockedStation ? "Use o atalho abaixo para voltar à estação e tentar outra carta." : "Lance o dado para descobrir sua próxima casa.")}
                       </p>
                     </div>
                     {game.me?.phase === "roll" ? (
@@ -764,10 +803,10 @@ export default function Game() {
                         disabled={
                           busy || game.phase !== "playing" || !connected
                         }
-                        onClick={() => action("roll")}
+                        onClick={() => game.me?.blockedStation ? action("return",{topic:game.me.blockedStation}) : action("roll")}
                       >
                         <Dices size={22} />
-                        {busy ? "Lançando..." : "Lançar dado"}
+                        {game.me?.blockedStation ? "Voltar por atalho" : busy ? "Lançando..." : "Lançar dado"}
                       </button>
                     ) : (
                       <span className="waiting">
@@ -776,21 +815,6 @@ export default function Game() {
                       </span>
                     )}
                   </section>
-                )}
-                {game.me && (
-                  <div className="badge-strip">
-                    <span>Suas insígnias</span>
-                    {game.settings.topics.map((t) => (
-                      <span
-                        key={t}
-                        className={game.me!.badges.includes(t) ? "earned" : ""}
-                        title={TOPICS[t]}
-                      >
-                        <ShieldCheck size={15} />
-                        {TOPICS[t]}
-                      </span>
-                    ))}
-                  </div>
                 )}
               </>
             )}
@@ -828,7 +852,7 @@ export default function Game() {
                       <small className={p.online ? "online" : ""}>
                         {p.online ? "Online" : "Ausente"}
                         {game.phase === "playing"
-                          ? ` · ${p.phase === "done" ? "Concluiu" : p.phase === "challenge" ? "Em desafio" : "Vai lançar"}`
+                          ? ` · ${p.phase === "done" ? "Concluiu" : p.phase === "challenge" ? "Em desafio" : p.phase === "move" ? "Movendo avatar" : p.phase === "deck" ? "Puxando carta" : "Vai lançar"}`
                           : ""}
                       </small>
                     </div>
@@ -939,6 +963,7 @@ export default function Game() {
                 respostas.
               </small>
             </section>
+                {game.me && <div id="sua-colecao"><BadgeInventory game={game} busy={busy||!connected} onReturn={topic=>action("return",{topic})}/></div>}
           </aside>
         </main>
       )}
