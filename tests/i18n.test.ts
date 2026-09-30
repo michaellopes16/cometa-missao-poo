@@ -48,3 +48,34 @@ test('traduções não podem remover opções, repetir respostas ou omitir itens
  bad.translations!.it!.options=['uguale','uguale'];assert(!questionSchema.safeParse(bad).success);
  const match={...question,kind:'match',labels:['A','B'],answer:[0,1]};assert(!questionSchema.safeParse(match).success);
 });
+
+test('111 questões iniciais têm título, enunciado, opções, associação e explicação nos quatro idiomas',async()=>{
+ const {CHALLENGES}=await import('../lib/challenges');const {WEB_CHALLENGES}=await import('../lib/web-challenges');
+ const {questionInLanguage,withKnownTranslations}=await import('../lib/i18n/questions');
+ const originals=[...CHALLENGES,...WEB_CHALLENGES];assert.equal(originals.length,111);
+ for(const original of originals){assert(questionSchema.safeParse(withKnownTranslations(original)).success,original.id);
+  for(const locale of LOCALES){const translated=questionInLanguage(original,locale);assert.equal(translated.contentLocale,locale,original.id);assert.deepEqual(translated.answer,original.answer);assert.equal(translated.options.length,original.options.length);assert.equal(translated.labels?.length,original.labels?.length);assert.equal(translated.code,original.code);if(locale!=='pt'){assert.notEqual(translated.prompt,original.prompt,original.id);assert.notEqual(translated.explanation,original.explanation,original.id);}}
+ }
+});
+test('tradução retroativa acompanha alternativas já embaralhadas e preserva código com indentação',async()=>{
+ const {CHALLENGES}=await import('../lib/challenges');const {questionInLanguage}=await import('../lib/i18n/questions');const {default:preserved}=await import('../lib/i18n/preserved-code.json');
+ for(const original of CHALLENGES){const indexes=original.options.map((_,i)=>i).reverse();const assigned={...original,options:indexes.map(i=>original.options[i]),answer:original.answer.map(i=>indexes.indexOf(i))};
+  for(const locale of ['en','es','it'] as const){const canonical=questionInLanguage(original,locale),translated=questionInLanguage(assigned,locale);assert.deepEqual(translated.options,indexes.map(i=>canonical.options[i]));assert.deepEqual(translated.answer.map(i=>translated.options[i]),canonical.answer.map(i=>canonical.options[i]));for(let i=0;i<assigned.options.length;i++)if(preserved.includes(assigned.options[i]))assert.equal(translated.options[i],assigned.options[i]);}
+ }
+ const braces=CHALLENGES.find(q=>q.id==='eo')!;assert(braces.options.includes('    }')&&braces.options.includes('}'));assert(questionSchema.safeParse(questionInLanguage(braces,'it')).success);
+});
+test('revisão do professor prevalece e texto inédito nunca recebe uma tradução antiga',async()=>{
+ const {CHALLENGES}=await import('../lib/challenges');const {questionInLanguage,withKnownTranslations}=await import('../lib/i18n/questions');
+ const original=CHALLENGES[0],revision=withKnownTranslations(structuredClone(original));revision.translations!.en!.prompt='Teacher-approved wording';assert.equal(questionInLanguage(revision,'en').prompt,'Teacher-approved wording');
+ const changed={...original,prompt:'Uma questão completamente inédita do professor'};assert.equal(questionInLanguage(changed,'en').contentLocale,'pt');assert(!withKnownTranslations(changed).translations);
+});
+test('editar o original invalida versões antigas e conserva traduções revisadas e cartas atribuídas',async()=>{
+ const {saveQuestion}=await import('../lib/question-bank');const {CHALLENGES}=await import('../lib/challenges');const {withKnownTranslations}=await import('../lib/i18n/questions');
+ const host=token(),room=createRoom('Revisão multilíngue',settings,host),original=structuredClone(CHALLENGES[0]);room.questions=[original];
+ const changed=withKnownTranslations(original);changed.prompt='Enunciado inédito atualizado pelo professor';changed.translations!.en={...changed.translations!.en!,prompt:'New teacher-approved question'};
+ saveQuestion(room,changed);assert.equal(room.questions[0].translations?.en?.prompt,'New teacher-approved question');assert(!room.questions[0].translations?.it);assert(!room.questions[0].translations?.es);
+});
+test('nomes das estações e insígnias de Web são localizados junto às cartas',async()=>{
+ const {WEB_CURRICULUM}=await import('../lib/web-challenges');
+ for(const locale of ['en','es','it'] as const)for(const topic of Object.values(WEB_CURRICULUM.topics)){assert.notEqual(translate(topic.station,locale),topic.station);assert.notEqual(translate(topic.badge,locale),topic.badge);}
+});

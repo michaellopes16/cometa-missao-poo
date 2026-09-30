@@ -1,3 +1,15 @@
+# Verificação da BETA 1.7.1-beta.1 · Questões traduzidas
+
+Verificação em 30/09/2026. As 111 questões iniciais (86 POO e 25 Web) têm título, enunciado, alternativas, itens de associação e explicação em português, inglês, espanhol e italiano. Código, identificadores e palavras-chave permanecem iguais. A prévia das questões no painel do professor também acompanha o idioma.
+
+62 testes passaram; typecheck e build de produção passaram. A cobertura verifica as 111 questões em todos os idiomas, esquema válido, gabarito e quantidade de opções, código com indentação e duas chaves distintas, alternativas já embaralhadas de salas antigas, versões revisadas pelo professor, invalidação de versões desatualizadas e localização das estações/insígnias de Web.
+
+A integração local de 40 alunos/oito arenas, contas e bancos persistentes passou, assim como a API nos quatro idiomas e a visão autorizada do banco legado com traduções. O build gerou 18 arquivos JavaScript para o navegador; a amostragem de três explicações exclusivas do catálogo de questões não encontrou essas explicações nos arquivos públicos.
+
+O catálogo de conteúdo é importado somente no servidor. A seleção de versões do painel do professor utiliza os dados já autorizados da API. Questões inéditas exigem versões cadastradas; nenhuma tradução de texto arbitrário foi anunciada como disponível. A publicação ainda depende da autenticação Vercel pendente da versão anterior.
+
+## Verificação anterior preservada
+
 # Verificação da BETA 1.7.0-beta.1 · Idiomas
 
 Verificação em 30/09/2026. Interface em português, inglês, espanhol e italiano; preferência persistida e sincronizada entre abas do navegador. Versões opcionais das questões são cadastradas pelo professor, sem tradução automática dos bancos iniciais.

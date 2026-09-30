@@ -34,3 +34,9 @@ for(let attempt=0;attempt<8&&!checked;attempt++){
 }
 assert(checked,'Nenhuma carta atribuída no teste de idiomas');
 console.log('PASS: API em quatro idiomas; mesma carta, posição e turno; gabarito oculto; feedback traduzido após a tentativa.');
+const seeded=await request({action:'create',name:'QA · Banco traduzido',teacherKey:key,settings});
+const bankResponse=await fetch(base+'/api/game?code='+seeded.code+'&bank=1',{headers:{Authorization:'Bearer '+seeded.token,'Accept-Language':'it'}});assert(bankResponse.ok);
+const bankView=await bankResponse.json();assert.equal(bankView.questions.length,86);
+for(const question of bankView.questions)for(const locale of ['en','es','it']){assert(question.translations?.[locale]?.prompt);assert(question.translations[locale].explanation);assert.equal(question.translations[locale].options.length,question.options.length);}
+await request({action:'finish',code:seeded.code,allArenas:true},seeded.token);
+console.log('PASS: banco legado de 86 questões recebe três versões completas na visão autorizada do professor.');

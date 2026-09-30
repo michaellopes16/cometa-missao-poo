@@ -21,7 +21,7 @@ import {
 } from "./types";
 import { DEFAULT_CURRICULUM, gameStations } from "./curriculum";
 import { Locale } from './i18n';
-import { questionInLanguage } from './i18n/questions';
+import { questionInLanguage,withKnownTranslations } from './i18n/questions';
 export class GameError extends Error {
   constructor(
     message: string,
@@ -212,7 +212,7 @@ function assign(r: Room, p: Player, mini: boolean) {
   if(!pool.length)throw new GameError("O professor precisa ativar uma questão para este conteúdo.");
   const fresh = pool.filter((q) => !p.seen.includes(q.id));
   if (fresh.length) pool = fresh;
-  const original = pick(pool);
+  const original = withKnownTranslations(pick(pool));
   const indexes = shuffle(original.options.map((_, i) => i));
   const q = {
     ...original,
@@ -484,7 +484,7 @@ export function view(r: Room, secret: string, selectedArenaId?:number, includeBa
     arenas:isHost?r.arenas.map(a=>({...a,players:allPlayers.filter(p=>p.arenaId===a.id)})):undefined,
     turn:{playerId:arena?.phase==="playing"?arena.order[arena.cursor]:undefined,serial:arena?.turnSerial??0,order:arena?.order??[],position:arena?.cursor??0},
     curriculum:r.curriculum,questionCount:r.questions.filter(q=>q.enabled!==false).length,
-    questions:isHost&&includeBank?r.questions:undefined,
+    questions:isHost&&includeBank?r.questions.map(withKnownTranslations):undefined,
     me: player ? { ...players.find((p) => p.id === player.id)!, pendingMove: player.pendingMove } : undefined,
     stationReward: a && !a.answered ? a.reward : undefined,
     challenge:

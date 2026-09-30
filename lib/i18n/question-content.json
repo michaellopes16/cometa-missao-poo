@@ -1,0 +1,2997 @@
+{
+  "Desafio de conhecimento": [
+    "Knowledge challenge",
+    "Desafío de conocimientos",
+    "Sfida di conoscenza"
+  ],
+  "Depois de b = a e b.energia = 7, qual é a energia vista por a?": [
+    "After b = a and b.energia = 7, what energy value does a see?",
+    "Después de b = a y b.energia = 7, ¿qué valor de energía ve a?",
+    "Dopo b = a e b.energia = 7, quale valore di energia vede a?"
+  ],
+  "a e b referenciam a mesma instância; a alteração do objeto é observável pelas duas referências.": [
+    "a and b refer to the same instance; changes to the object are visible through both references.",
+    "a y b se refieren a la misma instancia; los cambios en el objeto son visibles desde ambas referencias.",
+    "a e b fanno riferimento alla stessa istanza; le modifiche all'oggetto sono visibili da entrambi i riferimenti."
+  ],
+  "7": [
+    "7",
+    "7",
+    "7"
+  ],
+  "0": [
+    "0",
+    "0",
+    "0"
+  ],
+  "Um valor aleatório": [
+    "A random value",
+    "Un valor aleatorio",
+    "Un valore casuale"
+  ],
+  "O programa cria outra nave": [
+    "The program creates another spaceship",
+    "El programa crea otra nave",
+    "Il programma crea un'altra astronave"
+  ],
+  "Uma variável de referência inicializada com null aponta para...": [
+    "A reference variable initialized with null points to...",
+    "Una variable de referencia inicializada con null apunta a...",
+    "Una variabile di riferimento inizializzata con null punta a..."
+  ],
+  "null representa ausência de referência a um objeto.": [
+    "null represents the absence of a reference to an object.",
+    "null representa la ausencia de una referencia a un objeto.",
+    "null rappresenta l'assenza di un riferimento a un oggetto."
+  ],
+  "Um objeto vazio": [
+    "An empty object",
+    "Un objeto vacío",
+    "Un oggetto vuoto"
+  ],
+  "Nenhum objeto": [
+    "No object",
+    "Ningún objeto",
+    "Nessun oggetto"
+  ],
+  "A classe Object": [
+    "The Object class",
+    "La clase Object",
+    "La classe Object"
+  ],
+  "Um objeto invisível": [
+    "An invisible object",
+    "Un objeto invisible",
+    "Un oggetto invisibile"
+  ],
+  "Qual atributo pertence à classe e é compartilhado entre suas instâncias?": [
+    "Which field belongs to the class and is shared by its instances?",
+    "¿Qué atributo pertenece a la clase y se comparte entre sus instancias?",
+    "Quale attributo appartiene alla classe ed è condiviso tra le sue istanze?"
+  ],
+  "static associa o atributo à classe, em vez de manter uma cópia por instância.": [
+    "static associates the field with the class, rather than keeping a copy for each instance.",
+    "static asocia el atributo a la clase, en lugar de mantener una copia por instancia.",
+    "static associa l'attributo alla classe, anziché mantenere una copia per ogni istanza."
+  ],
+  "Um atributo de instância": [
+    "An instance field",
+    "Un atributo de instancia",
+    "Un attributo di istanza"
+  ],
+  "Um parâmetro local": [
+    "A local parameter",
+    "Un parámetro local",
+    "Un parametro locale"
+  ],
+  "Um atributo static": [
+    "A static field",
+    "Un atributo static",
+    "Un attributo static"
+  ],
+  "Qualquer atributo private": [
+    "Any private field",
+    "Cualquier atributo private",
+    "Qualsiasi attributo private"
+  ],
+  "Qual descrição separa corretamente estado e comportamento?": [
+    "Which description correctly distinguishes state from behavior?",
+    "¿Qué descripción distingue correctamente el estado del comportamiento?",
+    "Quale descrizione distingue correttamente lo stato dal comportamento?"
+  ],
+  "Atributos descrevem o estado do objeto e métodos executam comportamentos.": [
+    "Fields describe an object's state and methods implement its behavior.",
+    "Los atributos describen el estado del objeto y los métodos implementan comportamientos.",
+    "Gli attributi descrivono lo stato dell'oggetto e i metodi ne implementano i comportamenti."
+  ],
+  "Estado é o nome do arquivo": [
+    "State is the file name",
+    "El estado es el nombre del archivo",
+    "Lo stato è il nome del file"
+  ],
+  "Métodos armazenam todo o estado": [
+    "Methods store all the state",
+    "Los métodos almacenan todo el estado",
+    "I metodi memorizzano tutto lo stato"
+  ],
+  "Atributos representam dados; métodos definem ações": [
+    "Fields represent data; methods define actions",
+    "Los atributos representan datos; los métodos definen acciones",
+    "Gli attributi rappresentano dati; i metodi definiscono azioni"
+  ],
+  "Objetos não têm comportamento": [
+    "Objects have no behavior",
+    "Los objetos no tienen comportamiento",
+    "Gli oggetti non hanno comportamento"
+  ],
+  "Organize a sequência": [
+    "Arrange the sequence",
+    "Organiza la secuencia",
+    "Ordina la sequenza"
+  ],
+  "Organize a criação de uma nave e a chamada do seu método, sem referência nula.": [
+    "Arrange the creation of a spaceship and the call to its method, avoiding a null reference.",
+    "Organiza la creación de una nave y la llamada a su método, evitando una referencia nula.",
+    "Ordina la creazione di un'astronave e la chiamata al suo metodo, evitando un riferimento nullo."
+  ],
+  "Primeiro declare a referência, depois crie a instância e finalmente invoque o método.": [
+    "First declare the reference, then create the instance and finally invoke the method.",
+    "Primero declara la referencia, luego crea la instancia y finalmente invoca el método.",
+    "Prima dichiara il riferimento, poi crea l'istanza e infine invoca il metodo."
+  ],
+  "nave.acelerar();": [
+    "nave.acelerar();",
+    "nave.acelerar();",
+    "nave.acelerar();"
+  ],
+  "Nave nave;": [
+    "Nave nave;",
+    "Nave nave;",
+    "Nave nave;"
+  ],
+  "nave = new Nave();": [
+    "nave = new Nave();",
+    "nave = new Nave();",
+    "nave = new Nave();"
+  ],
+  "Ordene as instruções para criar duas referências ao mesmo objeto e depois consultar energia.": [
+    "Order the instructions to create two references to the same object and then read energia.",
+    "Ordena las instrucciones para crear dos referencias al mismo objeto y después consultar energia.",
+    "Ordina le istruzioni per creare due riferimenti allo stesso oggetto e poi leggere energia."
+  ],
+  "Crie a instância antes de copiar sua referência. A mudança de energia vem antes da consulta.": [
+    "Create the instance before copying its reference. Change energia before reading it.",
+    "Crea la instancia antes de copiar su referencia. Cambia energia antes de consultarla.",
+    "Crea l'istanza prima di copiarne il riferimento. Modifica energia prima di leggerla."
+  ],
+  "System.out.println(b.energia);": [
+    "System.out.println(b.energia);",
+    "System.out.println(b.energia);",
+    "System.out.println(b.energia);"
+  ],
+  "Nave b = a;": [
+    "Nave b = a;",
+    "Nave b = a;",
+    "Nave b = a;"
+  ],
+  "Nave a = new Nave();": [
+    "Nave a = new Nave();",
+    "Nave a = new Nave();",
+    "Nave a = new Nave();"
+  ],
+  "a.energia = 50;": [
+    "a.energia = 50;",
+    "a.energia = 50;",
+    "a.energia = 50;"
+  ],
+  "Conecte os conceitos": [
+    "Connect the concepts",
+    "Conecta los conceptos",
+    "Collega i concetti"
+  ],
+  "Associe a expressão ao que ela faz.": [
+    "Match each expression to what it does.",
+    "Asocia cada expresión con lo que hace.",
+    "Associa ogni espressione a ciò che fa."
+  ],
+  "new cria um objeto; o acesso sem parênteses lê o atributo; a chamada com parênteses executa um método.": [
+    "new creates an object; access without parentheses reads a field; a call with parentheses executes a method.",
+    "new crea un objeto; el acceso sin paréntesis lee un atributo; una llamada con paréntesis ejecuta un método.",
+    "new crea un oggetto; l'accesso senza parentesi legge un attributo; una chiamata con parentesi esegue un metodo."
+  ],
+  "Executa um comportamento": [
+    "Executes a behavior",
+    "Ejecuta un comportamiento",
+    "Esegue un comportamento"
+  ],
+  "Lê um atributo": [
+    "Reads a field",
+    "Lee un atributo",
+    "Legge un attributo"
+  ],
+  "Cria uma instância": [
+    "Creates an instance",
+    "Crea una instancia",
+    "Crea un'istanza"
+  ],
+  "new Nave()": [
+    "new Nave()",
+    "new Nave()",
+    "new Nave()"
+  ],
+  "nave.energia": [
+    "nave.energia",
+    "nave.energia",
+    "nave.energia"
+  ],
+  "nave.pousar()": [
+    "nave.pousar()",
+    "nave.pousar()",
+    "nave.pousar()"
+  ],
+  "Relacione cada termo à característica correspondente.": [
+    "Match each term to the corresponding characteristic.",
+    "Relaciona cada término con la característica correspondiente.",
+    "Associa ogni termine alla caratteristica corrispondente."
+  ],
+  "Variáveis locais pertencem ao escopo de execução; atributos de instância guardam estado individual; static pertence à classe.": [
+    "Local variables belong to the execution scope; instance fields store individual state; static belongs to the class.",
+    "Las variables locales pertenecen al ámbito de ejecución; los atributos de instancia guardan el estado individual; static pertenece a la clase.",
+    "Le variabili locali appartengono all'ambito di esecuzione; gli attributi di istanza conservano lo stato individuale; static appartiene alla classe."
+  ],
+  "Compartilhado pela classe": [
+    "Shared by the class",
+    "Compartido por la clase",
+    "Condiviso dalla classe"
+  ],
+  "Pertence a cada objeto": [
+    "Belongs to each object",
+    "Pertenece a cada objeto",
+    "Appartiene a ogni oggetto"
+  ],
+  "Existe no escopo do método": [
+    "Exists in the method's scope",
+    "Existe en el ámbito del método",
+    "Esiste nell'ambito del metodo"
+  ],
+  "Variável local": [
+    "Local variable",
+    "Variable local",
+    "Variabile locale"
+  ],
+  "Atributo de instância": [
+    "Instance field",
+    "Atributo de instancia",
+    "Attributo di istanza"
+  ],
+  "Atributo static": [
+    "Static field",
+    "Atributo static",
+    "Attributo static"
+  ],
+  "Encontre o problema": [
+    "Find the problem",
+    "Encuentra el problema",
+    "Trova il problema"
+  ],
+  "Qual linha tenta usar uma referência sem objeto?": [
+    "Which line tries to use a reference that has no object?",
+    "¿Qué línea intenta usar una referencia sin objeto?",
+    "Quale riga tenta di usare un riferimento senza oggetto?"
+  ],
+  "Invocar um método por uma referência null causa NullPointerException. Crie ou obtenha uma instância antes da chamada.": [
+    "Invoking a method through a null reference causes NullPointerException. Create or obtain an instance before the call.",
+    "Invocar un método mediante una referencia null provoca NullPointerException. Crea u obtén una instancia antes de la llamada.",
+    "Invocare un metodo tramite un riferimento null provoca NullPointerException. Crea o ottieni un'istanza prima della chiamata."
+  ],
+  "Nave nave = null;": [
+    "Nave nave = null;",
+    "Nave nave = null;",
+    "Nave nave = null;"
+  ],
+  "nave.pousar();": [
+    "nave.pousar();",
+    "nave.pousar();",
+    "nave.pousar();"
+  ],
+  "System.out.println(1);": [
+    "System.out.println(1);",
+    "System.out.println(1);",
+    "System.out.println(1);"
+  ],
+  "Queremos duas naves independentes. Qual instrução precisa mudar?": [
+    "We want two independent spaceships. Which instruction needs to change?",
+    "Queremos dos naves independientes. ¿Qué instrucción debe cambiar?",
+    "Vogliamo due astronavi indipendenti. Quale istruzione deve cambiare?"
+  ],
+  "b = a compartilha a mesma instância. Para independência, crie b com new Nave().": [
+    "b = a shares the same instance. For independence, create b with new Nave().",
+    "b = a comparte la misma instancia. Para que sean independientes, crea b con new Nave().",
+    "b = a condivide la stessa istanza. Per renderle indipendenti, crea b con new Nave()."
+  ],
+  "a.energia = 10;": [
+    "a.energia = 10;",
+    "a.energia = 10;",
+    "a.energia = 10;"
+  ],
+  "Um getter retorna diretamente uma lista interna mutável. Qual risco aparece?": [
+    "A getter directly returns a mutable internal list. What risk does this create?",
+    "Un getter devuelve directamente una lista interna mutable. ¿Qué riesgo aparece?",
+    "Un getter restituisce direttamente una lista interna modificabile. Quale rischio si presenta?"
+  ],
+  "Entregar a referência de uma coleção mutável permite alterações externas. Uma cópia ou visão não modificável pode proteger a interface.": [
+    "Returning the reference to a mutable collection allows external changes. A copy or an unmodifiable view can protect the interface.",
+    "Devolver la referencia a una colección mutable permite cambios externos. Una copia o una vista no modificable puede proteger la interfaz.",
+    "Restituire il riferimento a una raccolta modificabile permette modifiche esterne. Una copia o una vista non modificabile può proteggere l'interfaccia."
+  ],
+  "A lista vira static": [
+    "The list becomes static",
+    "La lista se vuelve static",
+    "La lista diventa static"
+  ],
+  "O código externo pode modificar o estado sem validação": [
+    "External code can modify the state without validation",
+    "El código externo puede modificar el estado sin validación",
+    "Il codice esterno può modificare lo stato senza validazione"
+  ],
+  "A lista deixa de existir": [
+    "The list ceases to exist",
+    "La lista deja de existir",
+    "La lista smette di esistere"
+  ],
+  "O getter vira construtor": [
+    "The getter becomes a constructor",
+    "El getter se convierte en constructor",
+    "Il getter diventa un costruttore"
+  ],
+  "Qual operação representa melhor uma interface de negócio para uma conta?": [
+    "Which operation best represents a business interface for a bank account?",
+    "¿Qué operación representa mejor una interfaz de negocio para una cuenta bancaria?",
+    "Quale operazione rappresenta meglio un'interfaccia di dominio per un conto bancario?"
+  ],
+  "Uma operação de negócio expressa intenção e permite aplicar regras antes da mudança de estado.": [
+    "A business operation expresses intent and allows rules to be applied before the state changes.",
+    "Una operación de negocio expresa intención y permite aplicar reglas antes de cambiar el estado.",
+    "Un'operazione di dominio esprime un'intenzione e permette di applicare le regole prima di modificare lo stato."
+  ],
+  "saldo = -100;": [
+    "saldo = -100;",
+    "saldo = -100;",
+    "saldo = -100;"
+  ],
+  "setQualquerCoisa(valor);": [
+    "setQualquerCoisa(valor);",
+    "setQualquerCoisa(valor);",
+    "setQualquerCoisa(valor);"
+  ],
+  "sacar(valor), com validação de saldo": [
+    "sacar(valor), with balance validation",
+    "sacar(valor), con validación del saldo",
+    "sacar(valor), con validazione del saldo"
+  ],
+  "Tornar saldo public": [
+    "Make saldo public",
+    "Hacer saldo public",
+    "Rendere saldo public"
+  ],
+  "Em Java, quem pode acessar diretamente um atributo private de uma classe?": [
+    "In Java, who can directly access a class's private field?",
+    "En Java, ¿quién puede acceder directamente a un atributo private de una clase?",
+    "In Java, chi può accedere direttamente a un attributo private di una classe?"
+  ],
+  "private restringe o acesso ao contexto da classe; a interface pública define o uso externo permitido.": [
+    "private restricts access to the class context; the public interface defines the permitted external use.",
+    "private restringe el acceso al contexto de la clase; la interfaz pública define el uso externo permitido.",
+    "private limita l'accesso al contesto della classe; l'interfaccia pubblica definisce l'uso esterno consentito."
+  ],
+  "Qualquer classe do projeto": [
+    "Any class in the project",
+    "Cualquier clase del proyecto",
+    "Qualsiasi classe del progetto"
+  ],
+  "O código da própria classe": [
+    "The class's own code",
+    "El código de la propia clase",
+    "Il codice della classe stessa"
+  ],
+  "Somente o método main": [
+    "Only the main method",
+    "Solo el método main",
+    "Solo il metodo main"
+  ],
+  "Apenas suas subclasses": [
+    "Only its subclasses",
+    "Solo sus subclases",
+    "Solo le sue sottoclassi"
+  ],
+  "Qual é o efeito de validar o valor antes de atribuí-lo?": [
+    "What is the effect of validating a value before assigning it?",
+    "¿Cuál es el efecto de validar un valor antes de asignarlo?",
+    "Qual è l'effetto di validare un valore prima di assegnarlo?"
+  ],
+  "A validação protege as invariantes do objeto no ponto em que o estado é alterado.": [
+    "Validation protects the object's invariants at the point where its state changes.",
+    "La validación protege las invariantes del objeto en el punto donde cambia su estado.",
+    "La validazione protegge gli invarianti dell'oggetto nel punto in cui il suo stato viene modificato."
+  ],
+  "Evitar que o objeto entre em estado inválido": [
+    "Prevent the object from entering an invalid state",
+    "Evitar que el objeto entre en un estado inválido",
+    "Evitare che l'oggetto entri in uno stato non valido"
+  ],
+  "Criar uma subclasse automaticamente": [
+    "Automatically create a subclass",
+    "Crear una subclase automáticamente",
+    "Creare automaticamente una sottoclasse"
+  ],
+  "Compartilhar o valor entre objetos": [
+    "Share the value between objects",
+    "Compartir el valor entre objetos",
+    "Condividere il valore tra oggetti"
+  ],
+  "Eliminar o uso de métodos": [
+    "Eliminate the use of methods",
+    "Eliminar el uso de métodos",
+    "Eliminare l'uso dei metodi"
+  ],
+  "Organize um método que rejeita valores negativos antes da atribuição.": [
+    "Arrange a method that rejects negative values before assignment.",
+    "Organiza un método que rechace valores negativos antes de la asignación.",
+    "Ordina un metodo che rifiuti i valori negativi prima dell'assegnazione."
+  ],
+  "O teste rejeita o valor inválido antes que o atributo seja atualizado.": [
+    "The check rejects the invalid value before the field is updated.",
+    "La comprobación rechaza el valor inválido antes de actualizar el atributo.",
+    "Il controllo rifiuta il valore non valido prima di aggiornare l'attributo."
+  ],
+  "    energia = valor;": [
+    "    energia = valor;",
+    "    energia = valor;",
+    "    energia = valor;"
+  ],
+  "public void definirEnergia(int valor) {": [
+    "public void definirEnergia(int valor) {",
+    "public void definirEnergia(int valor) {",
+    "public void definirEnergia(int valor) {"
+  ],
+  "}": [
+    "}",
+    "}",
+    "}"
+  ],
+  "    if (valor < 0) throw new IllegalArgumentException();": [
+    "    if (valor < 0) throw new IllegalArgumentException();",
+    "    if (valor < 0) throw new IllegalArgumentException();",
+    "    if (valor < 0) throw new IllegalArgumentException();"
+  ],
+  "Ordene as linhas do getter de energia.": [
+    "Order the lines of the energia getter.",
+    "Ordena las líneas del getter de energia.",
+    "Ordina le righe del getter di energia."
+  ],
+  "O método declara o tipo retornado, devolve o valor e fecha seu corpo.": [
+    "The method declares its return type, returns the value and closes its body.",
+    "El método declara su tipo de retorno, devuelve el valor y cierra su cuerpo.",
+    "Il metodo dichiara il tipo restituito, restituisce il valore e chiude il corpo."
+  ],
+  "    return energia;": [
+    "    return energia;",
+    "    return energia;",
+    "    return energia;"
+  ],
+  "public int getEnergia() {": [
+    "public int getEnergia() {",
+    "public int getEnergia() {",
+    "public int getEnergia() {"
+  ],
+  "Associe a decisão de projeto à finalidade.": [
+    "Match each design decision to its purpose.",
+    "Asocia cada decisión de diseño con su finalidad.",
+    "Associa ogni scelta di progettazione al suo scopo."
+  ],
+  "Controle de acesso, cópias defensivas e operações de negócio são formas complementares de proteger o estado.": [
+    "Access control, defensive copies and business operations are complementary ways to protect state.",
+    "El control de acceso, las copias defensivas y las operaciones de negocio son formas complementarias de proteger el estado.",
+    "Il controllo degli accessi, le copie difensive e le operazioni di dominio sono modi complementari per proteggere lo stato."
+  ],
+  "Aplicar regra de negócio": [
+    "Apply a business rule",
+    "Aplicar una regla de negocio",
+    "Applicare una regola di dominio"
+  ],
+  "Evitar alteração da coleção interna": [
+    "Prevent changes to the internal collection",
+    "Evitar cambios en la colección interna",
+    "Impedire modifiche alla raccolta interna"
+  ],
+  "Impedir acesso externo direto": [
+    "Prevent direct external access",
+    "Impedir el acceso externo directo",
+    "Impedire l'accesso esterno diretto"
+  ],
+  "Atributo private": [
+    "Private field",
+    "Atributo private",
+    "Attributo private"
+  ],
+  "Getter com cópia da lista": [
+    "Getter that returns a copy of the list",
+    "Getter con copia de la lista",
+    "Getter con copia della lista"
+  ],
+  "Método sacar(valor)": [
+    "sacar(valor) method",
+    "Método sacar(valor)",
+    "Metodo sacar(valor)"
+  ],
+  "Relacione cada situação à regra apropriada.": [
+    "Match each situation to the appropriate rule.",
+    "Relaciona cada situación con la regla adecuada.",
+    "Associa ogni situazione alla regola appropriata."
+  ],
+  "A interface pública deve refletir quais operações fazem sentido para o domínio.": [
+    "The public interface should reflect which operations make sense in the domain.",
+    "La interfaz pública debe reflejar qué operaciones tienen sentido en el dominio.",
+    "L'interfaccia pubblica deve riflettere quali operazioni hanno senso nel dominio."
+  ],
+  "Getter de leitura": [
+    "Read-only getter",
+    "Getter de lectura",
+    "Getter di sola lettura"
+  ],
+  "Validar antes de alterar": [
+    "Validate before changing",
+    "Validar antes de modificar",
+    "Validare prima di modificare"
+  ],
+  "Não oferecer setter": [
+    "Do not provide a setter",
+    "No ofrecer un setter",
+    "Non fornire un setter"
+  ],
+  "Energia não pode ser negativa": [
+    "Energy cannot be negative",
+    "La energía no puede ser negativa",
+    "L'energia non può essere negativa"
+  ],
+  "Identificador não pode mudar após criação": [
+    "The identifier cannot change after creation",
+    "El identificador no puede cambiar después de la creación",
+    "L'identificatore non può cambiare dopo la creazione"
+  ],
+  "Saldo precisa ser consultado": [
+    "The balance needs to be read",
+    "El saldo debe poder consultarse",
+    "Il saldo deve poter essere letto"
+  ],
+  "Qual linha expõe o estado a mudanças externas sem controle?": [
+    "Which line exposes the state to uncontrolled external changes?",
+    "¿Qué línea expone el estado a cambios externos sin control?",
+    "Quale riga espone lo stato a modifiche esterne senza controllo?"
+  ],
+  "Atributo público permite escrita direta. Uma interface com métodos validados controla as alterações.": [
+    "A public field allows direct writes. An interface with validated methods controls changes.",
+    "Un atributo público permite la escritura directa. Una interfaz con métodos validados controla los cambios.",
+    "Un attributo pubblico permette la scrittura diretta. Un'interfaccia con metodi validati controlla le modifiche."
+  ],
+  "class Conta {": [
+    "class Conta {",
+    "class Conta {",
+    "class Conta {"
+  ],
+  "    public double saldo;": [
+    "    public double saldo;",
+    "    public double saldo;",
+    "    public double saldo;"
+  ],
+  "Qual linha atribui o valor antes de descobrir que ele é inválido?": [
+    "Which line assigns the value before discovering that it is invalid?",
+    "¿Qué línea asigna el valor antes de descubrir que es inválido?",
+    "Quale riga assegna il valore prima di scoprire che non è valido?"
+  ],
+  "A validação precisa ocorrer antes da atribuição; lançar uma exceção depois deixa o objeto com estado inválido.": [
+    "Validation must happen before assignment; throwing an exception afterwards leaves the object in an invalid state.",
+    "La validación debe ocurrir antes de la asignación; lanzar una excepción después deja al objeto en un estado inválido.",
+    "La validazione deve avvenire prima dell'assegnazione; lanciare un'eccezione dopo lascia l'oggetto in uno stato non valido."
+  ],
+  "public void setEnergia(int valor) {": [
+    "public void setEnergia(int valor) {",
+    "public void setEnergia(int valor) {",
+    "public void setEnergia(int valor) {"
+  ],
+  "Qual expressão chama outro construtor da mesma classe?": [
+    "Which expression calls another constructor of the same class?",
+    "¿Qué expresión llama a otro constructor de la misma clase?",
+    "Quale espressione chiama un altro costruttore della stessa classe?"
+  ],
+  "this(...) encadeia construtores da própria classe. super(...) chama um construtor da superclasse.": [
+    "this(...) chains constructors of the same class. super(...) calls a superclass constructor.",
+    "this(...) encadena constructores de la misma clase. super(...) llama a un constructor de la superclase.",
+    "this(...) concatena i costruttori della stessa classe. super(...) chiama un costruttore della superclasse."
+  ],
+  "super()": [
+    "super()",
+    "super()",
+    "super()"
+  ],
+  "this()": [
+    "this()",
+    "this()",
+    "this()"
+  ],
+  "new this()": [
+    "new this()",
+    "new this()",
+    "new this()"
+  ],
+  "constructor()": [
+    "constructor()",
+    "constructor()",
+    "constructor()"
+  ],
+  "Ao criar new Nave(20), o parâmetro recebido pelo construtor é...": [
+    "When creating new Nave(20), the parameter received by the constructor is...",
+    "Al crear new Nave(20), el parámetro que recibe el constructor es...",
+    "Quando si crea new Nave(20), il parametro ricevuto dal costruttore è..."
+  ],
+  "O argumento 20 é passado ao parâmetro correspondente do construtor.": [
+    "The argument 20 is passed to the corresponding constructor parameter.",
+    "El argumento 20 se pasa al parámetro correspondiente del constructor.",
+    "L'argomento 20 viene passato al parametro corrispondente del costruttore."
+  ],
+  "20": [
+    "20",
+    "20",
+    "20"
+  ],
+  "Sempre 0": [
+    "Always 0",
+    "Siempre 0",
+    "Sempre 0"
+  ],
+  "O nome Nave": [
+    "The name Nave",
+    "El nombre Nave",
+    "Il nome Nave"
+  ],
+  "O objeto this": [
+    "The this object",
+    "El objeto this",
+    "L'oggetto this"
+  ],
+  "O que normalmente deve ser garantido ao final do construtor?": [
+    "What should normally be guaranteed by the end of the constructor?",
+    "¿Qué debería garantizarse normalmente al finalizar el constructor?",
+    "Cosa dovrebbe essere normalmente garantito alla fine del costruttore?"
+  ],
+  "O construtor estabelece o estado inicial e pode validar os dados necessários à instância.": [
+    "The constructor establishes the initial state and can validate the data needed by the instance.",
+    "El constructor establece el estado inicial y puede validar los datos necesarios para la instancia.",
+    "Il costruttore stabilisce lo stato iniziale e può validare i dati necessari all'istanza."
+  ],
+  "O objeto foi inicializado em estado válido": [
+    "The object has been initialized in a valid state",
+    "El objeto se ha inicializado en un estado válido",
+    "L'oggetto è stato inizializzato in uno stato valido"
+  ],
+  "Todos os atributos são públicos": [
+    "All fields are public",
+    "Todos los atributos son públicos",
+    "Tutti gli attributi sono pubblici"
+  ],
+  "Todos os métodos são static": [
+    "All methods are static",
+    "Todos los métodos son static",
+    "Tutti i metodi sono static"
+  ],
+  "O objeto foi removido da memória": [
+    "The object has been removed from memory",
+    "El objeto se ha eliminado de la memoria",
+    "L'oggetto è stato rimosso dalla memoria"
+  ],
+  "Quais construtores constituem uma sobrecarga válida?": [
+    "Which constructors form valid overloading?",
+    "¿Qué constructores forman una sobrecarga válida?",
+    "Quali costruttori costituiscono un sovraccarico valido?"
+  ],
+  "A assinatura depende dos tipos e da quantidade dos parâmetros, não de seus nomes.": [
+    "The signature depends on the types and number of parameters, not their names.",
+    "La firma depende de los tipos y la cantidad de parámetros, no de sus nombres.",
+    "La firma dipende dai tipi e dal numero dei parametri, non dai loro nomi."
+  ],
+  "Nave(int x) e Nave(int y)": [
+    "Nave(int x) and Nave(int y)",
+    "Nave(int x) y Nave(int y)",
+    "Nave(int x) e Nave(int y)"
+  ],
+  "Nave() e Nave(String nome)": [
+    "Nave() and Nave(String nome)",
+    "Nave() y Nave(String nome)",
+    "Nave() e Nave(String nome)"
+  ],
+  "Nave() e void Nave() como dois construtores": [
+    "Nave() and void Nave() as two constructors",
+    "Nave() y void Nave() como dos constructores",
+    "Nave() e void Nave() come due costruttori"
+  ],
+  "Dois Nave() idênticos": [
+    "Two identical Nave() constructors",
+    "Dos constructores Nave() idénticos",
+    "Due costruttori Nave() identici"
+  ],
+  "Organize o construtor que valida energia e inicializa o atributo.": [
+    "Arrange the constructor that validates energia and initializes the field.",
+    "Organiza el constructor que valide energia e inicialice el atributo.",
+    "Ordina il costruttore che valida energia e inizializza l'attributo."
+  ],
+  "O construtor recebe o valor, valida a restrição e então inicializa o atributo.": [
+    "The constructor receives the value, checks the constraint and then initializes the field.",
+    "El constructor recibe el valor, valida la restricción y después inicializa el atributo.",
+    "Il costruttore riceve il valore, valida il vincolo e poi inizializza l'attributo."
+  ],
+  "    this.energia = energia;": [
+    "    this.energia = energia;",
+    "    this.energia = energia;",
+    "    this.energia = energia;"
+  ],
+  "Nave(int energia) {": [
+    "Nave(int energia) {",
+    "Nave(int energia) {",
+    "Nave(int energia) {"
+  ],
+  "    if (energia < 0) throw new IllegalArgumentException();": [
+    "    if (energia < 0) throw new IllegalArgumentException();",
+    "    if (energia < 0) throw new IllegalArgumentException();",
+    "    if (energia < 0) throw new IllegalArgumentException();"
+  ],
+  "Organize a classe com seu atributo e construtor.": [
+    "Arrange the class with its field and constructor.",
+    "Organiza la clase con su atributo y constructor.",
+    "Ordina la classe con il suo attributo e il suo costruttore."
+  ],
+  "Atributo e construtor pertencem ao corpo da classe; a última chave fecha a declaração.": [
+    "The field and constructor belong inside the class body; the final brace closes the declaration.",
+    "El atributo y el constructor pertenecen al cuerpo de la clase; la última llave cierra la declaración.",
+    "L'attributo e il costruttore appartengono al corpo della classe; l'ultima parentesi graffa chiude la dichiarazione."
+  ],
+  "    Nave(String nome) { this.nome = nome; }": [
+    "    Nave(String nome) { this.nome = nome; }",
+    "    Nave(String nome) { this.nome = nome; }",
+    "    Nave(String nome) { this.nome = nome; }"
+  ],
+  "class Nave {": [
+    "class Nave {",
+    "class Nave {",
+    "class Nave {"
+  ],
+  "    private String nome;": [
+    "    private String nome;",
+    "    private String nome;",
+    "    private String nome;"
+  ],
+  "Associe cada expressão ao destino da chamada.": [
+    "Match each expression to the destination of the call.",
+    "Asocia cada expresión con el destino de la llamada.",
+    "Associa ogni espressione alla destinazione della chiamata."
+  ],
+  "this e super encadeiam a construção; new cria uma nova instância.": [
+    "this and super chain construction; new creates a new instance.",
+    "this y super encadenan la construcción; new crea una nueva instancia.",
+    "this e super concatenano la costruzione; new crea una nuova istanza."
+  ],
+  "Cria nova instância": [
+    "Creates a new instance",
+    "Crea una nueva instancia",
+    "Crea una nuova istanza"
+  ],
+  "Construtor da mesma classe": [
+    "Constructor of the same class",
+    "Constructor de la misma clase",
+    "Costruttore della stessa classe"
+  ],
+  "Construtor da superclasse": [
+    "Superclass constructor",
+    "Constructor de la superclase",
+    "Costruttore della superclasse"
+  ],
+  "this(10)": [
+    "this(10)",
+    "this(10)",
+    "this(10)"
+  ],
+  "super(10)": [
+    "super(10)",
+    "super(10)",
+    "super(10)"
+  ],
+  "new Nave(10)": [
+    "new Nave(10)",
+    "new Nave(10)",
+    "new Nave(10)"
+  ],
+  "Relacione cada elemento à sua função.": [
+    "Match each element to its function.",
+    "Relaciona cada elemento con su función.",
+    "Associa ogni elemento alla sua funzione."
+  ],
+  "Parâmetros recebem argumentos, this identifica a instância e a validação protege a inicialização.": [
+    "Parameters receive arguments, this identifies the instance and validation protects initialization.",
+    "Los parámetros reciben argumentos, this identifica la instancia y la validación protege la inicialización.",
+    "I parametri ricevono gli argomenti, this identifica l'istanza e la validazione protegge l'inizializzazione."
+  ],
+  "Verifica o estado inicial permitido": [
+    "Checks the allowed initial state",
+    "Verifica el estado inicial permitido",
+    "Verifica lo stato iniziale consentito"
+  ],
+  "Recebe um argumento": [
+    "Receives an argument",
+    "Recibe un argumento",
+    "Riceve un argomento"
+  ],
+  "Identifica o atributo da instância": [
+    "Identifies the instance field",
+    "Identifica el atributo de la instancia",
+    "Identifica l'attributo dell'istanza"
+  ],
+  "Parâmetro do construtor": [
+    "Constructor parameter",
+    "Parámetro del constructor",
+    "Parametro del costruttore"
+  ],
+  "this.energia": [
+    "this.energia",
+    "this.energia",
+    "this.energia"
+  ],
+  "Validação do construtor": [
+    "Constructor validation",
+    "Validación del constructor",
+    "Validazione del costruttore"
+  ],
+  "Qual declaração duplica a assinatura de um construtor já existente?": [
+    "Which declaration duplicates the signature of an existing constructor?",
+    "¿Qué declaración duplica la firma de un constructor existente?",
+    "Quale dichiarazione duplica la firma di un costruttore già esistente?"
+  ],
+  "Os dois primeiros têm a assinatura Nave(int). Mudar o nome do parâmetro não cria uma sobrecarga.": [
+    "The first two have the signature Nave(int). Changing the parameter name does not create overloading.",
+    "Los dos primeros tienen la firma Nave(int). Cambiar el nombre del parámetro no crea una sobrecarga.",
+    "I primi due hanno la firma Nave(int). Cambiare il nome del parametro non crea un sovraccarico."
+  ],
+  "Nave(int energia) { }": [
+    "Nave(int energia) { }",
+    "Nave(int energia) { }",
+    "Nave(int energia) { }"
+  ],
+  "Nave(int valor) { }": [
+    "Nave(int valor) { }",
+    "Nave(int valor) { }",
+    "Nave(int valor) { }"
+  ],
+  "Nave(String nome) { }": [
+    "Nave(String nome) { }",
+    "Nave(String nome) { }",
+    "Nave(String nome) { }"
+  ],
+  "Qual linha não inicializa o atributo nome como pretendido?": [
+    "Which line fails to initialize the nome field as intended?",
+    "¿Qué línea no inicializa el atributo nome como se pretende?",
+    "Quale riga non inizializza l'attributo nome come previsto?"
+  ],
+  "Sem this, as duas ocorrências referem-se ao parâmetro. Use this.nome = nome para atribuir ao atributo.": [
+    "Without this, both occurrences refer to the parameter. Use this.nome = nome to assign to the field.",
+    "Sin this, ambas apariciones se refieren al parámetro. Usa this.nome = nome para asignar el atributo.",
+    "Senza this, entrambe le occorrenze si riferiscono al parametro. Usa this.nome = nome per assegnare il valore all'attributo."
+  ],
+  "Nave(String nome) {": [
+    "Nave(String nome) {",
+    "Nave(String nome) {",
+    "Nave(String nome) {"
+  ],
+  "    nome = nome;": [
+    "    nome = nome;",
+    "    nome = nome;",
+    "    nome = nome;"
+  ],
+  "Qual expressão indica uma relação tem-um entre Nave e Motor?": [
+    "Which expression indicates a has-a relationship between Nave and Motor?",
+    "¿Qué expresión indica una relación tiene-un entre Nave y Motor?",
+    "Quale espressione indica una relazione ha-un tra Nave e Motor?"
+  ],
+  "Guardar uma referência a Motor modela uma relação entre objetos, em vez de tornar Nave um subtipo de Motor.": [
+    "Storing a reference to Motor models a relationship between objects, rather than making Nave a subtype of Motor.",
+    "Guardar una referencia a Motor modela una relación entre objetos, en lugar de convertir Nave en un subtipo de Motor.",
+    "Conservare un riferimento a Motor modella una relazione tra oggetti, anziché rendere Nave un sottotipo di Motor."
+  ],
+  "Nave extends Motor": [
+    "Nave extends Motor",
+    "Nave extends Motor",
+    "Nave extends Motor"
+  ],
+  "Nave mantém um atributo Motor": [
+    "Nave keeps a Motor field",
+    "Nave mantiene un atributo Motor",
+    "Nave mantiene un attributo Motor"
+  ],
+  "Motor é um método local": [
+    "Motor is a local method",
+    "Motor es un método local",
+    "Motor è un metodo locale"
+  ],
+  "Nave e Motor têm o mesmo nome": [
+    "Nave and Motor have the same name",
+    "Nave y Motor tienen el mismo nombre",
+    "Nave e Motor hanno lo stesso nome"
+  ],
+  "Uma pessoa usa vários equipamentos emprestados. Qual detalhe evita supor composição automaticamente?": [
+    "A person uses several borrowed items of equipment. Which detail prevents automatically assuming composition?",
+    "Una persona usa varios equipos prestados. ¿Qué detalle evita suponer composición automáticamente?",
+    "Una persona usa varie attrezzature in prestito. Quale dettaglio evita di presumere automaticamente una composizione?"
+  ],
+  "A existência independente e a ausência de propriedade exclusiva ajudam a distinguir relações mais fracas de composição.": [
+    "Independent existence and the absence of exclusive ownership help distinguish weaker relationships from composition.",
+    "La existencia independiente y la ausencia de propiedad exclusiva ayudan a distinguir relaciones más débiles de la composición.",
+    "L'esistenza indipendente e l'assenza di proprietà esclusiva aiutano a distinguere le relazioni più deboli dalla composizione."
+  ],
+  "Os equipamentos existem independentemente da pessoa": [
+    "The equipment exists independently of the person",
+    "Los equipos existen independientemente de la persona",
+    "Le attrezzature esistono indipendentemente dalla persona"
+  ],
+  "Todos têm nome": [
+    "They all have names",
+    "Todos tienen nombre",
+    "Tutte hanno un nome"
+  ],
+  "São objetos Java": [
+    "They are Java objects",
+    "Son objetos Java",
+    "Sono oggetti Java"
+  ],
+  "O atributo é private": [
+    "The field is private",
+    "El atributo es private",
+    "L'attributo è private"
+  ],
+  "No UML, o losango vazio no lado do todo indica...": [
+    "In UML, a hollow diamond on the whole's side indicates...",
+    "En UML, un rombo vacío del lado del todo indica...",
+    "In UML, un rombo vuoto dal lato del tutto indica..."
+  ],
+  "Agregação usa losango vazio junto ao todo; composição usa losango preenchido.": [
+    "Aggregation uses a hollow diamond next to the whole; composition uses a filled diamond.",
+    "La agregación usa un rombo vacío junto al todo; la composición usa un rombo relleno.",
+    "L'aggregazione usa un rombo vuoto accanto al tutto; la composizione usa un rombo pieno."
+  ],
+  "Composição": [
+    "Composition",
+    "Composición",
+    "Composizione"
+  ],
+  "Agregação": [
+    "Aggregation",
+    "Agregación",
+    "Aggregazione"
+  ],
+  "Sobrescrita": [
+    "Method overriding",
+    "Sobrescritura",
+    "Override di un metodo"
+  ],
+  "Construtor": [
+    "Constructor",
+    "Constructor",
+    "Costruttore"
+  ],
+  "Por que a relação entre classes deve considerar o domínio?": [
+    "Why should relationships between classes take the domain into account?",
+    "¿Por qué las relaciones entre clases deben considerar el dominio?",
+    "Perché le relazioni tra classi devono considerare il dominio?"
+  ],
+  "A semântica do domínio informa quem possui as partes e se elas podem existir de forma independente.": [
+    "Domain semantics tell us who owns the parts and whether they can exist independently.",
+    "La semántica del dominio indica quién posee las partes y si pueden existir de forma independiente.",
+    "La semantica del dominio indica chi possiede le parti e se possono esistere indipendentemente."
+  ],
+  "O nome private sempre define composição": [
+    "The word private always defines composition",
+    "La palabra private siempre define composición",
+    "La parola private definisce sempre una composizione"
+  ],
+  "Propriedade e ciclo de vida não são determinados só pela sintaxe": [
+    "Ownership and lifecycle are not determined by syntax alone",
+    "La propiedad y el ciclo de vida no se determinan solo por la sintaxis",
+    "La proprietà e il ciclo di vita non sono determinati solo dalla sintassi"
+  ],
+  "Toda referência é herança": [
+    "Every reference is inheritance",
+    "Toda referencia es herencia",
+    "Ogni riferimento è ereditarietà"
+  ],
+  "UML ignora o domínio": [
+    "UML ignores the domain",
+    "UML ignora el dominio",
+    "UML ignora il dominio"
+  ],
+  "Ordene o modelo de uma Nave que guarda um Motor recebido.": [
+    "Order the model of a Nave that stores a supplied Motor.",
+    "Ordena el modelo de una Nave que guarde un Motor recibido.",
+    "Ordina il modello di una Nave che conserva un Motor ricevuto."
+  ],
+  "A referência Motor é um atributo da Nave e recebe o objeto informado ao construtor.": [
+    "The Motor reference is a field of Nave and receives the object passed to the constructor.",
+    "La referencia Motor es un atributo de Nave y recibe el objeto pasado al constructor.",
+    "Il riferimento Motor è un attributo di Nave e riceve l'oggetto passato al costruttore."
+  ],
+  "    Nave(Motor motor) { this.motor = motor; }": [
+    "    Nave(Motor motor) { this.motor = motor; }",
+    "    Nave(Motor motor) { this.motor = motor; }",
+    "    Nave(Motor motor) { this.motor = motor; }"
+  ],
+  "    private Motor motor;": [
+    "    private Motor motor;",
+    "    private Motor motor;",
+    "    private Motor motor;"
+  ],
+  "Organize a criação de um astronauta e sua entrada em uma equipe.": [
+    "Arrange the creation of an astronaut and their entry into a team.",
+    "Organiza la creación de un astronauta y su incorporación a un equipo.",
+    "Ordina la creazione di un astronauta e il suo ingresso in una squadra."
+  ],
+  "Crie a parte antes de passá-la à equipe e use a equipe somente após sua criação.": [
+    "Create the part before passing it to the team, and use the team only after creating it.",
+    "Crea la parte antes de pasarla al equipo y usa el equipo solo después de crearlo.",
+    "Crea la parte prima di passarla alla squadra e usa la squadra solo dopo averla creata."
+  ],
+  "Equipe equipe = new Equipe(astro);": [
+    "Equipe equipe = new Equipe(astro);",
+    "Equipe equipe = new Equipe(astro);",
+    "Equipe equipe = new Equipe(astro);"
+  ],
+  "Astronauta astro = new Astronauta();": [
+    "Astronauta astro = new Astronauta();",
+    "Astronauta astro = new Astronauta();",
+    "Astronauta astro = new Astronauta();"
+  ],
+  "equipe.reunir();": [
+    "equipe.reunir();",
+    "equipe.reunir();",
+    "equipe.reunir();"
+  ],
+  "Associe a descrição ao relacionamento.": [
+    "Match the description to the relationship.",
+    "Asocia la descripción con la relación.",
+    "Associa la descrizione alla relazione."
+  ],
+  "Herança representa subtipo; agregação e composição representam relações todo-parte com semânticas distintas.": [
+    "Inheritance represents a subtype; aggregation and composition represent whole-part relationships with different semantics.",
+    "La herencia representa un subtipo; la agregación y la composición representan relaciones todo-parte con semánticas distintas.",
+    "L'ereditarietà rappresenta un sottotipo; l'aggregazione e la composizione rappresentano relazioni tutto-parte con semantiche diverse."
+  ],
+  "Herança": [
+    "Inheritance",
+    "Herencia",
+    "Ereditarietà"
+  ],
+  "É-um subtipo": [
+    "Is a subtype",
+    "Es un subtipo",
+    "È un sottotipo"
+  ],
+  "Tem uma parte com vida independente": [
+    "Has a part with an independent lifecycle",
+    "Tiene una parte con vida independiente",
+    "Ha una parte con un ciclo di vita indipendente"
+  ],
+  "Possui uma parte exclusiva e dependente": [
+    "Owns an exclusive, dependent part",
+    "Posee una parte exclusiva y dependiente",
+    "Possiede una parte esclusiva e dipendente"
+  ],
+  "Relacione o símbolo UML ao seu significado.": [
+    "Match each UML symbol to its meaning.",
+    "Relaciona cada símbolo UML con su significado.",
+    "Associa ogni simbolo UML al suo significato."
+  ],
+  "Os losangos representam relações todo-parte; o triângulo representa generalização.": [
+    "Diamonds represent whole-part relationships; the triangle represents generalization.",
+    "Los rombos representan relaciones todo-parte; el triángulo representa generalización.",
+    "I rombi rappresentano relazioni tutto-parte; il triangolo rappresenta la generalizzazione."
+  ],
+  "Generalização": [
+    "Generalization",
+    "Generalización",
+    "Generalizzazione"
+  ],
+  "Losango vazio": [
+    "Hollow diamond",
+    "Rombo vacío",
+    "Rombo vuoto"
+  ],
+  "Losango preenchido": [
+    "Filled diamond",
+    "Rombo relleno",
+    "Rombo pieno"
+  ],
+  "Triângulo vazio apontando ao supertipo": [
+    "Hollow triangle pointing to the supertype",
+    "Triángulo vacío que apunta al supertipo",
+    "Triangolo vuoto rivolto al supertipo"
+  ],
+  "Nave tem um motor, mas não é um tipo de motor. Qual linha modela isso de forma inadequada?": [
+    "Nave has an engine, but is not a type of engine. Which line models this incorrectly?",
+    "Nave tiene un motor, pero no es un tipo de motor. ¿Qué línea modela esto incorrectamente?",
+    "Nave ha un motore, ma non è un tipo di motore. Quale riga modella questo in modo scorretto?"
+  ],
+  "extends expressa é-um. Uma referência Motor é mais adequada para modelar tem-um nesse domínio.": [
+    "extends expresses is-a. A Motor reference is more suitable for modeling has-a in this domain.",
+    "extends expresa es-un. Una referencia Motor es más adecuada para modelar tiene-un en este dominio.",
+    "extends esprime è-un. Un riferimento Motor è più adatto a modellare ha-un in questo dominio."
+  ],
+  "class Nave extends Motor {": [
+    "class Nave extends Motor {",
+    "class Nave extends Motor {",
+    "class Nave extends Motor {"
+  ],
+  "Qual descrição confunde agregação com composição?": [
+    "Which description confuses aggregation with composition?",
+    "¿Qué descripción confunde agregación con composición?",
+    "Quale descrizione confonde l'aggregazione con la composizione?"
+  ],
+  "O modificador private só controla acesso. A composição depende da propriedade e do ciclo de vida no domínio.": [
+    "The private modifier only controls access. Composition depends on ownership and lifecycle in the domain.",
+    "El modificador private solo controla el acceso. La composición depende de la propiedad y del ciclo de vida en el dominio.",
+    "Il modificatore private controlla solo l'accesso. La composizione dipende dalla proprietà e dal ciclo di vita nel dominio."
+  ],
+  "Na agregação, uma parte pode existir independentemente do todo.": [
+    "In aggregation, a part can exist independently of the whole.",
+    "En la agregación, una parte puede existir independientemente del todo.",
+    "Nell'aggregazione, una parte può esistere indipendentemente dal tutto."
+  ],
+  "Na composição, o modelo atribui propriedade forte ao todo.": [
+    "In composition, the model gives the whole strong ownership.",
+    "En la composición, el modelo otorga al todo una propiedad fuerte.",
+    "Nella composizione, il modello attribuisce una forte proprietà al tutto."
+  ],
+  "Qualquer atributo private prova composição.": [
+    "Any private field proves composition.",
+    "Cualquier atributo private demuestra composición.",
+    "Qualsiasi attributo private dimostra una composizione."
+  ],
+  "Qual anotação ajuda o compilador a verificar a intenção de sobrescrever um método?": [
+    "Which annotation helps the compiler check the intent to override a method?",
+    "¿Qué anotación ayuda al compilador a verificar la intención de sobrescribir un método?",
+    "Quale annotazione aiuta il compilatore a verificare l'intenzione di eseguire l'override di un metodo?"
+  ],
+  "@Override permite verificar se a declaração corresponde a um método sobrescrito.": [
+    "@Override checks whether the declaration corresponds to an overridden method.",
+    "@Override permite comprobar si la declaración corresponde a un método sobrescrito.",
+    "@Override permette di verificare se la dichiarazione corrisponde a un metodo di cui si esegue l'override."
+  ],
+  "@Override": [
+    "@Override",
+    "@Override",
+    "@Override"
+  ],
+  "@Constructor": [
+    "@Constructor",
+    "@Constructor",
+    "@Constructor"
+  ],
+  "@Private": [
+    "@Private",
+    "@Private",
+    "@Private"
+  ],
+  "@New": [
+    "@New",
+    "@New",
+    "@New"
+  ],
+  "Por que uma lista de Nave pode conter instâncias de NaveRapida, sua subclasse?": [
+    "Why can a list of Nave contain instances of its subclass NaveRapida?",
+    "¿Por qué una lista de Nave puede contener instancias de su subclase NaveRapida?",
+    "Perché una lista di Nave può contenere istanze della sua sottoclasse NaveRapida?"
+  ],
+  "O polimorfismo permite tratar objetos de subtipos por referências do tipo comum.": [
+    "Polymorphism allows subtype objects to be treated through references of a common type.",
+    "El polimorfismo permite tratar objetos de subtipos mediante referencias de un tipo común.",
+    "Il polimorfismo permette di trattare oggetti di sottotipi tramite riferimenti di un tipo comune."
+  ],
+  "Porque qualquer objeto é uma Nave": [
+    "Because any object is a Nave",
+    "Porque cualquier objeto es una Nave",
+    "Perché qualsiasi oggetto è una Nave"
+  ],
+  "Porque a subclasse também é um subtipo de Nave": [
+    "Because the subclass is also a subtype of Nave",
+    "Porque la subclase también es un subtipo de Nave",
+    "Perché la sottoclasse è anche un sottotipo di Nave"
+  ],
+  "Porque todos os atributos são iguais": [
+    "Because all fields are the same",
+    "Porque todos los atributos son iguales",
+    "Perché tutti gli attributi sono uguali"
+  ],
+  "Porque a lista apaga os métodos": [
+    "Because the list removes the methods",
+    "Porque la lista elimina los métodos",
+    "Perché la lista elimina i metodi"
+  ],
+  "Qual expressão acessa um comportamento herdado da superclasse?": [
+    "Which expression accesses inherited behavior from the superclass?",
+    "¿Qué expresión accede a un comportamiento heredado de la superclase?",
+    "Quale espressione accede a un comportamento ereditato dalla superclasse?"
+  ],
+  "super.mover() acessa a implementação da superclasse quando ela é acessível.": [
+    "super.mover() accesses the superclass implementation when it is accessible.",
+    "super.mover() accede a la implementación de la superclase cuando es accesible.",
+    "super.mover() accede all'implementazione della superclasse quando è accessibile."
+  ],
+  "super.mover()": [
+    "super.mover()",
+    "super.mover()",
+    "super.mover()"
+  ],
+  "new super()": [
+    "new super()",
+    "new super()",
+    "new super()"
+  ],
+  "this.extends()": [
+    "this.extends()",
+    "this.extends()",
+    "this.extends()"
+  ],
+  "parent = mover": [
+    "parent = mover",
+    "parent = mover",
+    "parent = mover"
+  ],
+  "Dois métodos mover() e mover(int velocidade) na mesma classe representam...": [
+    "Two methods mover() and mover(int velocidade) in the same class represent...",
+    "Dos métodos mover() y mover(int velocidade) en la misma clase representan...",
+    "Due metodi mover() e mover(int velocidade) nella stessa classe rappresentano..."
+  ],
+  "Sobrecarga usa o mesmo nome com listas de parâmetros diferentes; sobrescrita ocorre em uma relação de herança.": [
+    "Overloading uses the same name with different parameter lists; overriding occurs in an inheritance relationship.",
+    "La sobrecarga usa el mismo nombre con listas de parámetros distintas; la sobrescritura ocurre en una relación de herencia.",
+    "Il sovraccarico usa lo stesso nome con elenchi di parametri diversi; l'override avviene in una relazione di ereditarietà."
+  ],
+  "Sobrescrita entre os dois": [
+    "Overriding between the two",
+    "Sobrescritura entre los dos",
+    "Override tra i due"
+  ],
+  "Sobrecarga": [
+    "Overloading",
+    "Sobrecarga",
+    "Sovraccarico"
+  ],
+  "Dois construtores": [
+    "Two constructors",
+    "Dos constructores",
+    "Due costruttori"
+  ],
+  "Organize a criação polimórfica e a chamada do comportamento.": [
+    "Arrange polymorphic creation and the behavior call.",
+    "Organiza la creación polimórfica y la llamada al comportamiento.",
+    "Ordina la creazione polimorfica e la chiamata al comportamento."
+  ],
+  "Declare uma referência do tipo comum, atribua a instância do subtipo e depois invoque o método.": [
+    "Declare a reference of the common type, assign the subtype instance, then invoke the method.",
+    "Declara una referencia del tipo común, asigna la instancia del subtipo y después invoca el método.",
+    "Dichiara un riferimento del tipo comune, assegna l'istanza del sottotipo e poi invoca il metodo."
+  ],
+  "n.mover();": [
+    "n.mover();",
+    "n.mover();",
+    "n.mover();"
+  ],
+  "Nave n;": [
+    "Nave n;",
+    "Nave n;",
+    "Nave n;"
+  ],
+  "n = new NaveRapida();": [
+    "n = new NaveRapida();",
+    "n = new NaveRapida();",
+    "n = new NaveRapida();"
+  ],
+  "Ordene a declaração de uma subclasse com um método sobrescrito.": [
+    "Order the declaration of a subclass with an overridden method.",
+    "Ordena la declaración de una subclase con un método sobrescrito.",
+    "Ordina la dichiarazione di una sottoclasse con un metodo di cui viene eseguito l'override."
+  ],
+  "A anotação fica imediatamente antes do método que especializa o comportamento herdado.": [
+    "The annotation goes immediately before the method that specializes the inherited behavior.",
+    "La anotación va inmediatamente antes del método que especializa el comportamiento heredado.",
+    "L'annotazione va immediatamente prima del metodo che specializza il comportamento ereditato."
+  ],
+  "    public void mover() { super.mover(); }": [
+    "    public void mover() { super.mover(); }",
+    "    public void mover() { super.mover(); }",
+    "    public void mover() { super.mover(); }"
+  ],
+  "class NaveSegura extends Nave {": [
+    "class NaveSegura extends Nave {",
+    "class NaveSegura extends Nave {",
+    "class NaveSegura extends Nave {"
+  ],
+  "    @Override": [
+    "    @Override",
+    "    @Override",
+    "    @Override"
+  ],
+  "Associe cada expressão à intenção.": [
+    "Match each expression to its intent.",
+    "Asocia cada expresión con su intención.",
+    "Associa ogni espressione alla sua intenzione."
+  ],
+  "extends declara a relação, @Override verifica a intenção e super acessa o comportamento herdado.": [
+    "extends declares the relationship, @Override checks the intent and super accesses inherited behavior.",
+    "extends declara la relación, @Override comprueba la intención y super accede al comportamiento heredado.",
+    "extends dichiara la relazione, @Override verifica l'intenzione e super accede al comportamento ereditato."
+  ],
+  "Chamar o comportamento da superclasse": [
+    "Call the superclass behavior",
+    "Llamar al comportamiento de la superclase",
+    "Chiamare il comportamento della superclasse"
+  ],
+  "Declarar um subtipo": [
+    "Declare a subtype",
+    "Declarar un subtipo",
+    "Dichiarare un sottotipo"
+  ],
+  "Verificar sobrescrita": [
+    "Check method overriding",
+    "Verificar la sobrescritura",
+    "Verificare l'override di un metodo"
+  ],
+  "extends Nave": [
+    "extends Nave",
+    "extends Nave",
+    "extends Nave"
+  ],
+  "Relacione o mecanismo à característica.": [
+    "Match each mechanism to its characteristic.",
+    "Relaciona cada mecanismo con su característica.",
+    "Associa ogni meccanismo alla sua caratteristica."
+  ],
+  "As três ideias são distintas: sobrecarga trata assinaturas; sobrescrita especializa comportamento; polimorfismo usa uma interface comum.": [
+    "These three ideas differ: overloading concerns signatures; overriding specializes behavior; polymorphism uses a common interface.",
+    "Estas tres ideas son distintas: la sobrecarga trata las firmas; la sobrescritura especializa comportamientos; el polimorfismo usa una interfaz común.",
+    "Queste tre idee sono diverse: il sovraccarico riguarda le firme; l'override specializza i comportamenti; il polimorfismo usa un'interfaccia comune."
+  ],
+  "Mesmo nome, parâmetros diferentes": [
+    "Same name, different parameters",
+    "Mismo nombre, distintos parámetros",
+    "Stesso nome, parametri diversi"
+  ],
+  "Referência comum para objetos de subtipos": [
+    "Common reference for subtype objects",
+    "Referencia común para objetos de subtipos",
+    "Riferimento comune per oggetti di sottotipi"
+  ],
+  "Especialização de método herdado": [
+    "Specialization of an inherited method",
+    "Especialización de un método heredado",
+    "Specializzazione di un metodo ereditato"
+  ],
+  "Polimorfismo de subtipos": [
+    "Subtype polymorphism",
+    "Polimorfismo de subtipos",
+    "Polimorfismo di sottotipi"
+  ],
+  "A intenção é sobrescrever mover() sem argumentos. Qual assinatura diverge dessa intenção?": [
+    "The intent is to override mover() without arguments. Which signature differs from that intent?",
+    "La intención es sobrescribir mover() sin argumentos. ¿Qué firma difiere de esa intención?",
+    "L'intenzione è eseguire l'override di mover() senza argomenti. Quale firma differisce da questa intenzione?"
+  ],
+  "Adicionar um parâmetro cria uma sobrecarga. Para sobrescrever mover(), preserve a lista de parâmetros compatível.": [
+    "Adding a parameter creates overloading. To override mover(), keep a compatible parameter list.",
+    "Añadir un parámetro crea una sobrecarga. Para sobrescribir mover(), conserva una lista de parámetros compatible.",
+    "Aggiungere un parametro crea un sovraccarico. Per eseguire l'override di mover(), mantieni un elenco di parametri compatibile."
+  ],
+  "class NaveRapida extends Nave {": [
+    "class NaveRapida extends Nave {",
+    "class NaveRapida extends Nave {",
+    "class NaveRapida extends Nave {"
+  ],
+  "    public void mover(int velocidade) { }": [
+    "    public void mover(int velocidade) { }",
+    "    public void mover(int velocidade) { }",
+    "    public void mover(int velocidade) { }"
+  ],
+  "Nave.mover() é public. Qual linha reduz indevidamente o acesso ao sobrescrever?": [
+    "Nave.mover() is public. Which line incorrectly reduces access when overriding it?",
+    "Nave.mover() es public. ¿Qué línea reduce indebidamente el acceso al sobrescribirlo?",
+    "Nave.mover() è public. Quale riga riduce indebitamente l'accesso eseguendone l'override?"
+  ],
+  "A sobrescrita não pode reduzir a visibilidade do método herdado público.": [
+    "Overriding cannot reduce the visibility of an inherited public method.",
+    "La sobrescritura no puede reducir la visibilidad de un método público heredado.",
+    "L'override non può ridurre la visibilità di un metodo pubblico ereditato."
+  ],
+  "    private void mover() { }": [
+    "    private void mover() { }",
+    "    private void mover() { }",
+    "    private void mover() { }"
+  ],
+  "Qual elemento funciona como um modelo para criar objetos?": [
+    "Which element acts as a template for creating objects?",
+    "¿Qué elemento funciona como modelo para crear objetos?",
+    "Quale elemento funge da modello per creare oggetti?"
+  ],
+  "A classe define atributos e comportamentos que suas instâncias terão.": [
+    "A class defines the fields and behaviors that its instances will have.",
+    "La clase define los atributos y comportamientos que tendrán sus instancias.",
+    "La classe definisce gli attributi e i comportamenti che avranno le sue istanze."
+  ],
+  "Método": [
+    "Method",
+    "Método",
+    "Metodo"
+  ],
+  "Classe": [
+    "Class",
+    "Clase",
+    "Classe"
+  ],
+  "Pacote": [
+    "Package",
+    "Paquete",
+    "Pacchetto"
+  ],
+  "Após estas instruções, quantos objetos Nave foram criados?": [
+    "After these instructions, how many Nave objects have been created?",
+    "Después de estas instrucciones, ¿cuántos objetos Nave se han creado?",
+    "Dopo queste istruzioni, quanti oggetti Nave sono stati creati?"
+  ],
+  "Cada expressão new Nave() cria uma nova instância. A atribuição c = a copia a referência.": [
+    "Each new Nave() expression creates a new instance. The assignment c = a copies the reference.",
+    "Cada expresión new Nave() crea una instancia nueva. La asignación c = a copia la referencia.",
+    "Ogni espressione new Nave() crea una nuova istanza. L'assegnazione c = a copia il riferimento."
+  ],
+  "Um": [
+    "One",
+    "Uno",
+    "Uno"
+  ],
+  "Dois": [
+    "Two",
+    "Dos",
+    "Due"
+  ],
+  "Três": [
+    "Three",
+    "Tres",
+    "Tre"
+  ],
+  "Nenhum": [
+    "None",
+    "Ninguno",
+    "Nessuno"
+  ],
+  "O que melhor representa um atributo de uma nave?": [
+    "What best represents a spaceship's field?",
+    "¿Qué representa mejor un atributo de una nave?",
+    "Cosa rappresenta meglio un attributo di un'astronave?"
+  ],
+  "O combustível representa um estado. Acelerar, pousar e abastecer são comportamentos.": [
+    "Fuel represents state. Accelerating, landing and refueling are behaviors.",
+    "El combustible representa un estado. Acelerar, aterrizar y repostar son comportamientos.",
+    "Il carburante rappresenta uno stato. Accelerare, atterrare e fare rifornimento sono comportamenti."
+  ],
+  "acelerar()": [
+    "acelerar()",
+    "acelerar()",
+    "acelerar()"
+  ],
+  "pousar()": [
+    "pousar()",
+    "pousar()",
+    "pousar()"
+  ],
+  "quantidade de combustível": [
+    "Amount of fuel",
+    "Cantidad de combustible",
+    "Quantità di carburante"
+  ],
+  "abastecer()": [
+    "abastecer()",
+    "abastecer()",
+    "abastecer()"
+  ],
+  "Qual opção chama o método de uma instância chamada nave?": [
+    "Which option calls the method of an instance named nave?",
+    "¿Qué opción llama al método de una instancia llamada nave?",
+    "Quale opzione chiama il metodo di un'istanza chiamata nave?"
+  ],
+  "Usamos a referência do objeto, ponto e nome do método com parênteses.": [
+    "Use the object reference, a dot and the method name with parentheses.",
+    "Se usa la referencia del objeto, un punto y el nombre del método con paréntesis.",
+    "Si usa il riferimento all'oggetto, un punto e il nome del metodo con parentesi."
+  ],
+  "Nave = acelerar;": [
+    "Nave = acelerar;",
+    "Nave = acelerar;",
+    "Nave = acelerar;"
+  ],
+  "new acelerar.nave();": [
+    "new acelerar.nave();",
+    "new acelerar.nave();",
+    "new acelerar.nave();"
+  ],
+  "class nave.acelerar;": [
+    "class nave.acelerar;",
+    "class nave.acelerar;",
+    "class nave.acelerar;"
+  ],
+  "Duas instâncias da mesma classe podem ter valores diferentes nos atributos de instância?": [
+    "Can two instances of the same class have different instance field values?",
+    "¿Pueden dos instancias de la misma clase tener valores distintos en sus atributos de instancia?",
+    "Due istanze della stessa classe possono avere valori diversi negli attributi di istanza?"
+  ],
+  "Cada objeto mantém seu próprio estado nos atributos de instância.": [
+    "Each object maintains its own state in its instance fields.",
+    "Cada objeto mantiene su propio estado en sus atributos de instancia.",
+    "Ogni oggetto mantiene il proprio stato negli attributi di istanza."
+  ],
+  "Sim": [
+    "Yes",
+    "Sí",
+    "Sì"
+  ],
+  "Não": [
+    "No",
+    "No",
+    "No"
+  ],
+  "Somente com herança": [
+    "Only with inheritance",
+    "Solo con herencia",
+    "Solo con ereditarietà"
+  ],
+  "Somente se forem static": [
+    "Only if they are static",
+    "Solo si son static",
+    "Solo se sono static"
+  ],
+  "Monte o código": [
+    "Build the code",
+    "Construye el código",
+    "Costruisci il codice"
+  ],
+  "Organize as linhas para declarar uma classe com um atributo.": [
+    "Arrange the lines to declare a class with a field.",
+    "Organiza las líneas para declarar una clase con un atributo.",
+    "Ordina le righe per dichiarare una classe con un attributo."
+  ],
+  "A declaração abre o corpo da classe; o atributo fica dentro dele; a chave final fecha a classe.": [
+    "The declaration opens the class body; the field goes inside it; the final brace closes the class.",
+    "La declaración abre el cuerpo de la clase; el atributo va dentro; la llave final cierra la clase.",
+    "La dichiarazione apre il corpo della classe; l'attributo va al suo interno; la parentesi graffa finale chiude la classe."
+  ],
+  "    int energia = 100;": [
+    "    int energia = 100;",
+    "    int energia = 100;",
+    "    int energia = 100;"
+  ],
+  "class Robo {": [
+    "class Robo {",
+    "class Robo {",
+    "class Robo {"
+  ],
+  "Relacione cada conceito ao exemplo correspondente.": [
+    "Match each concept to its corresponding example.",
+    "Relaciona cada concepto con el ejemplo correspondiente.",
+    "Associa ogni concetto all'esempio corrispondente."
+  ],
+  "Nave é o modelo; nave1 referencia uma instância; acelerar() representa um comportamento.": [
+    "Nave is the template; nave1 refers to an instance; acelerar() represents a behavior.",
+    "Nave es el modelo; nave1 se refiere a una instancia; acelerar() representa un comportamiento.",
+    "Nave è il modello; nave1 fa riferimento a un'istanza; acelerar() rappresenta un comportamento."
+  ],
+  "nave1": [
+    "nave1",
+    "nave1",
+    "nave1"
+  ],
+  "Nave": [
+    "Nave",
+    "Nave",
+    "Nave"
+  ],
+  "Objeto": [
+    "Object",
+    "Objeto",
+    "Oggetto"
+  ],
+  "Caça ao bug": [
+    "Bug hunt",
+    "Caza del error",
+    "Caccia al bug"
+  ],
+  "Qual linha deve ser corrigida para chamar o método corretamente?": [
+    "Which line must be corrected to call the method correctly?",
+    "¿Qué línea debe corregirse para llamar al método correctamente?",
+    "Quale riga deve essere corretta per chiamare il metodo correttamente?"
+  ],
+  "A chamada deve ser nave.acelerar();, com parênteses.": [
+    "The call must be nave.acelerar();, with parentheses.",
+    "La llamada debe ser nave.acelerar();, con paréntesis.",
+    "La chiamata deve essere nave.acelerar();, con parentesi."
+  ],
+  "Nave nave = new Nave();": [
+    "Nave nave = new Nave();",
+    "Nave nave = new Nave();",
+    "Nave nave = new Nave();"
+  ],
+  "nave.acelerar;": [
+    "nave.acelerar;",
+    "nave.acelerar;",
+    "nave.acelerar;"
+  ],
+  "System.out.println(\"Missão\");": [
+    "System.out.println(\"Missão\");",
+    "System.out.println(\"Missão\");",
+    "System.out.println(\"Missão\");"
+  ],
+  "Por que declarar saldo como private?": [
+    "Why declare saldo as private?",
+    "¿Por qué declarar saldo como private?",
+    "Perché dichiarare saldo come private?"
+  ],
+  "private restringe acesso externo direto. Métodos podem validar operações e manter o estado consistente.": [
+    "private restricts direct external access. Methods can validate operations and keep state consistent.",
+    "private restringe el acceso externo directo. Los métodos pueden validar operaciones y mantener un estado consistente.",
+    "private limita l'accesso esterno diretto. I metodi possono validare le operazioni e mantenere lo stato coerente."
+  ],
+  "Para impedir qualquer mudança": [
+    "To prevent any change",
+    "Para impedir cualquier cambio",
+    "Per impedire qualsiasi modifica"
+  ],
+  "Para controlar seu acesso por métodos da classe": [
+    "To control access through the class's methods",
+    "Para controlar el acceso mediante métodos de la clase",
+    "Per controllare l'accesso tramite i metodi della classe"
+  ],
+  "Para compartilhar o saldo entre todas as contas": [
+    "To share the balance among all accounts",
+    "Para compartir el saldo entre todas las cuentas",
+    "Per condividere il saldo tra tutti i conti"
+  ],
+  "Para eliminar o construtor": [
+    "To eliminate the constructor",
+    "Para eliminar el constructor",
+    "Per eliminare il costruttore"
+  ],
+  "Onde deve ficar a regra que impede combustível negativo?": [
+    "Where should the rule that prevents negative fuel values be placed?",
+    "¿Dónde debe estar la regla que impide valores negativos de combustible?",
+    "Dove deve trovarsi la regola che impedisce valori negativi del carburante?"
+  ],
+  "Validar onde o estado é alterado protege a regra em todos os usos desse método.": [
+    "Validating where the state changes protects the rule in every use of that method.",
+    "Validar donde cambia el estado protege la regla en todos los usos de ese método.",
+    "Validare nel punto in cui lo stato cambia protegge la regola in tutti gli utilizzi del metodo."
+  ],
+  "Apenas no comentário": [
+    "Only in the comment",
+    "Solo en el comentario",
+    "Solo nel commento"
+  ],
+  "No método que modifica o combustível": [
+    "In the method that changes the fuel value",
+    "En el método que modifica el combustible",
+    "Nel metodo che modifica il carburante"
+  ],
+  "Somente no nome da classe": [
+    "Only in the class name",
+    "Solo en el nombre de la clase",
+    "Solo nel nome della classe"
+  ],
+  "Em cada impressão de tela": [
+    "In every screen output",
+    "En cada impresión en pantalla",
+    "In ogni stampa a schermo"
+  ],
+  "Um getter deve, normalmente...": [
+    "A getter should normally...",
+    "Un getter normalmente debería...",
+    "Un getter normalmente dovrebbe..."
+  ],
+  "Getters oferecem acesso de leitura a uma informação, sem necessariamente expor a implementação.": [
+    "Getters provide read access to information without necessarily exposing the implementation.",
+    "Los getters ofrecen acceso de lectura a una información sin exponer necesariamente la implementación.",
+    "I getter offrono accesso in lettura a un'informazione senza necessariamente esporre l'implementazione."
+  ],
+  "Deletar o objeto": [
+    "Delete the object",
+    "Eliminar el objeto",
+    "Eliminare l'oggetto"
+  ],
+  "Retornar uma informação do objeto": [
+    "Return information from the object",
+    "Devolver una información del objeto",
+    "Restituire un'informazione dell'oggetto"
+  ],
+  "Criar uma subclasse": [
+    "Create a subclass",
+    "Crear una subclase",
+    "Creare una sottoclasse"
+  ],
+  "Alterar todos os atributos": [
+    "Change all fields",
+    "Modificar todos los atributos",
+    "Modificare tutti gli attributi"
+  ],
+  "É obrigatório criar um setter público para todo atributo privado?": [
+    "Is a public setter required for every private field?",
+    "¿Es obligatorio crear un setter público para cada atributo privado?",
+    "È obbligatorio creare un setter pubblico per ogni attributo privato?"
+  ],
+  "A interface pública deve refletir operações permitidas. Um atributo pode ter só leitura ou ser alterado por métodos de negócio.": [
+    "The public interface should reflect permitted operations. A field can be read-only or changed through business methods.",
+    "La interfaz pública debe reflejar las operaciones permitidas. Un atributo puede ser de solo lectura o cambiar mediante métodos de negocio.",
+    "L'interfaccia pubblica deve riflettere le operazioni consentite. Un attributo può essere di sola lettura o modificato tramite metodi di dominio."
+  ],
+  "Apenas em Java": [
+    "Only in Java",
+    "Solo en Java",
+    "Solo in Java"
+  ],
+  "Apenas para números": [
+    "Only for numbers",
+    "Solo para números",
+    "Solo per i numeri"
+  ],
+  "Organize um setter que aceite somente valores não negativos.": [
+    "Arrange a setter that accepts only nonnegative values.",
+    "Organiza un setter que acepte solo valores no negativos.",
+    "Ordina un setter che accetti solo valori non negativi."
+  ],
+  "O teste acontece antes da atribuição e dentro do método.": [
+    "The check happens before assignment and inside the method.",
+    "La comprobación ocurre antes de la asignación y dentro del método.",
+    "Il controllo avviene prima dell'assegnazione e all'interno del metodo."
+  ],
+  "    if (valor >= 0) {": [
+    "    if (valor >= 0) {",
+    "    if (valor >= 0) {",
+    "    if (valor >= 0) {"
+  ],
+  "    }": [
+    "    }",
+    "    }",
+    "    }"
+  ],
+  "        energia = valor;": [
+    "        energia = valor;",
+    "        energia = valor;",
+    "        energia = valor;"
+  ],
+  "Associe cada elemento à sua responsabilidade.": [
+    "Match each element to its responsibility.",
+    "Asocia cada elemento con su responsabilidad.",
+    "Associa ogni elemento alla sua responsabilità."
+  ],
+  "Encapsular combina controle de acesso, uma interface adequada e manutenção das regras do objeto.": [
+    "Encapsulation combines access control, an appropriate interface and maintenance of the object's rules.",
+    "La encapsulación combina control de acceso, una interfaz adecuada y el mantenimiento de las reglas del objeto.",
+    "L'incapsulamento combina controllo degli accessi, un'interfaccia adeguata e il mantenimento delle regole dell'oggetto."
+  ],
+  "Verificar uma regra antes da mudança": [
+    "Check a rule before a change",
+    "Verificar una regla antes de un cambio",
+    "Verificare una regola prima di una modifica"
+  ],
+  "Restringir acesso direto": [
+    "Restrict direct access",
+    "Restringir el acceso directo",
+    "Limitare l'accesso diretto"
+  ],
+  "Oferecer leitura": [
+    "Provide read access",
+    "Ofrecer acceso de lectura",
+    "Offrire accesso in lettura"
+  ],
+  "private": [
+    "private",
+    "private",
+    "private"
+  ],
+  "Getter": [
+    "Getter",
+    "Getter",
+    "Getter"
+  ],
+  "Validação": [
+    "Validation",
+    "Validación",
+    "Validazione"
+  ],
+  "A energia não pode ser negativa. Qual linha permite um valor inválido?": [
+    "Energy cannot be negative. Which line allows an invalid value?",
+    "La energía no puede ser negativa. ¿Qué línea permite un valor inválido?",
+    "L'energia non può essere negativa. Quale riga permette un valore non valido?"
+  ],
+  "A condição está invertida. Para aceitar valores válidos, use valor >= 0.": [
+    "The condition is reversed. To accept valid values, use valor >= 0.",
+    "La condición está invertida. Para aceptar valores válidos, usa valor >= 0.",
+    "La condizione è invertita. Per accettare valori validi, usa valor >= 0."
+  ],
+  "    if (valor < 0) energia = valor;": [
+    "    if (valor < 0) energia = valor;",
+    "    if (valor < 0) energia = valor;",
+    "    if (valor < 0) energia = valor;"
+  ],
+  "Como se chama o construtor da classe Astronauta?": [
+    "What is the constructor of the Astronauta class called?",
+    "¿Cómo se llama el constructor de la clase Astronauta?",
+    "Come si chiama il costruttore della classe Astronauta?"
+  ],
+  "Em Java, o construtor tem o nome da classe e não declara tipo de retorno.": [
+    "In Java, a constructor has the class name and declares no return type.",
+    "En Java, el constructor tiene el nombre de la clase y no declara tipo de retorno.",
+    "In Java, il costruttore ha il nome della classe e non dichiara un tipo restituito."
+  ],
+  "void Astronauta()": [
+    "void Astronauta()",
+    "void Astronauta()",
+    "void Astronauta()"
+  ],
+  "Astronauta()": [
+    "Astronauta()",
+    "Astronauta()",
+    "Astronauta()"
+  ],
+  "new()": [
+    "new()",
+    "new()",
+    "new()"
+  ],
+  "init()": [
+    "init()",
+    "init()",
+    "init()"
+  ],
+  "O que this.nome representa?": [
+    "What does this.nome represent?",
+    "¿Qué representa this.nome?",
+    "Cosa rappresenta this.nome?"
+  ],
+  "this referencia o objeto atual; this.nome acessa seu atributo.": [
+    "this refers to the current object; this.nome accesses its field.",
+    "this se refiere al objeto actual; this.nome accede a su atributo.",
+    "this fa riferimento all'oggetto corrente; this.nome accede al suo attributo."
+  ],
+  "O parâmetro nome": [
+    "The nome parameter",
+    "El parámetro nome",
+    "Il parametro nome"
+  ],
+  "O atributo nome do objeto atual": [
+    "The current object's nome field",
+    "El atributo nome del objeto actual",
+    "L'attributo nome dell'oggetto corrente"
+  ],
+  "Uma classe chamada nome": [
+    "A class named nome",
+    "Una clase llamada nome",
+    "Una classe chiamata nome"
+  ],
+  "Uma variável global": [
+    "A global variable",
+    "Una variable global",
+    "Una variabile globale"
+  ],
+  "Qual afirmação descreve sobrecarga de construtores?": [
+    "Which statement describes constructor overloading?",
+    "¿Qué afirmación describe la sobrecarga de constructores?",
+    "Quale affermazione descrive il sovraccarico dei costruttori?"
+  ],
+  "A sobrecarga oferece maneiras diferentes de inicializar a mesma classe, usando assinaturas distintas.": [
+    "Overloading provides different ways to initialize the same class using distinct signatures.",
+    "La sobrecarga ofrece distintas formas de inicializar la misma clase mediante firmas diferentes.",
+    "Il sovraccarico offre modi diversi di inizializzare la stessa classe usando firme distinte."
+  ],
+  "Vários construtores com listas de parâmetros distintas": [
+    "Multiple constructors with different parameter lists",
+    "Varios constructores con listas de parámetros distintas",
+    "Più costruttori con elenchi di parametri diversi"
+  ],
+  "Vários construtores com assinatura idêntica": [
+    "Multiple constructors with identical signatures",
+    "Varios constructores con firmas idénticas",
+    "Più costruttori con firme identiche"
+  ],
+  "Construtores com nomes diferentes da classe": [
+    "Constructors with names different from the class",
+    "Constructores con nombres distintos al de la clase",
+    "Costruttori con nomi diversi da quello della classe"
+  ],
+  "Construtores sempre static": [
+    "Constructors are always static",
+    "Los constructores siempre son static",
+    "I costruttori sono sempre static"
+  ],
+  "Esta classe pode ser instanciada com new Nave() sem alterações?": [
+    "Can this class be instantiated with new Nave() without changes?",
+    "¿Se puede instanciar esta clase con new Nave() sin cambios?",
+    "Questa classe può essere istanziata con new Nave() senza modifiche?"
+  ],
+  "Ao declarar um construtor, Java não fornece automaticamente o construtor sem argumentos.": [
+    "When a constructor is declared, Java does not automatically provide a no-argument constructor.",
+    "Al declarar un constructor, Java no proporciona automáticamente un constructor sin argumentos.",
+    "Quando si dichiara un costruttore, Java non fornisce automaticamente un costruttore senza argomenti."
+  ],
+  "Sim, sempre": [
+    "Yes, always",
+    "Sí, siempre",
+    "Sì, sempre"
+  ],
+  "Não, falta um construtor sem argumentos": [
+    "No, a no-argument constructor is missing",
+    "No, falta un constructor sin argumentos",
+    "No, manca un costruttore senza argomenti"
+  ],
+  "Sim, pois nome é String": [
+    "Yes, because nome is a String",
+    "Sí, porque nome es String",
+    "Sì, perché nome è String"
+  ],
+  "Somente se nome for public": [
+    "Only if nome is public",
+    "Solo si nome es public",
+    "Solo se nome è public"
+  ],
+  "Organize o construtor da classe Nave, já declarada.": [
+    "Arrange the constructor of the already declared Nave class.",
+    "Organiza el constructor de la clase Nave, ya declarada.",
+    "Ordina il costruttore della classe Nave, già dichiarata."
+  ],
+  "O construtor recebe nome e usa this.nome para distinguir o atributo do parâmetro.": [
+    "The constructor receives nome and uses this.nome to distinguish the field from the parameter.",
+    "El constructor recibe nome y usa this.nome para distinguir el atributo del parámetro.",
+    "Il costruttore riceve nome e usa this.nome per distinguere l'attributo dal parametro."
+  ],
+  "    this.nome = nome;": [
+    "    this.nome = nome;",
+    "    this.nome = nome;",
+    "    this.nome = nome;"
+  ],
+  "public Nave(String nome) {": [
+    "public Nave(String nome) {",
+    "public Nave(String nome) {",
+    "public Nave(String nome) {"
+  ],
+  "Relacione as expressões.": [
+    "Match the expressions.",
+    "Relaciona las expresiones.",
+    "Associa le espressioni."
+  ],
+  "new cria a instância e chama o construtor; this referencia a instância em execução.": [
+    "new creates the instance and calls the constructor; this refers to the currently executing instance.",
+    "new crea la instancia y llama al constructor; this se refiere a la instancia en ejecución.",
+    "new crea l'istanza e chiama il costruttore; this fa riferimento all'istanza in esecuzione."
+  ],
+  "Assinatura de construtor": [
+    "Constructor signature",
+    "Firma del constructor",
+    "Firma del costruttore"
+  ],
+  "Referência ao objeto atual": [
+    "Reference to the current object",
+    "Referencia al objeto actual",
+    "Riferimento all'oggetto corrente"
+  ],
+  "Criação de uma instância": [
+    "Creation of an instance",
+    "Creación de una instancia",
+    "Creazione di un'istanza"
+  ],
+  "new Nave(\"Luna\")": [
+    "new Nave(\"Luna\")",
+    "new Nave(\"Luna\")",
+    "new Nave(\"Luna\")"
+  ],
+  "this": [
+    "this",
+    "this",
+    "this"
+  ],
+  "Nave(String nome)": [
+    "Nave(String nome)",
+    "Nave(String nome)",
+    "Nave(String nome)"
+  ],
+  "Qual linha está errada se a intenção é definir um construtor?": [
+    "Which line is wrong if the intent is to define a constructor?",
+    "¿Qué línea es incorrecta si se pretende definir un constructor?",
+    "Quale riga è errata se l'intenzione è definire un costruttore?"
+  ],
+  "Um construtor não tem retorno, nem void. public void Nave() declara um método comum.": [
+    "A constructor has no return type, not even void. public void Nave() declares an ordinary method.",
+    "Un constructor no tiene tipo de retorno, ni siquiera void. public void Nave() declara un método normal.",
+    "Un costruttore non ha un tipo restituito, nemmeno void. public void Nave() dichiara un metodo normale."
+  ],
+  "    public void Nave() { }": [
+    "    public void Nave() { }",
+    "    public void Nave() { }",
+    "    public void Nave() { }"
+  ],
+  "Uma equipe reúne astronautas que continuam existindo ao sair dela. Qual relação melhor modela isso?": [
+    "A team includes astronauts who continue to exist after leaving it. Which relationship best models this?",
+    "Un equipo reúne astronautas que siguen existiendo al abandonarlo. ¿Qué relación modela mejor esto?",
+    "Una squadra riunisce astronauti che continuano a esistere dopo averla lasciata. Quale relazione modella meglio questo caso?"
+  ],
+  "Na agregação, as partes podem existir independentemente do todo.": [
+    "In aggregation, the parts can exist independently of the whole.",
+    "En la agregación, las partes pueden existir independientemente del todo.",
+    "Nell'aggregazione, le parti possono esistere indipendentemente dal tutto."
+  ],
+  "Composição obrigatória": [
+    "Mandatory composition",
+    "Composición obligatoria",
+    "Composizione obbligatoria"
+  ],
+  "No modelo, um pedido é responsável exclusivo por seus itens, que não existem fora dele. Qual relação é adequada?": [
+    "In the model, an order exclusively owns its items, which do not exist outside it. Which relationship is appropriate?",
+    "En el modelo, un pedido es el propietario exclusivo de sus ítems, que no existen fuera de él. ¿Qué relación es adecuada?",
+    "Nel modello, un ordine possiede in modo esclusivo i suoi elementi, che non esistono al di fuori di esso. Quale relazione è appropriata?"
+  ],
+  "A composição expressa propriedade forte e dependência do ciclo de vida das partes no modelo.": [
+    "Composition expresses strong ownership and dependency of the parts' lifecycle in the model.",
+    "La composición expresa propiedad fuerte y dependencia del ciclo de vida de las partes en el modelo.",
+    "La composizione esprime una forte proprietà e la dipendenza del ciclo di vita delle parti nel modello."
+  ],
+  "No diagrama UML, qual símbolo indica composição?": [
+    "In a UML diagram, which symbol indicates composition?",
+    "En un diagrama UML, ¿qué símbolo indica composición?",
+    "In un diagramma UML, quale simbolo indica la composizione?"
+  ],
+  "A composição usa losango preenchido junto à classe que representa o todo.": [
+    "Composition uses a filled diamond next to the class representing the whole.",
+    "La composición usa un rombo relleno junto a la clase que representa el todo.",
+    "La composizione usa un rombo pieno accanto alla classe che rappresenta il tutto."
+  ],
+  "Losango preenchido no lado do todo": [
+    "Filled diamond on the whole's side",
+    "Rombo relleno del lado del todo",
+    "Rombo pieno dal lato del tutto"
+  ],
+  "Losango vazio no lado da parte": [
+    "Hollow diamond on the part's side",
+    "Rombo vacío del lado de la parte",
+    "Rombo vuoto dal lato della parte"
+  ],
+  "Círculo no método": [
+    "Circle on the method",
+    "Círculo en el método",
+    "Cerchio sul metodo"
+  ],
+  "Nenhuma ligação": [
+    "No connection",
+    "Ninguna conexión",
+    "Nessun collegamento"
+  ],
+  "Receber um objeto pelo construtor prova, sozinho, que a relação é agregação?": [
+    "Does receiving an object through the constructor alone prove that the relationship is aggregation?",
+    "¿Recibir un objeto a través del constructor demuestra, por sí solo, que la relación es agregación?",
+    "Ricevere un oggetto tramite il costruttore dimostra, da solo, che la relazione è un'aggregazione?"
+  ],
+  "A relação depende de propriedade e ciclo de vida no domínio, não apenas da sintaxe usada para passar referências.": [
+    "The relationship depends on ownership and lifecycle in the domain, not just on the syntax used to pass references.",
+    "La relación depende de la propiedad y del ciclo de vida en el dominio, no solo de la sintaxis usada para pasar referencias.",
+    "La relazione dipende dalla proprietà e dal ciclo di vita nel dominio, non solo dalla sintassi usata per passare riferimenti."
+  ],
+  "Somente em Java": [
+    "Only in Java",
+    "Solo en Java",
+    "Solo in Java"
+  ],
+  "Somente com private": [
+    "Only with private",
+    "Solo con private",
+    "Solo con private"
+  ],
+  "Complete a classe Equipe recebendo um astronauta existente.": [
+    "Complete the Equipe class to receive an existing astronaut.",
+    "Completa la clase Equipe para recibir un astronauta existente.",
+    "Completa la classe Equipe ricevendo un astronauta già esistente."
+  ],
+  "A equipe guarda referência a um astronauta recebido de fora; o domínio determina a independência dele.": [
+    "The team stores a reference to an astronaut received from outside; the domain determines their independence.",
+    "El equipo guarda una referencia a un astronauta recibido desde fuera; el dominio determina su independencia.",
+    "La squadra conserva un riferimento a un astronauta ricevuto dall'esterno; il dominio ne determina l'indipendenza."
+  ],
+  "    Equipe(Astronauta a) { membro = a; }": [
+    "    Equipe(Astronauta a) { membro = a; }",
+    "    Equipe(Astronauta a) { membro = a; }",
+    "    Equipe(Astronauta a) { membro = a; }"
+  ],
+  "class Equipe {": [
+    "class Equipe {",
+    "class Equipe {",
+    "class Equipe {"
+  ],
+  "    private Astronauta membro;": [
+    "    private Astronauta membro;",
+    "    private Astronauta membro;",
+    "    private Astronauta membro;"
+  ],
+  "Associe cada situação ao relacionamento mais adequado.": [
+    "Match each situation to the most appropriate relationship.",
+    "Asocia cada situación con la relación más adecuada.",
+    "Associa ogni situazione alla relazione più appropriata."
+  ],
+  "Aqui, aluno pode existir fora do curso; capítulos pertencem ao livro no modelo; uso de projetor é associação.": [
+    "Here, a student can exist outside the course; chapters belong to the book in the model; using a projector is association.",
+    "Aquí, un alumno puede existir fuera del curso; los capítulos pertenecen al libro en el modelo; usar un proyector es asociación.",
+    "Qui, uno studente può esistere fuori dal corso; i capitoli appartengono al libro nel modello; usare un proiettore è un'associazione."
+  ],
+  "Associação": [
+    "Association",
+    "Asociación",
+    "Associazione"
+  ],
+  "Aluno participa de um curso": [
+    "A student participates in a course",
+    "Un alumno participa en un curso",
+    "Uno studente partecipa a un corso"
+  ],
+  "Livro é dono exclusivo de seus capítulos": [
+    "A book exclusively owns its chapters",
+    "Un libro es el propietario exclusivo de sus capítulos",
+    "Un libro possiede in modo esclusivo i suoi capitoli"
+  ],
+  "Professor utiliza um projetor": [
+    "A teacher uses a projector",
+    "Un profesor utiliza un proyector",
+    "Un docente usa un proiettore"
+  ],
+  "Equipe precisa guardar o astronauta recebido. Qual linha descarta a referência original?": [
+    "Equipe needs to store the supplied astronaut. Which line discards the original reference?",
+    "Equipe debe guardar el astronauta recibido. ¿Qué línea descarta la referencia original?",
+    "Equipe deve conservare l'astronauta ricevuto. Quale riga scarta il riferimento originale?"
+  ],
+  "Para guardar o astronauta recebido, atribua this.membro = a;.": [
+    "To store the supplied astronaut, assign this.membro = a;.",
+    "Para guardar el astronauta recibido, asigna this.membro = a;.",
+    "Per conservare l'astronauta ricevuto, assegna this.membro = a;."
+  ],
+  "Equipe(Astronauta a) {": [
+    "Equipe(Astronauta a) {",
+    "Equipe(Astronauta a) {",
+    "Equipe(Astronauta a) {"
+  ],
+  "    this.membro = new Astronauta();": [
+    "    this.membro = new Astronauta();",
+    "    this.membro = new Astronauta();",
+    "    this.membro = new Astronauta();"
+  ],
+  "Qual palavra-chave permite que uma classe herde de outra em Java?": [
+    "Which keyword allows one class to inherit from another in Java?",
+    "¿Qué palabra clave permite que una clase herede de otra en Java?",
+    "Quale parola chiave permette a una classe di ereditare da un'altra in Java?"
+  ],
+  "Uma classe usa extends para herdar de outra classe.": [
+    "A class uses extends to inherit from another class.",
+    "Una clase usa extends para heredar de otra clase.",
+    "Una classe usa extends per ereditare da un'altra classe."
+  ],
+  "implements sempre": [
+    "Always implements",
+    "Siempre implements",
+    "Sempre implements"
+  ],
+  "extends": [
+    "extends",
+    "extends",
+    "extends"
+  ],
+  "inherits": [
+    "inherits",
+    "inherits",
+    "inherits"
+  ],
+  "using": [
+    "using",
+    "using",
+    "using"
+  ],
+  "O método mover foi sobrescrito em NaveRapida. Qual implementação será chamada?": [
+    "The mover method is overridden in NaveRapida. Which implementation will be called?",
+    "El método mover está sobrescrito en NaveRapida. ¿Qué implementación se llamará?",
+    "Il metodo mover viene ridefinito con override in NaveRapida. Quale implementazione verrà chiamata?"
+  ],
+  "Na chamada de método de instância sobrescrito, o tipo real do objeto determina a implementação.": [
+    "For a call to an overridden instance method, the object's actual type determines the implementation.",
+    "En una llamada a un método de instancia sobrescrito, el tipo real del objeto determina la implementación.",
+    "In una chiamata a un metodo di istanza ridefinito con override, il tipo reale dell'oggetto determina l'implementazione."
+  ],
+  "Sempre a de Nave": [
+    "Always Nave's implementation",
+    "Siempre la implementación de Nave",
+    "Sempre l'implementazione di Nave"
+  ],
+  "A de NaveRapida": [
+    "NaveRapida's implementation",
+    "La implementación de NaveRapida",
+    "L'implementazione di NaveRapida"
+  ],
+  "Nenhuma": [
+    "None",
+    "Ninguna",
+    "Nessuna"
+  ],
+  "Erro obrigatório": [
+    "An error must occur",
+    "Se produce obligatoriamente un error",
+    "Si verifica necessariamente un errore"
+  ],
+  "Sobrescrever um método significa...": [
+    "Overriding a method means...",
+    "Sobrescribir un método significa...",
+    "Eseguire l'override di un metodo significa..."
+  ],
+  "A sobrescrita especializa um comportamento herdado, respeitando as regras de assinatura e acesso.": [
+    "Overriding specializes inherited behavior while respecting signature and access rules.",
+    "La sobrescritura especializa un comportamiento heredado respetando las reglas de firma y acceso.",
+    "L'override specializza un comportamento ereditato rispettando le regole della firma e degli accessi."
+  ],
+  "Definir na subclasse uma implementação com assinatura compatível": [
+    "Define a subclass implementation with a compatible signature",
+    "Definir en la subclase una implementación con firma compatible",
+    "Definire nella sottoclasse un'implementazione con una firma compatibile"
+  ],
+  "Trocar o nome de uma variável": [
+    "Rename a variable",
+    "Cambiar el nombre de una variable",
+    "Cambiare il nome di una variabile"
+  ],
+  "Criar um construtor static": [
+    "Create a static constructor",
+    "Crear un constructor static",
+    "Creare un costruttore static"
+  ],
+  "Copiar qualquer método com outro nome": [
+    "Copy any method under another name",
+    "Copiar cualquier método con otro nombre",
+    "Copiare qualsiasi metodo con un altro nome"
+  ],
+  "Uma classe Java pode estender diretamente duas classes?": [
+    "Can a Java class directly extend two classes?",
+    "¿Puede una clase Java extender directamente dos clases?",
+    "Una classe Java può estendere direttamente due classi?"
+  ],
+  "Java admite herança simples de classes; uma classe pode implementar várias interfaces.": [
+    "Java supports single inheritance of classes; a class can implement multiple interfaces.",
+    "Java admite herencia simple de clases; una clase puede implementar varias interfaces.",
+    "Java supporta l'ereditarietà singola delle classi; una classe può implementare più interfacce."
+  ],
+  "Só com public": [
+    "Only with public",
+    "Solo con public",
+    "Solo con public"
+  ],
+  "Só se forem abstratas": [
+    "Only if they are abstract",
+    "Solo si son abstractas",
+    "Solo se sono astratte"
+  ],
+  "Organize uma subclasse que sobrescreve mover().": [
+    "Arrange a subclass that overrides mover().",
+    "Organiza una subclase que sobrescriba mover().",
+    "Ordina una sottoclasse che esegue l'override di mover()."
+  ],
+  "A subclasse declara extends e usa @Override antes do método sobrescrito.": [
+    "The subclass declares extends and uses @Override before the overridden method.",
+    "La subclase declara extends y usa @Override antes del método sobrescrito.",
+    "La sottoclasse dichiara extends e usa @Override prima del metodo ridefinito con override."
+  ],
+  "    public void mover() { System.out.println(\"Rápido\"); }": [
+    "    public void mover() { System.out.println(\"Rápido\"); }",
+    "    public void mover() { System.out.println(\"Rápido\"); }",
+    "    public void mover() { System.out.println(\"Rápido\"); }"
+  ],
+  "Conecte cada conceito à descrição.": [
+    "Connect each concept to its description.",
+    "Conecta cada concepto con su descripción.",
+    "Collega ogni concetto alla sua descrizione."
+  ],
+  "Herança cria subtipos; sobrescrita especializa comportamentos; polimorfismo permite tratá-los por uma interface comum.": [
+    "Inheritance creates subtypes; overriding specializes behavior; polymorphism allows them to be treated through a common interface.",
+    "La herencia crea subtipos; la sobrescritura especializa comportamientos; el polimorfismo permite tratarlos mediante una interfaz común.",
+    "L'ereditarietà crea sottotipi; l'override specializza i comportamenti; il polimorfismo permette di trattarli tramite un'interfaccia comune."
+  ],
+  "Especializar um método herdado": [
+    "Specialize an inherited method",
+    "Especializar un método heredado",
+    "Specializzare un metodo ereditato"
+  ],
+  "Tratar objetos de subtipos por um tipo comum": [
+    "Treat subtype objects through a common type",
+    "Tratar objetos de subtipos mediante un tipo común",
+    "Trattare oggetti di sottotipi tramite un tipo comune"
+  ],
+  "Estabelecer relação de subtipo": [
+    "Establish a subtype relationship",
+    "Establecer una relación de subtipo",
+    "Stabilire una relazione di sottotipo"
+  ],
+  "Polimorfismo": [
+    "Polymorphism",
+    "Polimorfismo",
+    "Polimorfismo"
+  ],
+  "Qual linha contém a palavra-chave incorreta para herdar da classe Nave?": [
+    "Which line contains the wrong keyword for inheriting from the Nave class?",
+    "¿Qué línea contiene la palabra clave incorrecta para heredar de la clase Nave?",
+    "Quale riga contiene la parola chiave errata per ereditare dalla classe Nave?"
+  ],
+  "Para herdar de uma classe, use extends. implements se aplica a interfaces.": [
+    "To inherit from a class, use extends. implements applies to interfaces.",
+    "Para heredar de una clase, usa extends. implements se aplica a interfaces.",
+    "Per ereditare da una classe, usa extends. implements si applica alle interfacce."
+  ],
+  "class NaveRapida implements Nave {": [
+    "class NaveRapida implements Nave {",
+    "class NaveRapida implements Nave {",
+    "class NaveRapida implements Nave {"
+  ],
+  "    public void mover() { }": [
+    "    public void mover() { }",
+    "    public void mover() { }",
+    "    public void mover() { }"
+  ],
+  "HTML semântico": [
+    "Semantic HTML",
+    "HTML semántico",
+    "HTML semantico"
+  ],
+  "Qual elemento representa a navegação principal?": [
+    "Which element represents the main navigation?",
+    "¿Qué elemento representa la navegación principal?",
+    "Quale elemento rappresenta la navigazione principale?"
+  ],
+  "nav identifica uma região de navegação.": [
+    "nav identifies a navigation region.",
+    "nav identifica una región de navegación.",
+    "nav identifica una regione di navigazione."
+  ],
+  "<nav>": [
+    "<nav>",
+    "<nav>",
+    "<nav>"
+  ],
+  "<section>": [
+    "<section>",
+    "<section>",
+    "<section>"
+  ],
+  "<span>": [
+    "<span>",
+    "<span>",
+    "<span>"
+  ],
+  "Como relacionar um rótulo ao campo de formulário?": [
+    "How do you associate a label with a form field?",
+    "¿Cómo se asocia una etiqueta con un campo de formulario?",
+    "Come si associa un'etichetta a un campo di un modulo?"
+  ],
+  "O atributo for do label aponta para o id do controle.": [
+    "The label's for attribute points to the control's id.",
+    "El atributo for de label apunta al id del control.",
+    "L'attributo for di label fa riferimento all'id del controllo."
+  ],
+  "Usar label com for igual ao id do campo": [
+    "Use label with for equal to the field's id",
+    "Usar label con for igual al id del campo",
+    "Usare label con for uguale all'id del campo"
+  ],
+  "Usar apenas um placeholder": [
+    "Use only a placeholder",
+    "Usar solo un placeholder",
+    "Usare solo un placeholder"
+  ],
+  "Colocar o texto em uma div sem associação": [
+    "Put the text in a div without an association",
+    "Colocar el texto en un div sin asociación",
+    "Inserire il testo in un div senza associazione"
+  ],
+  "Qual elemento é apropriado para uma ação de enviar formulário?": [
+    "Which element is appropriate for a form submission action?",
+    "¿Qué elemento es apropiado para enviar un formulario?",
+    "Quale elemento è appropriato per inviare un modulo?"
+  ],
+  "Um botão de envio tem semântica e comportamento nativos.": [
+    "A submit button has native semantics and behavior.",
+    "Un botón de envío tiene semántica y comportamiento nativos.",
+    "Un pulsante di invio ha semantica e comportamento nativi."
+  ],
+  "<button type=\"submit\">": [
+    "<button type=\"submit\">",
+    "<button type=\"submit\">",
+    "<button type=\"submit\">"
+  ],
+  "<div onclick=\"enviar()\">": [
+    "<div onclick=\"enviar()\">",
+    "<div onclick=\"enviar()\">",
+    "<div onclick=\"enviar()\">"
+  ],
+  "<span>Enviar</span>": [
+    "<span>Enviar</span>",
+    "<span>Enviar</span>",
+    "<span>Enviar</span>"
+  ],
+  "Qual atributo fornece texto alternativo para uma imagem informativa?": [
+    "Which attribute provides alternative text for an informative image?",
+    "¿Qué atributo proporciona texto alternativo para una imagen informativa?",
+    "Quale attributo fornisce un testo alternativo per un'immagine informativa?"
+  ],
+  "alt descreve a informação da imagem para tecnologias assistivas.": [
+    "alt describes the image's information for assistive technologies.",
+    "alt describe la información de la imagen para las tecnologías de asistencia.",
+    "alt descrive le informazioni dell'immagine per le tecnologie assistive."
+  ],
+  "alt": [
+    "alt",
+    "alt",
+    "alt"
+  ],
+  "title": [
+    "title",
+    "title",
+    "title"
+  ],
+  "href": [
+    "href",
+    "href",
+    "href"
+  ],
+  "Qual elemento contém o conteúdo principal da página?": [
+    "Which element contains the page's main content?",
+    "¿Qué elemento contiene el contenido principal de la página?",
+    "Quale elemento contiene il contenuto principale della pagina?"
+  ],
+  "main identifica o conteúdo central da página.": [
+    "main identifies the page's main content.",
+    "main identifica el contenido principal de la página.",
+    "main identifica il contenuto principale della pagina."
+  ],
+  "<main>": [
+    "<main>",
+    "<main>",
+    "<main>"
+  ],
+  "<aside>": [
+    "<aside>",
+    "<aside>",
+    "<aside>"
+  ],
+  "<footer>": [
+    "<footer>",
+    "<footer>",
+    "<footer>"
+  ],
+  "CSS e layout": [
+    "CSS and layout",
+    "CSS y diseño",
+    "CSS e layout"
+  ],
+  "O que a propriedade display: flex ativa?": [
+    "What does the display: flex property enable?",
+    "¿Qué activa la propiedad display: flex?",
+    "Cosa attiva la proprietà display: flex?"
+  ],
+  "Flexbox organiza os filhos ao longo de um eixo principal.": [
+    "Flexbox arranges children along a main axis.",
+    "Flexbox organiza los elementos hijos a lo largo de un eje principal.",
+    "Flexbox dispone gli elementi figli lungo un asse principale."
+  ],
+  "Um contexto de layout flexível": [
+    "A flexible layout context",
+    "Un contexto de diseño flexible",
+    "Un contesto di layout flessibile"
+  ],
+  "Uma requisição HTTP": [
+    "An HTTP request",
+    "Una solicitud HTTP",
+    "Una richiesta HTTP"
+  ],
+  "Um arquivo JavaScript": [
+    "A JavaScript file",
+    "Un archivo JavaScript",
+    "Un file JavaScript"
+  ],
+  "Qual propriedade define o espaço interno de uma caixa?": [
+    "Which property defines a box's inner spacing?",
+    "¿Qué propiedad define el espacio interno de una caja?",
+    "Quale proprietà definisce lo spazio interno di un riquadro?"
+  ],
+  "padding controla a distância entre conteúdo e borda.": [
+    "padding controls the distance between content and border.",
+    "padding controla la distancia entre el contenido y el borde.",
+    "padding controlla la distanza tra il contenuto e il bordo."
+  ],
+  "padding": [
+    "padding",
+    "padding",
+    "padding"
+  ],
+  "margin": [
+    "margin",
+    "margin",
+    "margin"
+  ],
+  "gap": [
+    "gap",
+    "gap",
+    "gap"
+  ],
+  "Qual seletor corresponde a um elemento com class=\"card\"?": [
+    "Which selector matches an element with class=\"card\"?",
+    "¿Qué selector corresponde a un elemento con class=\"card\"?",
+    "Quale selettore corrisponde a un elemento con class=\"card\"?"
+  ],
+  "O ponto identifica um seletor de classe.": [
+    "A dot identifies a class selector.",
+    "Un punto identifica un selector de clase.",
+    "Un punto identifica un selettore di classe."
+  ],
+  ".card": [
+    ".card",
+    ".card",
+    ".card"
+  ],
+  "#card": [
+    "#card",
+    "#card",
+    "#card"
+  ],
+  "card()": [
+    "card()",
+    "card()",
+    "card()"
+  ],
+  "Para que serve uma media query?": [
+    "What is a media query used for?",
+    "¿Para qué sirve una media query?",
+    "A cosa serve una media query?"
+  ],
+  "Media queries adaptam estilos a características da mídia ou viewport.": [
+    "Media queries adapt styles to media or viewport characteristics.",
+    "Las media queries adaptan los estilos a las características del medio o del viewport.",
+    "Le media query adattano gli stili alle caratteristiche del mezzo o del viewport."
+  ],
+  "Aplicar estilos conforme condições como largura da tela": [
+    "Apply styles according to conditions such as screen width",
+    "Aplicar estilos según condiciones como la anchura de la pantalla",
+    "Applicare stili in base a condizioni come la larghezza dello schermo"
+  ],
+  "Consultar o banco de dados": [
+    "Query the database",
+    "Consultar la base de datos",
+    "Interrogare il database"
+  ],
+  "Executar uma função JavaScript": [
+    "Execute a JavaScript function",
+    "Ejecutar una función JavaScript",
+    "Eseguire una funzione JavaScript"
+  ],
+  "Qual regra evita que padding aumente a largura declarada de uma caixa?": [
+    "Which rule prevents padding from increasing a box's declared width?",
+    "¿Qué regla evita que padding aumente la anchura declarada de una caja?",
+    "Quale regola impedisce a padding di aumentare la larghezza dichiarata di un riquadro?"
+  ],
+  "border-box inclui bordas e padding nas dimensões declaradas.": [
+    "border-box includes borders and padding in the declared dimensions.",
+    "border-box incluye los bordes y el padding en las dimensiones declaradas.",
+    "border-box include i bordi e il padding nelle dimensioni dichiarate."
+  ],
+  "box-sizing: border-box": [
+    "box-sizing: border-box",
+    "box-sizing: border-box",
+    "box-sizing: border-box"
+  ],
+  "position: fixed": [
+    "position: fixed",
+    "position: fixed",
+    "position: fixed"
+  ],
+  "overflow: visible": [
+    "overflow: visible",
+    "overflow: visible",
+    "overflow: visible"
+  ],
+  "JavaScript": [
+    "JavaScript",
+    "JavaScript",
+    "JavaScript"
+  ],
+  "Qual método registra um ouvinte para um evento?": [
+    "Which method registers a listener for an event?",
+    "¿Qué método registra un listener para un evento?",
+    "Quale metodo registra un listener per un evento?"
+  ],
+  "addEventListener associa uma função a um evento do elemento.": [
+    "addEventListener associates a function with an element's event.",
+    "addEventListener asocia una función con un evento del elemento.",
+    "addEventListener associa una funzione a un evento dell'elemento."
+  ],
+  "addEventListener": [
+    "addEventListener",
+    "addEventListener",
+    "addEventListener"
+  ],
+  "querySelectorAll": [
+    "querySelectorAll",
+    "querySelectorAll",
+    "querySelectorAll"
+  ],
+  "JSON.parse": [
+    "JSON.parse",
+    "JSON.parse",
+    "JSON.parse"
+  ],
+  "Qual método converte uma string JSON em um valor JavaScript?": [
+    "Which method converts a JSON string into a JavaScript value?",
+    "¿Qué método convierte una cadena JSON en un valor JavaScript?",
+    "Quale metodo converte una stringa JSON in un valore JavaScript?"
+  ],
+  "JSON.parse interpreta um texto JSON válido.": [
+    "JSON.parse interprets valid JSON text.",
+    "JSON.parse interpreta un texto JSON válido.",
+    "JSON.parse interpreta un testo JSON valido."
+  ],
+  "JSON.stringify": [
+    "JSON.stringify",
+    "JSON.stringify",
+    "JSON.stringify"
+  ],
+  "Array.join": [
+    "Array.join",
+    "Array.join",
+    "Array.join"
+  ],
+  "O que await faz dentro de uma função async?": [
+    "What does await do inside an async function?",
+    "¿Qué hace await dentro de una función async?",
+    "Cosa fa await all'interno di una funzione async?"
+  ],
+  "await suspende a função async até que a promessa seja resolvida ou rejeitada.": [
+    "await suspends the async function until the promise is fulfilled or rejected.",
+    "await suspende la función async hasta que la promesa se resuelve o se rechaza.",
+    "await sospende la funzione async finché la promessa non viene risolta o rifiutata."
+  ],
+  "Espera a resolução de uma promessa sem bloquear a thread como uma espera síncrona": [
+    "Waits for a promise to settle without blocking the thread like a synchronous wait",
+    "Espera a que una promesa se complete sin bloquear el hilo como una espera síncrona",
+    "Attende il completamento di una promessa senza bloccare il thread come un'attesa sincrona"
+  ],
+  "Executa a função duas vezes": [
+    "Executes the function twice",
+    "Ejecuta la función dos veces",
+    "Esegue la funzione due volte"
+  ],
+  "Transforma todo erro em sucesso": [
+    "Turns every error into success",
+    "Convierte cualquier error en éxito",
+    "Trasforma ogni errore in un successo"
+  ],
+  "Qual operador compara sem conversão implícita de tipos?": [
+    "Which operator compares without implicit type conversion?",
+    "¿Qué operador compara sin conversión implícita de tipos?",
+    "Quale operatore confronta senza conversione implicita dei tipi?"
+  ],
+  "O operador === exige igualdade de tipo e valor para valores primitivos.": [
+    "For primitive values, === requires equality of both type and value.",
+    "Para valores primitivos, === exige igualdad de tipo y de valor.",
+    "Per i valori primitivi, === richiede l'uguaglianza sia del tipo sia del valore."
+  ],
+  "===": [
+    "===",
+    "===",
+    "==="
+  ],
+  "==": [
+    "==",
+    "==",
+    "=="
+  ],
+  "=": [
+    "=",
+    "=",
+    "="
+  ],
+  "O que Array.map retorna?": [
+    "What does Array.map return?",
+    "¿Qué devuelve Array.map?",
+    "Cosa restituisce Array.map?"
+  ],
+  "map transforma cada elemento e devolve um novo array.": [
+    "map transforms each element and returns a new array.",
+    "map transforma cada elemento y devuelve un nuevo array.",
+    "map trasforma ogni elemento e restituisce un nuovo array."
+  ],
+  "Um novo array com o resultado da função aplicada a cada elemento": [
+    "A new array containing the function's result for each element",
+    "Un nuevo array con el resultado de la función para cada elemento",
+    "Un nuovo array contenente il risultato della funzione per ogni elemento"
+  ],
+  "Apenas o primeiro elemento": [
+    "Only the first element",
+    "Solo el primer elemento",
+    "Solo il primo elemento"
+  ],
+  "Sempre uma string": [
+    "Always a string",
+    "Siempre una cadena",
+    "Sempre una stringa"
+  ],
+  "HTTP e APIs": [
+    "HTTP and APIs",
+    "HTTP y APIs",
+    "HTTP e API"
+  ],
+  "Qual método HTTP normalmente consulta um recurso?": [
+    "Which HTTP method normally retrieves a resource?",
+    "¿Qué método HTTP normalmente consulta un recurso?",
+    "Quale metodo HTTP normalmente richiede una risorsa?"
+  ],
+  "GET solicita uma representação do recurso.": [
+    "GET requests a representation of the resource.",
+    "GET solicita una representación del recurso.",
+    "GET richiede una rappresentazione della risorsa."
+  ],
+  "GET": [
+    "GET",
+    "GET",
+    "GET"
+  ],
+  "POST": [
+    "POST",
+    "POST",
+    "POST"
+  ],
+  "DELETE": [
+    "DELETE",
+    "DELETE",
+    "DELETE"
+  ],
+  "O que significa um status HTTP 404?": [
+    "What does HTTP status 404 mean?",
+    "¿Qué significa el estado HTTP 404?",
+    "Cosa significa lo stato HTTP 404?"
+  ],
+  "404 indica que o servidor não encontrou o recurso solicitado.": [
+    "404 indicates that the server did not find the requested resource.",
+    "404 indica que el servidor no encontró el recurso solicitado.",
+    "404 indica che il server non ha trovato la risorsa richiesta."
+  ],
+  "O recurso solicitado não foi encontrado": [
+    "The requested resource was not found",
+    "No se encontró el recurso solicitado",
+    "La risorsa richiesta non è stata trovata"
+  ],
+  "A requisição sempre teve sucesso": [
+    "The request was always successful",
+    "La solicitud siempre tuvo éxito",
+    "La richiesta ha sempre avuto successo"
+  ],
+  "O servidor pediu pagamento": [
+    "The server requested payment",
+    "El servidor solicitó un pago",
+    "Il server ha richiesto un pagamento"
+  ],
+  "Qual cabeçalho informa que o corpo enviado é JSON?": [
+    "Which header indicates that the body being sent is JSON?",
+    "¿Qué encabezado indica que el cuerpo enviado es JSON?",
+    "Quale intestazione indica che il corpo inviato è JSON?"
+  ],
+  "Content-Type descreve o tipo de mídia do corpo da mensagem.": [
+    "Content-Type describes the media type of the message body.",
+    "Content-Type describe el tipo de medio del cuerpo del mensaje.",
+    "Content-Type descrive il tipo di contenuto del corpo del messaggio."
+  ],
+  "Content-Type: application/json": [
+    "Content-Type: application/json",
+    "Content-Type: application/json",
+    "Content-Type: application/json"
+  ],
+  "Accept-Language: pt-BR": [
+    "Accept-Language: pt-BR",
+    "Accept-Language: pt-BR",
+    "Accept-Language: pt-BR"
+  ],
+  "Cache-Control: no-store": [
+    "Cache-Control: no-store",
+    "Cache-Control: no-store",
+    "Cache-Control: no-store"
+  ],
+  "O que response.json() retorna na API Fetch?": [
+    "What does response.json() return in the Fetch API?",
+    "¿Qué devuelve response.json() en la API Fetch?",
+    "Cosa restituisce response.json() nell'API Fetch?"
+  ],
+  "O corpo é lido de forma assíncrona e interpretado como JSON.": [
+    "The body is read asynchronously and interpreted as JSON.",
+    "El cuerpo se lee de forma asíncrona y se interpreta como JSON.",
+    "Il corpo viene letto in modo asincrono e interpretato come JSON."
+  ],
+  "Uma promessa para o valor obtido ao interpretar o corpo como JSON": [
+    "A promise for the value obtained by parsing the body as JSON",
+    "Una promesa del valor obtenido al interpretar el cuerpo como JSON",
+    "Una promessa per il valore ottenuto interpretando il corpo come JSON"
+  ],
+  "Um elemento HTML": [
+    "An HTML element",
+    "Un elemento HTML",
+    "Un elemento HTML"
+  ],
+  "O código-fonte do servidor": [
+    "The server's source code",
+    "El código fuente del servidor",
+    "Il codice sorgente del server"
+  ],
+  "Onde a autorização para alterar dados precisa ser verificada?": [
+    "Where must authorization to change data be checked?",
+    "¿Dónde debe verificarse la autorización para modificar datos?",
+    "Dove deve essere verificata l'autorizzazione a modificare i dati?"
+  ],
+  "Controles de interface não substituem a autorização no servidor.": [
+    "Interface controls do not replace server-side authorization.",
+    "Los controles de la interfaz no sustituyen la autorización en el servidor.",
+    "I controlli dell'interfaccia non sostituiscono l'autorizzazione sul server."
+  ],
+  "No servidor em cada operação protegida": [
+    "On the server, for each protected operation",
+    "En el servidor, en cada operación protegida",
+    "Sul server, per ogni operazione protetta"
+  ],
+  "Somente no botão da interface": [
+    "Only in the interface button",
+    "Solo en el botón de la interfaz",
+    "Solo nel pulsante dell'interfaccia"
+  ],
+  "Somente no CSS": [
+    "Only in CSS",
+    "Solo en CSS",
+    "Solo nel CSS"
+  ],
+  "Acessibilidade": [
+    "Accessibility",
+    "Accesibilidad",
+    "Accessibilità"
+  ],
+  "Qual prática permite operar a página sem mouse?": [
+    "Which practice allows the page to be operated without a mouse?",
+    "¿Qué práctica permite usar la página sin ratón?",
+    "Quale pratica permette di usare la pagina senza mouse?"
+  ],
+  "Controles nativos e foco visível favorecem o uso por teclado.": [
+    "Native controls and visible focus support keyboard use.",
+    "Los controles nativos y el foco visible favorecen el uso con teclado.",
+    "I controlli nativi e il focus visibile favoriscono l'uso della tastiera."
+  ],
+  "Usar controles semânticos e navegação por teclado": [
+    "Use semantic controls and keyboard navigation",
+    "Usar controles semánticos y navegación con teclado",
+    "Usare controlli semantici e navigazione da tastiera"
+  ],
+  "Remover todos os estados de foco": [
+    "Remove all focus states",
+    "Eliminar todos los estados de foco",
+    "Rimuovere tutti gli stati di focus"
+  ],
+  "Usar somente eventos de mouse": [
+    "Use only mouse events",
+    "Usar solo eventos de ratón",
+    "Usare solo eventi del mouse"
+  ],
+  "Como representar uma imagem puramente decorativa?": [
+    "How should a purely decorative image be represented?",
+    "¿Cómo debe representarse una imagen puramente decorativa?",
+    "Come deve essere rappresentata un'immagine puramente decorativa?"
+  ],
+  "Um alt vazio permite que a imagem decorativa seja ignorada pelo leitor de tela.": [
+    "An empty alt allows the screen reader to ignore the decorative image.",
+    "Un alt vacío permite que el lector de pantalla ignore la imagen decorativa.",
+    "Un alt vuoto permette al lettore di schermo di ignorare l'immagine decorativa."
+  ],
+  "Usar alt=\"\"": [
+    "Use alt=\"\"",
+    "Usar alt=\"\"",
+    "Usare alt=\"\""
+  ],
+  "Repetir o nome do arquivo no alt": [
+    "Repeat the file name in alt",
+    "Repetir el nombre del archivo en alt",
+    "Ripetere il nome del file in alt"
+  ],
+  "Remover todas as imagens informativas": [
+    "Remove all informative images",
+    "Eliminar todas las imágenes informativas",
+    "Rimuovere tutte le immagini informative"
+  ],
+  "Como indicar um erro de formulário de modo acessível?": [
+    "How can a form error be indicated accessibly?",
+    "¿Cómo puede indicarse un error de formulario de manera accesible?",
+    "Come si può indicare un errore di un modulo in modo accessibile?"
+  ],
+  "A mensagem precisa comunicar o erro e ser associada ao controle.": [
+    "The message must communicate the error and be associated with the control.",
+    "El mensaje debe comunicar el error y estar asociado al control.",
+    "Il messaggio deve comunicare l'errore ed essere associato al controllo."
+  ],
+  "Exibir uma mensagem textual associada ao campo": [
+    "Show a text message associated with the field",
+    "Mostrar un mensaje de texto asociado al campo",
+    "Mostrare un messaggio di testo associato al campo"
+  ],
+  "Mudar somente a cor da borda": [
+    "Change only the border color",
+    "Cambiar solo el color del borde",
+    "Cambiare solo il colore del bordo"
+  ],
+  "Exibir somente um ícone sem descrição": [
+    "Show only an icon without a description",
+    "Mostrar solo un icono sin descripción",
+    "Mostrare solo un'icona senza descrizione"
+  ],
+  "Por que manter o foco visível nos controles?": [
+    "Why should controls keep a visible focus indicator?",
+    "¿Por qué los controles deben mantener un indicador de foco visible?",
+    "Perché i controlli devono mantenere un indicatore di focus visibile?"
+  ],
+  "O indicador de foco orienta quem navega usando o teclado.": [
+    "The focus indicator guides keyboard users.",
+    "El indicador de foco orienta a quienes navegan con teclado.",
+    "L'indicatore di focus guida chi naviga usando la tastiera."
+  ],
+  "Para identificar qual controle receberá a ação do teclado": [
+    "To identify which control will receive the keyboard action",
+    "Para identificar qué control recibirá la acción del teclado",
+    "Per identificare quale controllo riceverà l'azione della tastiera"
+  ],
+  "Para impedir navegação por teclado": [
+    "To prevent keyboard navigation",
+    "Para impedir la navegación con teclado",
+    "Per impedire la navigazione da tastiera"
+  ],
+  "Para esconder elementos": [
+    "To hide elements",
+    "Para ocultar elementos",
+    "Per nascondere gli elementi"
+  ],
+  "Qual atributo informa o idioma principal da página?": [
+    "Which attribute indicates the page's main language?",
+    "¿Qué atributo indica el idioma principal de la página?",
+    "Quale attributo indica la lingua principale della pagina?"
+  ],
+  "O atributo lang ajuda tecnologias assistivas a interpretar o idioma.": [
+    "The lang attribute helps assistive technologies interpret the language.",
+    "El atributo lang ayuda a las tecnologías de asistencia a interpretar el idioma.",
+    "L'attributo lang aiuta le tecnologie assistive a interpretare la lingua."
+  ],
+  "lang no elemento html": [
+    "lang on the html element",
+    "lang en el elemento html",
+    "lang nell'elemento html"
+  ],
+  "charset no botão": [
+    "charset on the button",
+    "charset en el botón",
+    "charset nel pulsante"
+  ],
+  "target no formulário": [
+    "target on the form",
+    "target en el formulario",
+    "target nel modulo"
+  ]
+}

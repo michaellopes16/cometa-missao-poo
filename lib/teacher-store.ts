@@ -7,6 +7,7 @@ import { Teacher,Subject,TeacherView } from './teacher-types';
 import { Room,TOPICS } from './types';
 import { DEFAULT_CURRICULUM } from './curriculum';
 import { CHALLENGES } from './challenges';
+import { withKnownTranslations } from './i18n/questions';
 import { WEB_CURRICULUM,WEB_CHALLENGES } from './web-challenges';
 import { validSession } from './teacher-auth';
 const file=path.join(process.cwd(),'.data','teachers.json');
@@ -14,7 +15,7 @@ let pending:Promise<unknown>=Promise.resolve();
 async function lock<T>(fn:()=>Promise<T>){const next=pending.catch(()=>{}).then(fn);pending=next.catch(()=>{});return next;}
 async function readAll():Promise<Teacher[]>{try{return JSON.parse(await fs.readFile(file,'utf8'));}catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return [];throw e;}}
 async function writeAll(accounts:Teacher[]){await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file+'.tmp',JSON.stringify(accounts),{mode:0o600});await fs.rename(file+'.tmp',file);}
-export function newSubject(name:string,seed:'poo'|'web'|'empty'='empty'):Subject{return{id:token().slice(0,24),name,curriculum:structuredClone(seed==='web'?WEB_CURRICULUM:DEFAULT_CURRICULUM),topics:Object.keys(TOPICS) as Subject['topics'],questions:structuredClone(seed==='poo'?CHALLENGES:seed==='web'?WEB_CHALLENGES:[]),revision:1,updatedAt:Date.now()};}
+export function newSubject(name:string,seed:'poo'|'web'|'empty'='empty'):Subject{return{id:token().slice(0,24),name,curriculum:structuredClone(seed==='web'?WEB_CURRICULUM:DEFAULT_CURRICULUM),topics:Object.keys(TOPICS) as Subject['topics'],questions:structuredClone((seed==='poo'?CHALLENGES:seed==='web'?WEB_CHALLENGES:[]).map(withKnownTranslations)),revision:1,updatedAt:Date.now()};}
 export async function createTeacher(t:Teacher){
  if(local())return lock(async()=>{const accounts=await readAll();if(accounts.some(a=>a.email===t.email))throw new GameError('Este e-mail já tem uma conta. Entre ou use a recuperação de acesso.',409);accounts.push(t);await writeAll(accounts);});
  try{await(await pool()).query('INSERT INTO cometa_teachers(id,email,state) VALUES($1,$2,$3)',[t.id,t.email,JSON.stringify(t)]);}catch(e){if((e as {code?:string}).code==='23505')throw new GameError('Este e-mail já tem uma conta. Entre ou use a recuperação de acesso.',409);throw e;}
@@ -38,5 +39,5 @@ export async function teacherView(t:Teacher,subjectId?:string,client?:PoolClient
  let rooms:Room[]=[];
  if(local()){try{const names=await fs.readdir(path.dirname(file));for(const name of names.filter(n=>/^[A-F0-9]{8}\.json$/.test(n))){const r:Room=JSON.parse(await fs.readFile(path.join(path.dirname(file),name),'utf8'));if(r.teacherId===t.id&&r.expires>Date.now())rooms.push(r);}}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}}
  else rooms=(await(client??await pool()).query("SELECT state FROM cometa_rooms WHERE state->>'teacherId'=$1 AND expires_at>now() ORDER BY expires_at DESC",[t.id])).rows.map(r=>r.state);
- return {teacher:{id:t.id,name:t.name,email:t.email},subjects:t.subjects.map(({questions,...s})=>({...s,questionCount:questions.length})),subject:subjectId?getSubject(t,subjectId):undefined,rooms:rooms.map(r=>({code:r.code,name:r.name,phase:r.phase,players:r.players.filter(p=>!p.kicked).length,arenas:r.arenas?.length??Math.ceil(r.players.length/5),expires:r.expires,subject:r.curriculum.subject}))};
+ return {teacher:{id:t.id,name:t.name,email:t.email},subjects:t.subjects.map(({questions,...s})=>({...s,questionCount:questions.length})),subject:subjectId?{...getSubject(t,subjectId),questions:getSubject(t,subjectId).questions.map(withKnownTranslations)}:undefined,rooms:rooms.map(r=>({code:r.code,name:r.name,phase:r.phase,players:r.players.filter(p=>!p.kicked).length,arenas:r.arenas?.length??Math.ceil(r.players.length/5),expires:r.expires,subject:r.curriculum.subject}))};
 }

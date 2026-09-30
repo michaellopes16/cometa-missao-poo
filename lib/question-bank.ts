@@ -2,8 +2,9 @@ import { z } from "zod";
 import { randomBytes } from "node:crypto";
 import { Challenge, Curriculum, Room, Topic } from "./types";
 import { GameError } from "./engine";
+import { withKnownTranslations } from "./i18n/questions";
 export const topicSchema=z.enum(["fundamentos","encapsulamento","construtores","relacoes","heranca"]);
-const translationSchema=z.object({title:z.string().trim().min(2).max(120),prompt:z.string().trim().min(5).max(2000),options:z.array(z.string().trim().min(1).max(600)).min(2).max(12),labels:z.array(z.string().trim().min(1).max(300)).min(2).max(12).optional(),explanation:z.string().trim().min(5).max(2000)});
+const translationSchema=z.object({title:z.string().trim().min(2).max(120),prompt:z.string().trim().min(5).max(2000),options:z.array(z.string().min(1).max(600).refine(v=>v.trim().length>0,"Preencha todas as opções.")).min(2).max(12),labels:z.array(z.string().trim().min(1).max(300)).min(2).max(12).optional(),explanation:z.string().trim().min(5).max(2000)});
 export const questionSchema=z.object({
  id:z.string().regex(/^[a-zA-Z0-9_-]+$/).max(60).optional(),
  topic:topicSchema,kind:z.enum(["quiz","order","match","debug"]),
@@ -31,6 +32,11 @@ export function validateCoverage(r:Room,questions:Challenge[]){
 export function saveQuestion(r:Room,raw:unknown){
  const q=questionSchema.parse(raw),id=q.id??"q_"+randomBytes(8).toString("hex"),next:Challenge={...q,id};
  if(q.id&&!r.questions.some(q=>q.id===id))throw new GameError("Questão não encontrada.",404);
+ const previous=r.questions.find(existing=>existing.id===id);
+ if(previous&&JSON.stringify([previous.language??'pt',previous.title,previous.prompt,previous.code,previous.options,previous.labels,previous.explanation])!==JSON.stringify([next.language??'pt',next.title,next.prompt,next.code,next.options,next.labels,next.explanation])){
+  const oldVersions=withKnownTranslations(previous).translations;
+  next.translations=Object.fromEntries(Object.entries(next.translations??{}).filter(([locale,version])=>JSON.stringify(version)!==JSON.stringify(oldVersions?.[locale as keyof typeof oldVersions])));
+ }
  const questions=q.id?r.questions.map(q=>q.id===id?next:q):[...r.questions,next];
  if(questions.length>250)throw new GameError("O banco comporta até 250 questões.");
  validateCoverage(r,questions);r.questions=questions;

@@ -33,11 +33,15 @@ Cada turno tem de 30 a 300 segundos e seu relógio começa quando o jogador é a
 
 Banco inicial de POO: classes e objetos, encapsulamento, construtores, agregação/composição e herança/polimorfismo (opcional). As explicações aparecem após a resposta. O jogo não executa código Java enviado por alunos.
 
-## Idiomas · BETA 1.7
+## Idiomas · BETA 1.7.1
 
 O seletor no cabeçalho oferece **Português, English, Español e Italiano** no jogo e na central do professor. A preferência fica salva no navegador e pode ser alterada durante a partida. Turnos, cartas atribuídas, seleção da resposta, gabaritos, movimentos e insígnias são preservados.
 
-A interface, as instruções e o feedback de acerto/erro acompanham o idioma escolhido. Conteúdo escrito pelo professor (questões, nomes de disciplinas e mensagens no chat) mantém a autoria: não há tradução automática. Os bancos iniciais continuam em português.
+A seleção também traduz integralmente as **111 questões dos bancos iniciais** (86 de POO e 25 de Programação Web): títulos, enunciados, alternativas em linguagem natural, itens de associação e explicações após responder. A lista do banco do professor, as instruções, estações, insígnias e o feedback acompanham o idioma. As traduções dos bancos iniciais são revisadas e incluídas na aplicação; funcionam sem serviço externo, requisições de tradução ou custo por uso. Exemplos de código, palavras-chave e identificadores de programação são preservados.
+
+As salas e contas existentes recebem essas traduções sem perder progresso ou alterar o texto original salvo. Cartas que já estavam abertas também mudam de idioma sem novo sorteio. As versões seguem o mesmo embaralhamento e gabarito. Uma revisão cadastrada pelo professor tem prioridade sobre o texto inicial.
+
+Questões inéditas e textos personalizados pelo professor podem receber versões no editor. Se o original mudar, versões antigas que não foram revisadas são invalidadas para evitar enunciado ou alternativa desatualizados. Se uma versão não existir, o conteúdo permanece no idioma original com aviso. Não há tradução automática de texto arbitrário, nomes pessoais ou mensagens digitadas no chat; isso exigiria um serviço de tradução adicional.
 
 No editor de questões, selecione o idioma original e abra **Traduções da questão (opcional)** para cadastrar título, enunciado, opções, itens de associação e explicação em outros idiomas. Mantenha a mesma ordem e quantidade de opções: todos os idiomas compartilham o gabarito original. O servidor embaralha as versões em conjunto e envia apenas o conteúdo autorizado; explicação e resposta correta aparecem após a tentativa. Quando uma tradução não estiver disponível, a questão aparece no idioma original com um aviso.
 
