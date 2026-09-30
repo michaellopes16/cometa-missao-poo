@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import * as engine from "@/lib/engine";
 import * as store from "@/lib/store";
+import { saveQuestion, deleteQuestion, updateCurriculum, importBank, questionSchema, curriculumSchema, topicSchema } from "@/lib/question-bank";
 import { validateOrigin, validateTeacherKey } from "@/lib/config";
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -48,6 +49,11 @@ const input = z.object({
     "finish",
     "mute",
     "kick",
+    "skip",
+    "question-save",
+    "question-delete",
+    "curriculum-save",
+    "bank-import",
   ]),
   code: z.string().max(8).optional(),
   name: z.string().trim().min(2).max(32).optional(),
@@ -58,6 +64,15 @@ const input = z.object({
   message: z.string().trim().min(1).max(300).optional(),
   playerId: z.string().max(40).optional(),
   round: z.number().int().optional(),
+  turn: z.number().int().optional(),
+  arenaId:z.number().int().min(1).max(8).optional(),
+  allArenas:z.boolean().optional(),
+  includeBank:z.boolean().optional(),
+  question:questionSchema.optional(),
+  questionId:z.string().max(60).optional(),
+  curriculum:curriculumSchema.optional(),
+  topics:z.array(topicSchema).min(1).max(5).optional(),
+  bank:z.unknown().optional(),
   position: z.number().int().min(0).max(30).optional(),
   route: z.number().int().min(0).max(2).optional(),
   topic: z.enum(["fundamentos", "encapsulamento", "construtores", "relacoes", "heranca"]).optional(),
@@ -96,7 +111,7 @@ export async function GET(req: NextRequest) {
       await store.withRoom(code, (r) => {
         engine.identity(r, t);
         engine.tick(r);
-        return engine.view(r, t);
+        return engine.view(r,t,req.nextUrl.searchParams.has("arena")?Number(req.nextUrl.searchParams.get("arena")):undefined,req.nextUrl.searchParams.get("bank")==="1");
       }),
     );
   } catch (e) {
@@ -107,7 +122,7 @@ export async function POST(req: NextRequest) {
   try {
     validateOrigin(req.headers.get("origin"), req.url, req.headers.get("host"));
     const raw = await req.text();
-    if (raw.length > 5000)
+    if (raw.length > 1_000_000)
       throw new engine.GameError("Requisição muito grande.", 413);
     let json;
     try {
@@ -136,7 +151,7 @@ export async function POST(req: NextRequest) {
       const v = await store.withRoom(b.code, (r) => {
         engine.tick(r);
         engine.joinRoom(r, b.name!, b.mascot!, t);
-        return engine.view(r, t);
+        return engine.view(r,t);
       });
       return response({ token: t, code: b.code, view: v }, 201);
     }
@@ -146,20 +161,31 @@ export async function POST(req: NextRequest) {
     const v = await store.withRoom(b.code, (r) => {
       const id = engine.identity(r, t);
       engine.tick(r);
-      if (["roll", "return", "place", "draw", "answer"].includes(b.action) && b.round !== r.round)
-        throw new engine.GameError("A rodada mudou. Atualize sua tela.", 409);
+      if (["roll","return","place","draw","answer"].includes(b.action)){
+        if(!id.player)throw new engine.GameError("Entre como explorador para jogar.",403);
+        const arena=engine.assertTurn(r,id.player);
+        if(b.round!==arena.round||b.turn!==arena.turnSerial)throw new engine.GameError("O turno mudou. Atualize sua tela.",409);
+        if(b.arenaId!==undefined&&b.arenaId!==id.player.arenaId)throw new engine.GameError("Esta ação pertence a outra arena.",403);
+      }
       if (b.action === "chat") {
         if (!b.message) throw new engine.GameError("Digite uma mensagem.");
-        engine.chat(r, id.player, b.message);
+        engine.chat(r,id.player,b.message,id.isHost?b.arenaId:undefined);
       } else if (
-        ["start", "next", "finish", "mute", "kick"].includes(b.action)
+        ["start", "next", "finish", "mute", "kick", "skip", "question-save", "question-delete", "curriculum-save", "bank-import"].includes(b.action)
       ) {
         if (!id.isHost)
           throw new engine.GameError(
             "Somente o professor pode fazer isso.",
             403,
           );
-        engine.hostAction(r, b.action, b.playerId);
+        if(b.action==="question-save"){
+          if(!b.question)throw new engine.GameError("Informe a questão.");saveQuestion(r,b.question);
+        }else if(b.action==="question-delete"){
+          if(!b.questionId)throw new engine.GameError("Escolha a questão.");deleteQuestion(r,b.questionId);
+        }else if(b.action==="curriculum-save"){
+          if(!b.curriculum||!b.topics)throw new engine.GameError("Informe os conteúdos.");updateCurriculum(r,b.curriculum,b.topics);
+        }else if(b.action==="bank-import")importBank(r,b.bank);
+        else engine.hostAction(r,b.action,b.playerId,b.allArenas?undefined:b.arenaId);
       } else {
         if (!id.player)
           throw new engine.GameError(
@@ -180,7 +206,7 @@ export async function POST(req: NextRequest) {
           engine.answer(r, id.player, b.answer);
         }
       }
-      return engine.view(r, t);
+      return engine.view(r,t,id.isHost?b.arenaId:undefined,b.includeBank||["question-save","question-delete","curriculum-save","bank-import"].includes(b.action));
     });
     return response(v);
   } catch (e) {

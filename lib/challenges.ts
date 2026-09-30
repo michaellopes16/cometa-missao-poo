@@ -1,3 +1,4 @@
+import { EXTRA_CHALLENGES } from "./extra-challenges";
 import { Challenge, Topic } from "./types";
 const quiz = (
   id: string,
@@ -67,6 +68,7 @@ const debug = (
   title: "Caça ao bug",
 });
 export const CHALLENGES: Challenge[] = [
+  ...EXTRA_CHALLENGES,
   quiz(
     "f1",
     "fundamentos",

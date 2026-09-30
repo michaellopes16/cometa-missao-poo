@@ -7,3 +7,6 @@ node_modules/
 *.tsbuildinfo
 artifacts/
 .vercel
+
+.agents/
+skills-lock.json

@@ -1,0 +1,50 @@
+import { z } from "zod";
+import { randomBytes } from "node:crypto";
+import { Challenge, Curriculum, Room, Topic } from "./types";
+import { GameError } from "./engine";
+export const topicSchema=z.enum(["fundamentos","encapsulamento","construtores","relacoes","heranca"]);
+export const questionSchema=z.object({
+ id:z.string().regex(/^[a-zA-Z0-9_-]+$/).max(60).optional(),
+ topic:topicSchema,kind:z.enum(["quiz","order","match","debug"]),
+ title:z.string().trim().min(2).max(120),prompt:z.string().trim().min(5).max(2000),
+ code:z.string().max(4000).optional(),options:z.array(z.string().min(1).max(600).refine(v=>v.trim().length>0,"Preencha todas as opções.")).min(2).max(12),
+ labels:z.array(z.string().trim().min(1).max(300)).min(2).max(12).optional(),
+ answer:z.array(z.number().int().min(0)).min(1).max(12),
+ explanation:z.string().trim().min(5).max(2000),enabled:z.boolean().default(true),
+}).superRefine((q,ctx)=>{
+ const n=q.kind==="order"?q.options.length:q.kind==="match"?q.labels?.length:1;
+ if(!n||q.answer.length!==n||q.answer.some(i=>i>=q.options.length)||((q.kind==="order"||q.kind==="match")&&new Set(q.answer).size!==q.answer.length))ctx.addIssue({code:"custom",message:"Confira o gabarito: marque uma resposta; ordenação e associação precisam de uma escolha distinta por item."});
+ if(new Set(q.options).size!==q.options.length)ctx.addIssue({code:"custom",message:"As opções precisam ser diferentes entre si."});
+});
+const contentSchema=z.object({name:z.string().trim().min(2).max(64),station:z.string().trim().min(2).max(64),badge:z.string().trim().min(2).max(64)});
+export const curriculumSchema=z.object({subject:z.string().trim().min(2).max(100),topics:z.object({fundamentos:contentSchema,encapsulamento:contentSchema,construtores:contentSchema,relacoes:contentSchema,heranca:contentSchema})});
+export function validateCoverage(r:Room,questions:Challenge[]){
+ if(r.arenas.some(a=>a.phase==="playing"||a.phase==="review")){
+  const missing=r.settings.topics.filter(t=>!questions.some(q=>q.topic===t&&q.enabled!==false));
+  if(missing.length)throw new GameError("Mantenha ao menos uma questão ativa de cada conteúdo enquanto houver arenas jogando.");
+ }
+}
+export function saveQuestion(r:Room,raw:unknown){
+ const q=questionSchema.parse(raw),id=q.id??"q_"+randomBytes(8).toString("hex"),next:Challenge={...q,id};
+ if(q.id&&!r.questions.some(q=>q.id===id))throw new GameError("Questão não encontrada.",404);
+ const questions=q.id?r.questions.map(q=>q.id===id?next:q):[...r.questions,next];
+ if(questions.length>250)throw new GameError("O banco comporta até 250 questões.");
+ validateCoverage(r,questions);r.questions=questions;
+}
+export function deleteQuestion(r:Room,id:string){
+ if(!r.questions.some(q=>q.id===id))throw new GameError("Questão não encontrada.",404);
+ const questions=r.questions.filter(q=>q.id!==id);validateCoverage(r,questions);r.questions=questions;
+}
+export function updateCurriculum(r:Room,raw:unknown,topics:Topic[]){
+ if(r.arenas.some(a=>a.phase!=="lobby"))throw new GameError("Adapte os conteúdos antes de iniciar as arenas. As questões continuam editáveis durante a partida.");
+ const curriculum=curriculumSchema.parse(raw);
+ const enabled=z.array(topicSchema).min(1).max(5).parse(topics);
+ r.curriculum=curriculum;r.settings.topics=[...new Set(enabled)];
+}
+export function importBank(r:Room,raw:unknown){
+ const input=z.object({curriculum:curriculumSchema,topics:z.array(topicSchema).min(1).max(5),questions:z.array(questionSchema).max(250)}).parse(raw);
+ if(r.arenas.some(a=>a.phase!=="lobby"))throw new GameError("Importe o banco antes de iniciar as arenas.");
+ const questions=input.questions.map(q=>({...q,id:q.id??"q_"+randomBytes(8).toString("hex")}));
+ if(new Set(questions.map(q=>q.id)).size!==questions.length)throw new GameError("O arquivo tem identificadores de questões repetidos.");
+ r.curriculum=input.curriculum as Curriculum;r.settings.topics=[...new Set(input.topics)];r.questions=questions;
+}

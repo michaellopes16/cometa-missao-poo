@@ -20,6 +20,7 @@ export type Challenge = {
   labels?: string[];
   answer: number[];
   explanation: string;
+  enabled?: boolean;
 };
 export type PublicChallenge = Omit<Challenge, "answer" | "explanation">;
 export type Settings = {
@@ -50,6 +51,7 @@ export type PendingMove = {
 };
 export type Player = {
   id: string;
+  arenaId: number;
   tokenHash: string;
   name: string;
   mascot: number;
@@ -61,7 +63,7 @@ export type Player = {
   correct: number;
   attempts: number;
   seen: string[];
-  phase: "roll" | "move" | "deck" | "challenge" | "done";
+  phase: "wait" | "roll" | "move" | "deck" | "challenge" | "done";
   pendingMove?: PendingMove;
   assignment?: Assignment;
   lastRoll?: number;
@@ -79,12 +81,31 @@ export type Chat = {
   text: string;
   at: number;
   system?: boolean;
+  arenaId?: number;
+};
+export type Curriculum = {
+  subject: string;
+  topics: Record<Topic,{name:string;station:string;badge:string}>;
+};
+export type Arena = {
+  id:number;
+  phase:"lobby"|"playing"|"review"|"finished";
+  round:number;
+  deadline:number;
+  order:string[];
+  cursor:number;
+  turnSerial:number;
+  winnerIds:string[];
+  finishReason?:string;
 };
 export type Room = {
   code: string;
   name: string;
   hostHash: string;
   settings: Settings;
+  arenas: Arena[];
+  questions: Challenge[];
+  curriculum: Curriculum;
   phase: "lobby" | "playing" | "review" | "finished";
   round: number;
   deadline: number;
@@ -99,6 +120,7 @@ export type Room = {
 export type PublicPlayer = Pick<
   Player,
   | "id"
+  | "arenaId"
   | "name"
   | "mascot"
   | "route"
@@ -113,6 +135,7 @@ export type PublicPlayer = Pick<
   | "lastEffect"
   | "muted"
 > & { online: boolean };
+export type ArenaSummary = Arena & {players:PublicPlayer[]};
 export type GameView = {
   code: string;
   name: string;
@@ -127,6 +150,15 @@ export type GameView = {
   winnerIds: string[];
   finishReason?: string;
   isHost: boolean;
+  classroomPhase: Room["phase"];
+  arenaId:number;
+  arenaCount:number;
+  totalPlayers:number;
+  arenas?:ArenaSummary[];
+  turn:{playerId?:string;serial:number;order:string[];position:number};
+  curriculum:Curriculum;
+  questionCount:number;
+  questions?:Challenge[];
   me?: PublicPlayer & { pendingMove?: PendingMove };
   challenge?: PublicChallenge;
   stationReward?: Topic;
@@ -139,6 +171,7 @@ export type GameView = {
   };
   report?: {
     name: string;
+    arenaId: number;
     stats: Player["stats"];
     correct: number;
     attempts: number;

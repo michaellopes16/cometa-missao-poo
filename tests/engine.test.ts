@@ -88,18 +88,10 @@ test("punição respeita limites e a posição nunca fica negativa", () => {
     }
   }
 });
-test("prazo encerra rodada e ausência de lançamento não recebe penalidade", () => {
-  const { r } = setup();
-  playRoll(r, r.players[0]);
-  r.deadline = Date.now() - 1;
-  tick(r);
-  assert.equal(r.phase, "review");
-  assert.equal(r.players[1].position, 0);
-  assert.equal(r.players[1].attempts, 0);
-  r.deadline = Date.now() - 1;
-  tick(r);
-  assert.equal(r.round, 2);
-  assert.equal(r.phase, "playing");
+test("prazo passa apenas o turno ativo e não move alunos da fila",()=>{
+ const {r}=setup(3),a=r.arenas[0];a.deadline=Date.now()-1;tick(r);
+ assert.equal(a.cursor,1);assert.equal(r.players[0].position,0);assert.equal(r.players[0].attempts,0);
+ assert.equal(r.players[1].phase,"roll");assert.equal(r.players[2].phase,"wait");assert.equal(a.round,1);
 });
 test("chat respeita isolamento da sala, limite por participante e moderação", () => {
   const { r } = setup();
@@ -162,15 +154,11 @@ test("dado aguarda movimento validado e carta só é revelada ao puxar",()=>{
     assert.throws(()=>place(r,p,move.position,move.route));
   }
 });
-test("tempo esgotado resolve movimentos e decks sem travar a rodada",()=>{
- const {r}=setup(3);
- roll(r,r.players[0]);
- playRoll(r,r.players[1]);
- r.deadline=Date.now()-1;tick(r);
- assert.equal(r.phase,"review");
- assert(r.players.every(p=>p.phase==="done"&&!p.pendingMove));
+test("tempo esgotado resolve movimento e deck somente do jogador da vez",()=>{
+ const {r}=setup(3);roll(r,r.players[0]);r.arenas[0].deadline=Date.now()-1;tick(r);
+ assert.equal(r.arenas[0].cursor,1);assert.equal(r.players[0].phase,"done");assert(!r.players[0].pendingMove);
+ assert.equal(r.players[1].phase,"roll");assert.equal(r.players[2].phase,"wait");
 });
-
 test("retorno à base exige a coleção completa",()=>{
  const {r}=setup(2),p=r.players[0];p.position=29;roll(r,p);
  assert.equal(p.pendingMove!.position,4);assert.match(p.pendingMove!.reason,/Passagem bloqueada/);

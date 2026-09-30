@@ -2,12 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import { ZoomIn, ZoomOut, LocateFixed, Map as MapIcon, Move, Check } from "lucide-react";
 import { GameView, MASCOTS, ROUTES } from "@/lib/types";
-import { STATIONS, stationAt, JUNCTIONS, ROUTE_PROFILES, spaceEffect } from "@/lib/stations";
+import { gameStations } from "@/lib/curriculum";
+import { stationAt, JUNCTIONS, ROUTE_PROFILES, spaceEffect } from "@/lib/stations";
 import { COLORS, HEIGHT, WIDTH, BASE, STATION_POINTS, STATION_SPACES, PATH_STRINGS, SPACES, location, travelPoint, kind, Point } from "@/lib/board";
 import Pawn from "./Pawn";
 import { SpaceIcon, TopicIcon } from "./BoardSymbols";
 export { location } from "@/lib/board";
 export default function Board({game,busy,onPlace}:{game:GameView;busy:boolean;onPlace:(position:number,route:number)=>void}) {
+  const STATIONS=gameStations(game);
   const [animated,setAnimated]=useState<Record<string,Point>>({});
   const previous=useRef<Record<string,{route:number;position:number}>>({});
   const positionsKey=JSON.stringify(game.players.map(p=>[p.id,p.route,p.position]));
@@ -56,7 +58,7 @@ export default function Board({game,busy,onPlace}:{game:GameView;busy:boolean;on
   useEffect(()=>{setDrag(null);setNotice("");gesture.current=null;},[game.round,game.me?.phase,game.me?.position,pending?.position,pending?.route]);
   const activeRoute=game.me?.route;
   function renderSpace(point:Point,position:number,route:number,shared=false) {
-    const k=kind(position,route),station=stationAt(position),target=!!pending&&pending.position===position&&pending.route===route;
+    const k=kind(position,route),station=STATIONS.find(s=>s.houses.includes(position)),target=!!pending&&pending.position===position&&pending.route===route;
     const collected=station&&game.me?.badges.includes(station.topic),enabled=!station||game.settings.topics.includes(station.topic);
     const color=station?station.color:COLORS[route];
     const label=station?`${station.name}: ${station.badge}`:k==="mini"?"Minijogo":k==="powerup"?`Impulso +${spaceEffect(position,route)}`:k==="powerdown"?`Meteoro ${spaceEffect(position,route)}`:k==="junction"?"Entroncamento: erro muda a rota":"Carta de treino";

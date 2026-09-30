@@ -2,7 +2,7 @@ import { Pool } from "pg";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { Room } from "./types";
-import { GameError } from "./engine";
+import { GameError, ensureRoom } from "./engine";
 const g = globalThis as unknown as {
   gamePool?: Pool;
   gameInit?: Promise<void>;
@@ -41,6 +41,7 @@ export async function pool() {
 }
 // Existing rooms keep progress and badges when the former six circuits become three.
 function normalizeRoutes(room:Room) {
+ ensureRoom(room);
  for(const p of room.players) {
   p.route=p.route%3;
   if(p.initialRoute!==undefined)p.initialRoute%=3;

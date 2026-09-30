@@ -14,8 +14,10 @@ export default function Challenge({
   q,
   busy,
   onAnswer,
+  topicLabel,
 }: {
   q: PublicChallenge;
+  topicLabel?:string;
   busy: boolean;
   onAnswer: (a: number[]) => void;
 }) {
@@ -48,7 +50,7 @@ export default function Challenge({
       <div className="eyebrow">
         <Icon size={17} />
         {q.kind === "quiz" ? "CARTA DE DESAFIO" : "MINIJOGO"} ·{" "}
-        {TOPICS[q.topic]}
+        {topicLabel??TOPICS[q.topic]}
       </div>
       <h2>{q.title}</h2>
       <p className="question">{q.prompt}</p>

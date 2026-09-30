@@ -1,0 +1,16 @@
+"use client";
+import { Users, Dices, Rocket, Eye, Download, Flag, Timer } from "lucide-react";
+import { GameView } from "@/lib/types";
+import Pawn from "./Pawn";
+const PHASES={lobby:"Aguardando início",playing:"Em jogo",review:"Entre rodadas",finished:"Encerrada"};
+export default function ArenaDashboard({game,busy,onWatch,onAction,onExport}:{game:GameView;busy:boolean;onWatch:(arena:number)=>void;onAction:(action:string,extra?:Record<string,unknown>)=>Promise<unknown>;onExport:()=>void}){
+ const arenas=game.arenas??[],waiting=arenas.filter(a=>a.phase==="lobby"&&a.players.length);
+ return <section className="arena-dashboard">
+  <div className="teacher-section-heading"><div><div className="eyebrow">GESTÃO DA TURMA</div><h2>Um código. Até oito arenas.</h2><p>Cada grupo de cinco alunos tem uma fila e um relógio próprios. As arenas são criadas automaticamente na entrada da turma.</p></div><div className="teacher-actions"><button className="button primary" disabled={busy||!waiting.length} onClick={()=>onAction("start",{allArenas:true})}><Rocket size={18}/>Iniciar arenas em espera</button><button className="button ghost" onClick={onExport}><Download size={17}/>Relatório da turma</button></div></div>
+  <div className="classroom-stats"><div><Users/><strong>{game.totalPlayers}/{game.settings.capacity}</strong><span>alunos na turma</span></div><div><Flag/><strong>{arenas.length}/8</strong><span>arenas criadas</span></div><div><Dices/><strong>{arenas.filter(a=>a.phase==="playing").length}</strong><span>turnos em andamento</span></div></div>
+  {!arenas.length?<div className="teacher-empty"><Users size={34}/><h3>Aguardando os alunos</h3><p>Compartilhe o código {game.code}. A primeira arena aparece assim que alguém entrar; o sexto aluno abre a arena 2.</p></div>:<div className="arena-grid">{arenas.map(a=>{
+   const current=a.players.find(p=>p.id===a.order[a.cursor]);
+   return <article className={`arena-card arena-${a.phase}`} key={a.id}><header><div><Flag size={18}/><h3>Arena {a.id}</h3></div><span>{PHASES[a.phase]}</span></header><div className="arena-turn"><Dices size={20}/><div><strong>{a.phase==="playing"?`Vez de ${current?.name??"explorador"}`:a.phase==="finished"?a.finishReason:"Fila pronta para a missão"}</strong><small>{a.players.length}/5 alunos · rodada {a.round}/{game.settings.maxRounds}</small></div></div><ol className="arena-roster">{a.order.map((id,i)=>{const p=a.players.find(p=>p.id===id);if(!p)return null;return <li key={id}><div className="roster-pawn"><Pawn index={p.mascot}/></div><div><strong>{p.name}</strong><small>{p.badges.length}/{game.settings.topics.length} insígnias · casa {p.position}</small></div><span>{a.phase==="playing"&&i===a.cursor?"Sua vez":`${i+1}º`}</span></li>;})}</ol><div className="arena-card-actions"><button className="button ghost" onClick={()=>onWatch(a.id)}><Eye size={17}/>Acompanhar arena</button>{a.phase==="lobby"&&<button className="button primary" disabled={busy} onClick={()=>onAction("start",{arenaId:a.id})}><Rocket size={17}/>Iniciar</button>}{a.phase==="review"&&<button className="button ghost" disabled={busy} onClick={()=>onAction("next",{arenaId:a.id})}><Timer size={17}/>Próxima rodada</button>}</div></article>;
+  })}</div>}
+ </section>;
+}

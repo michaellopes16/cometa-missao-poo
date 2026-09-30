@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createRoom,joinRoom,start,place,draw,answer,returnToStation,roll,view,tick,token,nextRound } from "../lib/engine";
+import { createRoom,joinRoom,start,place,draw,answer,returnToStation,roll,view,tick,token,nextRound,hostAction } from "../lib/engine";
 import { STATIONS,spaceKind,spaceEffect,JUNCTIONS } from "../lib/stations";
 import { SPACES,location,WIDTH,HEIGHT } from "../lib/board";
 import { TOPICS,Settings } from "../lib/types";
@@ -41,14 +41,14 @@ test("dado e bônus param na primeira estação faltante e não permitem saltar 
 test("erro na estação exige recuo e atalho, bloqueia dado e libera após acerto",()=>{
  const s=land(4,0);draw(s.r,s.p);answer(s.r,s.p,wrong(s.p.assignment!.challenge));
  assert.equal(s.p.blockedStation,"fundamentos");assert.equal(s.p.pendingMove!.position,2);assert(s.p.pendingMove!.shortcut);drain(s);
- s.p.phase="roll";assert.throws(()=>roll(s.r,s.p),/bloqueada/);returnToStation(s.r,s.p,"fundamentos");
+ hostAction(s.r,"skip",undefined,1);nextRound(s.r,1);assert.throws(()=>roll(s.r,s.p),/bloqueada/);returnToStation(s.r,s.p,"fundamentos");
  assert.equal(s.p.pendingMove!.position,4);assert.throws(()=>place(s.r,s.p,5,0));drain(s);draw(s.r,s.p);answer(s.r,s.p,s.p.assignment!.challenge.answer);
  assert.equal(s.p.blockedStation,undefined);assert.deepEqual(s.p.badges,["fundamentos"]);drain(s);assert.equal(s.p.position,5);
 });
 test("tempo esgotado na estação mantém bloqueio e nunca premia resposta ausente",()=>{
- const s=land(10,1);s.r.deadline=Date.now()-1;tick(s.r);
- assert.equal(s.p.blockedStation,"encapsulamento");assert(!s.p.badges.includes("encapsulamento"));assert.equal(s.p.position,8);assert.equal(s.r.phase,"review");
- nextRound(s.r);assert.throws(()=>roll(s.r,s.p));returnToStation(s.r,s.p,"encapsulamento");assert.equal(s.p.pendingMove!.position,10);
+ const s=land(10,1);s.r.arenas[0].deadline=Date.now()-1;tick(s.r);
+ assert.equal(s.p.blockedStation,"encapsulamento");assert(!s.p.badges.includes("encapsulamento"));assert.equal(s.p.position,8);assert.equal(s.r.arenas[0].cursor,1);
+ hostAction(s.r,"skip",undefined,1);nextRound(s.r,1);assert.throws(()=>roll(s.r,s.p));returnToStation(s.r,s.p,"encapsulamento");assert.equal(s.p.pendingMove!.position,10);
 });
 test("erro em cada entroncamento desvia para outra rota e preserva coleção",()=>{
  for(let route=0;route<3;route++)for(const pos of JUNCTIONS){
@@ -63,6 +63,6 @@ test("atalho não antecipa estação, não duplica insígnia e respeita temas de
 });
 test("somente coleção completa e retorno à base permitem vencer, inclusive no limite",()=>{
  const s=setup();s.p.position=29;s.p.badges=[...settings.topics];roll(s.r,s.p);drain(s);assert.equal(s.p.position,30);
- s.r.players[1].phase="done";s.r.phase="review";nextRound(s.r);assert.deepEqual(s.r.winnerIds,[s.p.id]);
- const limit=setup();limit.r.round=30;limit.r.phase="review";limit.p.position=29;nextRound(limit.r);assert.equal(limit.r.phase,"finished");assert.deepEqual(limit.r.winnerIds,[]);
+ assert.deepEqual(s.r.arenas[0].winnerIds,[s.p.id]);
+ const limit=setup();limit.r.arenas[0].round=30;limit.r.arenas[0].phase="review";limit.p.position=29;nextRound(limit.r,1);assert.equal(limit.r.arenas[0].phase,"finished");assert.deepEqual(limit.r.arenas[0].winnerIds,[]);
 });

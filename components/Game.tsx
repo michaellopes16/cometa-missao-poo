@@ -31,6 +31,10 @@ import {
   TOPICS,
   Topic,
 } from "@/lib/types";
+import ArenaDashboard from "./ArenaDashboard";
+import QuestionManager from "./QuestionManager";
+import TurnQueue from "./TurnQueue";
+import { gameStations, topicName } from "@/lib/curriculum";
 import Board from "./Board";
 import Challenge from "./Challenge";
 import BadgeInventory from "./BadgeInventory";
@@ -46,7 +50,7 @@ const defaults: Settings = {
   winMax: 4,
   loseMin: 1,
   loseMax: 2,
-  capacity: 30,
+  capacity: 40,
 };
 function Mascot({
   index,
@@ -79,6 +83,8 @@ export default function Game() {
     [connected, setConnected] = useState(true),
     [copied, setCopied] = useState(false),
     [tab, setTab] = useState<"mission" | "chat" | "crew">("mission");
+  const [arenaId,setArenaId]=useState<number|undefined>(undefined),[hostTab,setHostTab]=useState<"arenas"|"board"|"questions">("arenas");
+  const stations=game?gameStations(game):STATIONS;
   const chatEnd = useRef<HTMLDivElement>(null);
   const offset = useRef(0),
     sequence = useRef(0);
@@ -109,7 +115,7 @@ export default function Game() {
     async function poll() {
       const seq = ++sequence.current;
       try {
-        const r = await fetch(`/api/game?code=${session!.code}`, {
+        const r = await fetch(`/api/game?code=${session!.code}${arenaId?`&arena=${arenaId}`:""}${hostTab==="questions"?"&bank=1":""}`, {
           headers: { Authorization: `Bearer ${session!.token}` },
           cache: "no-store",
         });
@@ -134,13 +140,13 @@ export default function Game() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [session]);
+  }, [session,arenaId,hostTab]);
   useEffect(() => {
     const log=chatEnd.current?.parentElement;
     if(log)log.scrollTo({top:log.scrollHeight,behavior:"smooth"});
   }, [game?.messages.length]);
   async function action(action: string, extra: Record<string, unknown> = {}) {
-    if (busy) return;
+    if (busy) return false;
     setBusy(true);
     setError("");
     ++sequence.current;
@@ -153,7 +159,7 @@ export default function Game() {
         },
         body: JSON.stringify({
           action,
-          ...(session ? { code: session.code, round: game?.round } : {}),
+          ...(session ? { code: session.code, round: game?.round,turn:game?.turn.serial,arenaId:game?.isHost?(arenaId??(game.arenaId||undefined)):game?.arenaId,includeBank:hostTab==="questions" } : {}),
           ...extra,
         }),
       });
@@ -166,8 +172,10 @@ export default function Game() {
         accept(result.view);
       } else accept(result);
       if (action === "chat") setMessage("");
+      return true;
     } catch (e) {
       setError(e instanceof Error ? e.message : "Falha de conexão.");
+      return false;
     } finally {
       setBusy(false);
     }
@@ -184,6 +192,8 @@ export default function Game() {
     setSession(null);
     localStorage.removeItem("cometa-session");
     setError("");
+    setArenaId(undefined);
+    setHostTab("arenas");
   }
   async function share() {
     if (!game) return;
@@ -202,15 +212,17 @@ export default function Game() {
     const rows = [
       [
         "Aluno",
+        "Arena",
         "Acertos",
         "Tentativas",
         ...game.settings.topics.flatMap((t) => [
-          `${TOPICS[t]} - acertos`,
-          `${TOPICS[t]} - tentativas`,
+          `${topicName(game,t)} - acertos`,
+          `${topicName(game,t)} - tentativas`,
         ]),
       ],
       ...game.report.map((p) => [
         p.name,
+        p.arenaId,
         p.correct,
         p.attempts,
         ...game.settings.topics.flatMap((t) => [
@@ -310,7 +322,7 @@ export default function Game() {
             </h1>
             <p>
               Escolha seu explorador, embarque com a turma e desvende os
-              desafios da orientação a objetos.
+              desafios da sua disciplina.
             </p>
             <div className="mission-art">
               <div className="art-photo" />
@@ -330,7 +342,7 @@ export default function Game() {
                 <Users size={19} /> Até 40 exploradores
               </span>
               <span>
-                <BookOpen size={19} /> POO com Java
+                <BookOpen size={19} /> Conteúdos da sua turma
               </span>
               <span>
                 <MessageCircle size={19} /> Chat da tripulação
@@ -459,7 +471,7 @@ export default function Game() {
                     <div className="setting-grid">
                       {(
                         [
-                          ["roundSeconds", "Segundos por rodada", 30, 300],
+                          ["roundSeconds", "Segundos por turno", 30, 300],
                           ["maxRounds", "Máximo de rodadas", 5, 50],
                           ["capacity", "Vagas na sala", 1, 40],
                           ["winMin", "Avanço mínimo", 1, 6],
@@ -521,7 +533,7 @@ export default function Game() {
           </button>
         </div>
       ) : (
-        <main className="game-layout">
+        <main className={`game-layout ${game.isHost&&hostTab!=="board"?"teacher-layout":""}`}>
           <div className="game-heading">
             <div>
               <div className="eyebrow">
@@ -530,10 +542,10 @@ export default function Game() {
               <h1>{game.name}</h1>
             </div>
             <div className="round-label">
-              {game.phase === "lobby" ? (
+              {game.phase === "lobby" || (game.isHost && hostTab !== "board") ? (
                 <>
                   <Users size={20} />
-                  {game.players.length}/{game.settings.capacity} na sala
+                  {game.totalPlayers}/{game.settings.capacity} na turma
                 </>
               ) : game.phase === "finished" ? (
                 <>
@@ -558,7 +570,10 @@ export default function Game() {
               Reconectando... Suas ações confirmadas estão salvas.
             </div>
           )}
-          <div className="mobile-tabs">
+          {game.isHost&&<nav className="teacher-nav" aria-label="Painel do professor">{([["arenas","Arenas da turma"],["board","Acompanhar arena"],["questions","Banco de questões"]] as const).map(([key,label])=><button key={key} className={hostTab===key?"active":""} onClick={()=>setHostTab(key)}>{label}</button>)}{hostTab==="board"&&<select aria-label="Arena acompanhada" value={arenaId??game.arenaId} onChange={e=>setArenaId(Number(e.target.value))}>{game.arenas?.map(a=><option key={a.id} value={a.id}>Arena {a.id} · {a.players.length} alunos</option>)}</select>}</nav>}
+          {game.isHost&&hostTab==="arenas"&&<ArenaDashboard game={game} busy={busy||!connected} onWatch={id=>{setArenaId(id);setHostTab("board");}} onAction={action} onExport={exportReport}/>}
+          {game.isHost&&hostTab==="questions"&&<QuestionManager game={game} busy={busy||!connected} onAction={action}/>}
+          {(!game.isHost||hostTab==="board")&&<><div className="mobile-tabs">
             {(
               [
                 ["mission", "Missão"],
@@ -576,13 +591,13 @@ export default function Game() {
             ))}
           </div>
           <section className={`main-play tab-${tab}`}>
+            {game.arenaId>0&&<TurnQueue game={game}/>}
             {game.phase === "lobby" ? (
               <div className="lobby-card">
                 <div className="eyebrow">PREPARAÇÃO PARA O LANÇAMENTO</div>
                 <h2>A tripulação está chegando.</h2>
                 <p>
-                  Compartilhe o código. As rotas serão sorteadas quando o
-                  professor iniciar a partida.
+                  Você está na arena {game.arenaId}. As rotas serão sorteadas quando o professor iniciar este grupo.
                 </p>
                 <button className="code-banner" onClick={share}>
                   {game.code}
@@ -605,7 +620,7 @@ export default function Game() {
                   <h3>Plano de voo</h3>
                   <ol>
                     <li>Sua rota inicial é sorteada entre três caminhos, equilibrando a turma. Os três caminhos têm casas e desafios diferentes e visitam as mesmas estações.</li>
-                    <li>Lance o dado, mova seu personagem à casa indicada e puxe uma carta.</li>
+                    <li>Na sua vez, lance o dado, mova o personagem e puxe uma carta. Os colegas aguardam a fila da arena; outras arenas jogam independentemente.</li>
                     <li>
                       Casas de carta e minijogo testam seus conhecimentos.
                     </li>
@@ -620,7 +635,7 @@ export default function Game() {
                     <li>Se errar na estação, recue ao acesso e use Voltar por atalho na próxima rodada. Sem essa insígnia, você não pode passar. Nos entroncamentos, errar desvia para outra rota.</li>
                   </ol>
                   <p>
-                    {game.settings.roundSeconds}s por rodada ·{" "}
+                    {game.settings.roundSeconds}s por turno ·{" "}
                     {game.settings.maxRounds} rodadas · Quem não lançar mantém a
                     posição. Desafios sem resposta contam como erro.
                   </p>
@@ -632,12 +647,12 @@ export default function Game() {
                     onClick={() => action("start")}
                   >
                     <Rocket size={19} />
-                    Iniciar missão
+                    Iniciar esta arena
                   </button>
                 ) : (
                   <div className="waiting">
                     <Timer size={18} />
-                    Aguarde o professor iniciar a missão.
+                    Aguarde o professor iniciar sua arena.
                   </div>
                 )}
               </div>
@@ -702,12 +717,12 @@ export default function Game() {
                 ) : game.isHost ? (
                   <section className="host-controls">
                     <div>
-                      <h2>Acompanhe a rodada</h2>
+                      <h2>Arena {game.arenaId} · acompanhe o turno</h2>
                       <p>
-                        {game.players.filter((p) => p.phase === "done").length}{" "}
-                        de {game.players.length} exploradores concluíram.
+                        Agora joga {game.players.find(p=>p.id===game.turn.playerId)?.name??"a tripulação"}. Cada participante tem até {game.settings.roundSeconds}s.
                       </p>
                     </div>
+                    {game.phase === "playing"&&<button className="button ghost" disabled={busy} onClick={()=>action("skip")}>Encerrar turno atual</button>}
                     {game.phase === "review" && (
                       <button
                         className="button primary"
@@ -727,7 +742,7 @@ export default function Game() {
                           action("finish");
                       }}
                     >
-                      Encerrar partida
+                      Encerrar esta arena
                     </button>
                   </section>
                 ) : game.me?.phase === "move" && game.me.pendingMove ? (
@@ -737,23 +752,24 @@ export default function Game() {
                       <h2>Casa {game.me.pendingMove.position} · {ROUTES[game.me.pendingMove.route]}</h2>
                       <p>{game.me.pendingMove.reason}</p>
                       <p className="muted">Arraste seu personagem até a casa iluminada. Você também pode confirmar pelo botão.</p>
-                      {game.feedback && <div className="movement-feedback"><strong>{game.feedback.badgeEarned?`Insígnia coletada: ${STATIONS.find(s=>s.topic===game.feedback!.badgeEarned)!.badge}`:game.feedback.correct ? "Resposta correta!" : "Vamos revisar."}</strong><p>{game.feedback.explanation}</p><details><summary>Ver resposta correta</summary><pre>{game.feedback.answer.join("\n")}</pre></details></div>}
+                      {game.feedback && <div className="movement-feedback"><strong>{game.feedback.badgeEarned?`Insígnia coletada: ${stations.find(s=>s.topic===game.feedback!.badgeEarned)!.badge}`:game.feedback.correct ? "Resposta correta!" : "Vamos revisar."}</strong><p>{game.feedback.explanation}</p><details><summary>Ver resposta correta</summary><pre>{game.feedback.answer.join("\n")}</pre></details></div>}
                     </div>
                     <button className="button primary" disabled={busy || !connected || game.phase !== "playing"} onClick={()=>action("place",{position:game.me!.pendingMove!.position,route:game.me!.pendingMove!.route})}>Confirmar casa {game.me.pendingMove.position}</button>
                   </section>
                 ) : game.me?.phase === "deck" ? (
                   <section className="deck-panel">
                     <button className="card-deck" aria-label="Puxar uma carta do deck" disabled={busy || !connected || game.phase !== "playing"} onClick={()=>action("draw")}>
-                      <div className="card-back"><Rocket size={38}/><strong>COMETA</strong><span>MISSÃO POO</span><Sparkles size={24}/></div>
+                      <div className="card-back"><Rocket size={38}/><strong>COMETA</strong><span>{game.curriculum.subject}</span><Sparkles size={24}/></div>
                     </button>
-                    <div><div className="eyebrow">{game.stationReward?"CARTA DA ESTAÇÃO":"CARTA DE TREINO"}</div><h2>{game.stationReward?stationAt(game.me.position)?.name:"O que a missão reserva?"}</h2><p>{game.stationReward?`Você parou na casa ${game.me.position} da estação. Acerte a carta para conquistar ${STATIONS.find(s=>s.topic===game.stationReward)!.badge}.`:`Você chegou à casa ${game.me.position}. Esta carta treina seus conhecimentos e altera seu avanço. As insígnias são coletadas nas estações.`}</p><button className="button primary" disabled={busy || !connected} onClick={()=>action("draw")}>{busy ? "Puxando carta..." : "Puxar uma carta"}</button></div>
+                    <div><div className="eyebrow">{game.stationReward?"CARTA DA ESTAÇÃO":"CARTA DE TREINO"}</div><h2>{game.stationReward?stations.find(s=>s.houses.includes(game.me!.position))?.name:"O que a missão reserva?"}</h2><p>{game.stationReward?`Você parou na casa ${game.me.position} da estação. Acerte a carta para conquistar ${stations.find(s=>s.topic===game.stationReward)!.badge}.`:`Você chegou à casa ${game.me.position}. Esta carta treina seus conhecimentos e altera seu avanço. As insígnias são coletadas nas estações.`}</p><button className="button primary" disabled={busy || !connected} onClick={()=>action("draw")}>{busy ? "Puxando carta..." : "Puxar uma carta"}</button></div>
                   </section>
                 ) : game.challenge ? (
                   <div>
-                    {game.stationReward&&<div className="station-challenge-note"><TopicIcon topic={game.stationReward} size={24}/><span>Vale a insígnia {STATIONS.find(s=>s.topic===game.stationReward)!.badge}. Acerte esta carta para adicioná-la à coleção.</span></div>}
+                    {game.stationReward&&<div className="station-challenge-note"><TopicIcon topic={game.stationReward} size={24}/><span>Vale a insígnia {stations.find(s=>s.topic===game.stationReward)!.badge}. Acerte esta carta para adicioná-la à coleção.</span></div>}
                   <Challenge
                     key={`${game.round}-${game.challenge.id}`}
                     q={game.challenge}
+                    topicLabel={topicName(game,game.challenge.topic)}
                     busy={busy}
                     onAnswer={(answer) => action("answer", { answer })}
                   />
@@ -763,7 +779,7 @@ export default function Game() {
                     className={`feedback ${game.feedback.correct ? "correct" : "incorrect"}`}
                   >
                     <h2>
-                      {game.feedback.badgeEarned?`Insígnia coletada: ${STATIONS.find(s=>s.topic===game.feedback!.badgeEarned)!.badge}`:game.feedback.correct
+                      {game.feedback.badgeEarned?`Insígnia coletada: ${stations.find(s=>s.topic===game.feedback!.badgeEarned)!.badge}`:game.feedback.correct
                         ? "Boa, explorador!"
                         : "Vamos aprender com essa tentativa."}
                     </h2>
@@ -781,7 +797,7 @@ export default function Game() {
                     <p className="muted">
                       {game.phase === "review"
                         ? "A próxima rodada começa em instantes."
-                        : "Aguardando os outros exploradores."}
+                        : "Seu turno terminou. Acompanhe na fila quem está jogando."}
                     </p>
                   </section>
                 ) : (
@@ -790,11 +806,11 @@ export default function Game() {
                       <h2>
                         {game.me?.blockedStation ? "Conquiste a insígnia para liberar a passagem." : game.me?.phase === "roll"
                           ? "Sua próxima descoberta começa aqui."
-                          : "Movimento registrado!"}
+                          : "Aguarde sua vez na fila."}
                       </h2>
                       <p>
                         {game.me?.lastEffect ??
-                          (game.me?.blockedStation ? "Use o atalho abaixo para voltar à estação e tentar outra carta." : "Lance o dado para descobrir sua próxima casa.")}
+                          (game.me?.phase === "wait" || game.me?.phase === "done" ? "Aguarde sua vez na fila. O dado será liberado no seu turno." : game.me?.blockedStation ? "Use o atalho abaixo para voltar à estação e tentar outra carta." : "Lance o dado para descobrir sua próxima casa.")}
                       </p>
                     </div>
                     {game.me?.phase === "roll" ? (
@@ -811,7 +827,7 @@ export default function Game() {
                     ) : (
                       <span className="waiting">
                         <Timer size={18} />
-                        Aguarde a próxima rodada
+                        Aguarde seu próximo turno
                       </span>
                     )}
                   </section>
@@ -852,7 +868,7 @@ export default function Game() {
                       <small className={p.online ? "online" : ""}>
                         {p.online ? "Online" : "Ausente"}
                         {game.phase === "playing"
-                          ? ` · ${p.phase === "done" ? "Concluiu" : p.phase === "challenge" ? "Em desafio" : p.phase === "move" ? "Movendo avatar" : p.phase === "deck" ? "Puxando carta" : "Vai lançar"}`
+                          ? ` · ${p.phase === "done" ? "Concluiu" : p.phase === "challenge" ? "Em desafio" : p.phase === "move" ? "Movendo avatar" : p.phase === "deck" ? "Puxando carta" : p.phase==="wait" ? "Na fila" : "Vai lançar"}`
                           : ""}
                       </small>
                     </div>
@@ -964,7 +980,7 @@ export default function Game() {
               </small>
             </section>
                 {game.me && <div id="sua-colecao"><BadgeInventory game={game} busy={busy||!connected} onReturn={topic=>action("return",{topic})}/></div>}
-          </aside>
+          </aside></>}
         </main>
       )}
       <footer>

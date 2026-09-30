@@ -1,17 +1,17 @@
 # COMETA · Missão POO
 
-Jogo educativo de tabuleiro e cartas para turmas de programação orientada a objetos, com temática espacial, personagens COMETA e desafios em Java. Inclui salas por código, rodadas simultâneas, chat moderado e acompanhamento do professor.
+Jogo educativo de tabuleiro e cartas para turmas de programação orientada a objetos, com temática espacial, personagens COMETA e desafios em Java. Inclui um código de turma, até oito arenas independentes, fila de turnos, chat moderado e painel do professor. O banco pode ser adaptado a outras disciplinas.
 
 ## Jogar
 
 1. O professor abre **Sou professor**, informa a chave da instituição, escolhe os conteúdos e cria uma sala.
 2. Compartilha o convite ou código de 8 caracteres. Cada aluno entra pelo próprio dispositivo, escolhe um nome e um personagem.
 3. Ao iniciar, o servidor distribui os alunos aleatoriamente e de forma equilibrada entre as três rotas iniciais. O caminho sorteado aparece em destaque para cada aluno; os entroncamentos ligam as três rotas, cada uma com impulsos, meteoros e famílias de cartas diferentes.
-4. Todos lançam o dado na mesma rodada. O resultado permanece visível. Arraste o seu avatar à casa iluminada (ou use Confirmar casa). Apenas o destino validado pelo servidor é aceito. Depois, puxe uma carta do deck para revelar uma questão ou minijogo. Impulsos, meteoros e desvios também pedem a confirmação do movimento.
+4. Cada arena recebe até cinco alunos, na ordem de entrada. Só o jogador indicado na fila pode lançar o dado; as outras arenas jogam em paralelo. O professor inicia uma arena ou todas as que aguardam. Cada aluno vê sua posição na fila e quem está jogando. O resultado permanece visível. Arraste o seu avatar à casa iluminada (ou use Confirmar casa). Apenas o destino validado pelo servidor é aceito. Depois, puxe uma carta do deck para revelar uma questão ou minijogo. Impulsos, meteoros e desvios também pedem a confirmação do movimento.
 5. Uma resposta correta rende um avanço aleatório, confirmado arrastando o avatar. A insígnia só é concedida ao parar em uma das três casas da estação daquele tema e acertar sua carta. Erros de treino geram recuo aleatório; na estação, recuam ao acesso e bloqueiam a passagem; no entroncamento, desviam para outra rota. O professor configura os limites: avanço entre 1 e 6 casas; recuo entre 0 e 4.
-6. Vence quem volta à base (casa 30) com todas as insígnias. O dado e os bônus não ultrapassam estações pendentes. Após errar na estação, é obrigatório voltar pelo atalho e acertar antes de continuar. Vencedores na mesma rodada empatam. Ao atingir o limite ou encerrar manualmente, não há vencedor sem coleção completa e chegada à base; o relatório mantém o desempenho da turma.
+6. Vence quem volta à base (casa 30) com todas as insígnias. O dado e os bônus não ultrapassam estações pendentes. Após errar na estação, é obrigatório voltar pelo atalho e acertar antes de continuar. A primeira chegada válida vence a própria arena, sem encerrar as demais. Ao atingir o limite ou encerrar manualmente, não há vencedor sem coleção completa e chegada à base; o relatório mantém o desempenho da turma.
 
-Cada rodada tem de 30 a 300 segundos. Quem não lança mantém sua posição; uma carta não puxada ou um desafio não respondido conta como erro. Ao esgotar o tempo, movimentos pendentes são resolvidos automaticamente para a rodada não travar. Há 9 segundos de revisão entre rodadas, que o professor pode antecipar. Deslocamentos extras não ativam outra casa na mesma rodada. O relatório CSV separa acertos e tentativas por tema; a posição no tabuleiro não é uma nota pedagógica.
+Cada turno tem de 30 a 300 segundos e seu relógio começa quando o jogador é ativado. Quem não lança mantém sua posição; uma carta não puxada ou um desafio não respondido conta como erro. Ao esgotar o tempo, movimentos pendentes são resolvidos automaticamente para a fila não travar. Após os cinco turnos há 5 segundos de revisão entre rodadas, que o professor pode antecipar. Deslocamentos extras não ativam outra casa na mesma rodada. O relatório CSV separa acertos e tentativas por tema; a posição no tabuleiro não é uma nota pedagógica.
 
 Conteúdos: classes e objetos, encapsulamento, construtores, agregação/composição e herança/polimorfismo (opcional). As explicações aparecem após a resposta. O jogo não executa código Java enviado por alunos.
 
@@ -44,13 +44,13 @@ A aplicação está preparada para Next.js na Vercel com PostgreSQL externo. Nã
 4. Faça o deploy. As duas tabelas são criadas na primeira requisição ao banco. Para inicializar antes, use `npm run db:init` com `DATABASE_URL` disponível no ambiente do processo. A conta do banco precisa de permissão de criação de tabelas, ou um administrador deve executar `schema.sql` antes.
 5. Verifique a criação de uma sala e a entrada de dois dispositivos no endereço publicado antes de aplicar com a turma.
 
-A configuração inclui região `gru1`. A infraestrutura usa atualizações a cada 2 segundos com a aba visível (8 segundos em segundo plano), sem conexão WebSocket persistente. Alunos jogam simultaneamente por rodada; chat e posições propagam na próxima atualização. O relógio usa referência do servidor. Rodadas vencidas são processadas na próxima requisição; não dependem de cron.
+A configuração inclui região `gru1`. A infraestrutura usa atualizações a cada 2 segundos com a aba visível (8 segundos em segundo plano), sem conexão WebSocket persistente. Cada arena tem sua própria fila e relógio; chat e posições propagam na próxima atualização. O relógio usa referência do servidor. Rodadas vencidas são processadas na próxima requisição; não dependem de cron.
 
-A interface permite até 40 participantes por sala. A integração local e a publicada foram verificadas com 30 sessões concorrentes. Esse teste funcional não substitui uma medição de capacidade: a latência, o pool e os custos do banco devem ser observados no uso real.
+A interface permite até 40 participantes por sala. A integração da versão 1.4 verifica 40 sessões distribuídas em oito arenas de cinco alunos. Esse teste funcional não substitui uma medição de capacidade: a latência, o pool e os custos do banco devem ser observados no uso real.
 
 ## Chat e privacidade
 
-- Chat isolado por sala, mensagens de até 300 caracteres e histórico das 100 mensagens mais recentes (incluindo avisos).
+- Chat isolado por arena (o professor pode enviar avisos à turma), mensagens de até 300 caracteres e histórico das 100 mensagens mais recentes (incluindo avisos).
 - O professor pode silenciar ou remover participantes e exportar o relatório.
 - Identificação por apelido e credencial aleatória de sessão; não há cadastro, e-mail nem verificação de identidade. O código permite entrar enquanto a sala está aberta: compartilhe apenas com a turma.
 - Credenciais são guardadas no navegador e somente seus hashes entram no banco. Gabaritos não são enviados no estado público antes da resposta.
@@ -71,7 +71,7 @@ Com o servidor em execução:
 node tests/integration.mjs
 ```
 
-A integração cria uma sala de teste e 30 participantes, testa autorização do professor, entrada simultânea, distribuição de rotas, respostas concorrentes, chat, moderação e relatório. Para outro endereço use `TEST_BASE_URL`; se a chave estiver configurada use `TEST_TEACHER_KEY`. Execute apenas no ambiente de teste autorizado, pois o teste grava dados.
+A integração cria uma turma de teste e 40 participantes, testa oito arenas, turno exclusivo, ações desatualizadas, autorização do dono, respostas concorrentes, chat por arena, moderação, CRUD e importação de questões e relatório da turma. Para outro endereço use `TEST_BASE_URL`; se a chave estiver configurada use `TEST_TEACHER_KEY`. Execute apenas no ambiente de teste autorizado, pois o teste grava dados.
 
 ## Organização
 
@@ -108,13 +108,13 @@ A partida usa cinco conteúdos por padrão; o professor pode ajustar os temas. C
 
 Para coletar, é preciso parar em uma das três casas da estação, puxar a carta e acertar. O dado e os impulsos param na primeira estação pendente; cartas de treino fora das estações alteram o movimento sem conceder insígnias. Um recuo, erro ou mudança de circuito não apaga a coleção. Estações de conteúdos desativados servem para treino dos temas da partida e não acrescentam insígnias.
 
-O inventário mostra a coleção, a estação e as casas de cada insígnia. O inventário fica abaixo do chat e usa cinco fichas ilustradas: cristal, gota, engrenagem, elos e estrela. Se houver erro na estação, o personagem recua ao acesso e o dado é bloqueado: na próxima rodada, aparece **Voltar por atalho**. Use antes de lançar o dado: o retorno substitui o movimento da rodada, retorna pela ligação de acesso da própria rota e leva à casa central da estação. O destino é validado; ainda é necessário acertar uma nova carta. Não há acesso antecipado ou insígnia automática pelo atalho.
+O inventário mostra a coleção, a estação e as casas de cada insígnia. O inventário fica abaixo do chat e usa cinco fichas ilustradas: cristal, gota, engrenagem, elos e estrela. Se houver erro na estação, o personagem recua ao acesso e o dado é bloqueado: no próximo turno, aparece **Voltar por atalho**. Use antes de lançar o dado: o retorno substitui o movimento da rodada, retorna pela ligação de acesso da própria rota e leva à casa central da estação. O destino é validado; ainda é necessário acertar uma nova carta. Não há acesso antecipado ou insígnia automática pelo atalho.
 
 Os caminhos adicionais são Corredor Nebulosa, Circuito Solar e Trilha Cometa. A distribuição inicial permanece aleatória e equilibrada entre Órbita Cristal, Vale Lunar e Rota Aurora; a interface explica o sorteio e preserva o nome da rota inicial mesmo após mudar de circuito.
 
 ## Publicar e atualizar pelo terminal
 
-Versão 1.3.0 publicada em **https://cometa-missao-poo.vercel.app** em 29/09/2026. Projeto Vercel: `cometa-missao-poo`, equipe `mlb-9659s-projects`. PostgreSQL Neon gratuito em São Paulo; `DATABASE_URL` e `TEACHER_KEY` configuradas em Production e Preview. A chave é a mesma fornecida no arquivo local e não faz parte deste ZIP.
+Versão 1.4.0 publicada em **https://cometa-missao-poo.vercel.app** em 29/09/2026. Projeto Vercel: `cometa-missao-poo`, equipe `mlb-9659s-projects`. PostgreSQL Neon gratuito em São Paulo; `DATABASE_URL` e `TEACHER_KEY` configuradas em Production e Preview. A chave é a mesma fornecida no arquivo local e não faz parte deste ZIP.
 
 Para associar uma nova cópia ao projeto existente e atualizar o mesmo endereço:
 
@@ -149,3 +149,17 @@ Os dois comandos `env add` solicitam os valores no terminal. Não envie segredos
 Órbita Cristal favorece o começo e tem meteoros no fim; Vale Lunar dificulta o início e oferece impulsos depois do domo; Aurora concentra meteoros no miolo. Nos entroncamentos (6, 12, 18 e 24), Cristal usa ordenação, Lunar usa associação e Aurora usa depuração. Errar força o desvio para a próxima rota e conserva todas as insígnias. Cada rota tem 30 casas e três casas de acesso por estação. As perguntas originais foram preservadas; a distribuição e os tipos de carta variam.
 
 Uma estação com tema desativado não bloqueia nem concede insígnia. A coleção exigida corresponde a todos os temas habilitados pelo professor (cinco por padrão). Partidas anteriores conservam posição e coleção ao converter os antigos seis circuitos em três.
+
+## Versão 1.4.0 · Turmas, arenas e banco do professor
+
+- Um código reúne até 40 alunos. A entrada cria automaticamente uma nova arena quando a anterior completa cinco participantes; limite de oito arenas. A fila segue a entrada, enquanto a rota continua sorteada.
+- Um jogador por vez em cada arena. Dado, arraste, carta, resposta e retorno por atalho pertencem ao mesmo turno. O próximo aluno só é ativado após concluir o movimento, incluindo bônus ou recuos.
+- Relógios independentes por arena, proteção contra ações de turnos anteriores e passagem automática da fila ao esgotar o prazo. O professor pode passar o turno de um aluno ausente.
+- Painel Arenas da turma: grupos, turnos, posições, insígnias e situação de cada arena. Acompanhar arena mostra o mapa e a moderação daquele grupo. Iniciar/encerrar uma arena não afeta as outras; o relatório CSV inclui toda a turma e identifica a arena.
+- 86 questões iniciais: múltipla escolha, ordenação, associação e identificação de erro, distribuídas entre os cinco temas de POO. Só o dono da sala pode criar, editar, excluir, ativar ou desativar questões. Uma carta já atribuída mantém o gabarito original.
+- Banco de questões: filtros por conteúdo e formato, busca, editor com validação de gabarito, exportação e importação JSON. A última questão ativa de um conteúdo não pode ser removida durante a partida.
+- Antes de iniciar qualquer arena, o professor pode renomear a disciplina, os cinco conteúdos, suas estações e insígnias, habilitando de um a cinco conteúdos. Cada conteúdo ativo precisa de ao menos uma questão; um banco com somente múltipla escolha também funciona em todas as rotas. Importar substitui o banco da sala e requer arenas ainda não iniciadas.
+
+As salas e seus bancos duram 24 horas. Exporte o banco para reutilizá-lo em outra turma; esta versão não inclui uma biblioteca persistente de professor ou recuperação de sessão. Alunos que chegam após o início entram em uma nova arena de espera; o professor inicia o novo grupo pelo painel. Arenas em andamento não recebem novos jogadores na fila.
+
+Salas da versão anterior migram automaticamente para grupos de cinco, preservando posição e insígnias. A carta e o movimento ainda pendentes são descartados durante a migração e a primeira fila é iniciada novamente.

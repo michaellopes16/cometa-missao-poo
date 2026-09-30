@@ -1,28 +1,38 @@
-# Verificação da versão 1.3.0
+# Verificação da versão 1.4.0
 
 Publicação de produção em 29/09/2026: https://cometa-missao-poo.vercel.app
-Estado confirmado READY. Next.js, PostgreSQL Neon e função em São Paulo (gru1).
+Estado READY: dpl_7o9W5tY4c2zxAA5752LqPWwDvAq9.
+Next.js 16.3.6, Node.js 24, PostgreSQL Neon e função em São Paulo (gru1).
 
 ## Regras e segurança
 
-23 testes passaram (9 de estações/rotas, 11 do motor, 3 de configuração).
-- Três rotas independentes com 30 casas e acessos próprios às cinco estações.
-- Distribuição distinta de impulsos/meteoros e cartas por rota.
-- Todas as 45 casas de estação (3 rotas × 5 estações × 3 casas) concedem somente sua própria insígnia após puxar e acertar.
-- Dado e bônus param na primeira estação pendente.
-- Erro/tempo esgotado recua ao acesso, bloqueia dado e exige retorno por atalho; acerto libera passagem.
-- Erro em cada entroncamento e cada rota força desvio validado, preservando coleção.
-- Sem acesso antecipado por atalho, insígnia duplicada ou vitória sem coleção completa e chegada.
-- Chave de professor validada tanto localmente quanto na Vercel; origem, tokens, moderação e respostas concorrentes protegidos.
+39 testes passaram: 9 arenas, 7 questões, 9 estações/rotas, 11 motor, 3 configuração.
+Typecheck, build local e build da Vercel passaram.
 
-Typecheck e build de produção passaram. A mesma compilação também passou na Vercel.
+- 40 jogadores geram oito arenas de cinco, todas com o mesmo código de turma.
+- Um jogador ativo por arena; concluir movimento/carta/bonus libera o próximo.
+- Relógios, rodadas e encerramento independentes por arena.
+- Ações fora da vez ou de um turno antigo rejeitadas no servidor.
+- Remover o jogador atual libera a fila; chegada tardia abre arena de espera.
+- Alunos veem somente o próprio grupo e chat. Relatório e banco são exclusivos do dono.
+- 86 questões válidas, com os quatro formatos em cada conteúdo.
+- CRUD, ativação, importação e adaptação de disciplina validados e isolados por sala.
+- Cartas atribuídas mantêm gabarito após edição/exclusão do banco.
+- A última questão ativa de um conteúdo em jogo não pode ser removida.
+- As 45 casas de estação (3 rotas × 5 estações × 3 casas) e a coleção obrigatória continuam verificadas.
+- Dado/bonus param na estação pendente; erro bloqueia a passagem e exige retorno.
+- Migração de salas anteriores preserva posição e insígnias, reiniciando o turno pendente.
 
-## Verificação da versão publicada
+## Integração publicada
 
-- Teste com 30 sessões fictícias: balanceamento 10/10/10, autorização, ocultação do gabarito, resposta concorrente, chat, moderação e relatório passaram.
-- Partida completa: erro intencional em estação, bloqueio do dado, retorno obrigatório e nova carta; coleção de cinco insígnias e chegada à base em 11 rodadas, 4 atalhos e 62 ações. Vitória confirmada.
-- Navegador: sorteio destacado, três percursos separados, legenda específica, dado persistente, zoom e personagem arrastado da base para a casa 3; servidor aceitou o destino correto e liberou o deck da estação.
-- Inventário renderizado abaixo do chat, com cinco fichas ilustradas da referência (cristal, gota, engrenagem, elos, estrela).
-- Consulta de registros: somente aviso do driver PostgreSQL sobre nomenclatura de sslmode; sem falha de aplicação encontrada. A validação estrita de certificados foi preservada.
+Teste com 40 sessões fictícias passou: oito arenas, fila exclusiva, bloqueio de ações desatualizadas, concorrência de respostas, ocultação do gabarito, chat por arena, moderação, banco do dono, importação de Matemática e relatório da turma.
 
-A pasta docs guarda o registro visual da publicação. As credenciais, sessões de QA, banco local e dependências não acompanham o ZIP.
+Partida completa publicada: erro intencional na estação, bloqueio do dado, retorno por atalho e nova carta; cinco insígnias e chegada à base em oito rodadas, um atalho, 47 ações. Vitória confirmada. Teste local equivalente: dez rodadas, dois atalhos, 57 ações.
+
+O painel do professor renderizou oito arenas; o editor renderizou as 86 questões e seus controles de gestão. A autorização e as operações desses controles foram verificadas pela API. Não houve entrada automatizada de chave de professor no navegador.
+
+Navegador na publicação: décimo jogador entrou na arena 2 com cinco membros; fila exibiu quinto lugar, quatro pessoas antes e dado indisponível. Ao avançar os quatro turnos de teste, a tela exibiu sua vez e liberou o dado.
+
+Registros de execução: nenhum erro de aplicação encontrado; somente aviso do driver PostgreSQL sobre nomenclatura sslmode. A validação estrita de certificado foi mantida.
+
+As credenciais, sessões fictícias, banco local, dependências e saída de build não acompanham os arquivos de entrega. O teste funcional não é medição de capacidade, latência ou custos de uma turma real.
