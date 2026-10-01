@@ -118,6 +118,7 @@ export default function Challenge({
             <button
               disabled={busy}
               key={i}
+              aria-pressed={selected[0] === i}
               className={selected[0] === i ? "selected" : ""}
               onClick={() => setSelected([i])}
             >
@@ -128,7 +129,7 @@ export default function Challenge({
         </div>
       )}
       <button
-        className="button primary full"
+        className="button primary full confirm-answer"
         disabled={!complete || busy}
         onClick={() => onAnswer(selected)}
       >

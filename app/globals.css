@@ -1590,3 +1590,71 @@ input[type="checkbox"] {
  .projection-scan .invite-qr {width:min(78vw,320px);}
  .projection-link {flex-direction:column;}
 }
+
+/* BETA 1.7.3: full game viewport, touch controls and individual soundtrack. */
+.app:fullscreen {width:100%;height:100%;overflow:auto;background:var(--bg);overscroll-behavior:contain;}
+.game-immersive {min-height:100dvh;background:var(--bg);}
+.game-immersive .topbar {display:none;}
+.game-immersive .game-layout {max-width:1600px;padding-top:18px;}
+.game-immersive footer {display:none;}
+.play-toolbar {position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:#0e1b30;border-bottom:1px solid #344861;}
+.play-toolbar .button,.music-options summary {min-height:44px;}
+.fullscreen-control {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.fullscreen-control small,.music-notice {font-size:12px;color:#bbcee6;}
+.game-music {display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;}
+.game-music audio {display:none;}
+.music-options {position:relative;}
+.music-options summary {display:grid;place-items:center;width:44px;cursor:pointer;list-style:none;border:1px solid #425979;border-radius:9px;background:#1a2b43;}
+.music-options summary::-webkit-details-marker {display:none;}
+.music-popover {position:absolute;right:0;top:calc(100% + 10px);width:min(290px,calc(100vw - 32px));padding:18px;display:grid;gap:14px;background:#182b43;border:1px solid #516984;border-radius:14px;box-shadow:0 12px 40px #0008;}
+.music-popover strong {display:flex;gap:8px;align-items:center;color:var(--mint);}
+.music-popover span {color:#becfe5;font-size:14px;}
+.music-popover label {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}
+.music-popover input {width:100%;min-height:44px;accent-color:var(--mint);}
+.music-notice {flex-basis:100%;text-align:right;}
+.mission-actions {scroll-margin-top:85px;min-width:0;}
+.challenge-card pre,.code-order code {max-width:100%;overflow-x:auto;}
+@media(max-width:760px) {
+ .play-toolbar {padding:8px 12px;gap:8px;align-items:flex-start;}
+ .play-toolbar .button {padding:10px;font-size:13px;gap:7px;}
+ .fullscreen-control {max-width:50%;}
+ .game-music {max-width:60%;}
+ .music-notice {max-width:220px;}
+ .game-layout,.game-immersive .game-layout {padding:14px 12px;gap:14px;}
+ .game-heading h1 {font-size:21px;overflow-wrap:anywhere;}
+ .main-play.tab-mission {display:flex;flex-direction:column;}
+ .main-play > .turn-queue {order:0;padding:12px;margin-bottom:14px;}
+ .mission-actions {order:1;margin-bottom:14px;scroll-margin-top:105px;}
+ .main-play > .board-panel {order:2;}
+ .main-play > .route-assignment {order:3;margin-top:14px;margin-bottom:0;}
+ .mission-actions .turn-card,.mission-actions .deck-panel {margin-top:0;}
+ .mission-actions .dice-result {padding:12px;margin-top:0;margin-bottom:12px;}
+ .mission-actions .challenge-card {margin-top:0;}
+ .mission-actions .button.primary {min-height:48px;}
+ .deck-panel {flex-direction:row;gap:14px;padding:16px;align-items:center;}
+ .card-deck {width:85px;height:115px;flex-shrink:0;}
+ .card-back {padding:9px;}
+ .card-back strong {font-size:11px;}
+ .card-back span {font-size:10px;}
+ .card-back > svg {width:22px;height:22px;}
+ .deck-panel h2 {font-size:19px;}
+ .deck-panel p {font-size:14px;}
+ .board > svg {height:clamp(280px,43dvh,520px);width:100%;min-height:0;aspect-ratio:auto;}
+ .map-tools {gap:10px;flex-wrap:wrap;}
+ .map-tools > div {flex-wrap:wrap;gap:5px;}
+ .map-tools button {min-width:44px;min-height:44px;padding:9px;font-size:13px;}
+ .answer-options button {min-height:52px;font-size:16px;overflow-wrap:anywhere;}
+ .match-list select {min-height:48px;font-size:16px;}
+ .code-order li {grid-template-columns:24px minmax(0,1fr) 44px 44px;gap:5px;}
+ .code-order li button {min-width:44px;min-height:44px;}
+ .code-order code {font-size:13px;}
+ .challenge-card .confirm-answer {position:sticky;bottom:max(8px,env(safe-area-inset-bottom));box-shadow:0 5px 20px #080f2088;margin-top:16px;}
+ .mobile-tabs button {min-height:44px;}
+ .main-play .turn-card {flex-direction:column;align-items:stretch;}
+}
+@media(max-width:370px) {
+ .play-toolbar {flex-wrap:wrap;}
+ .fullscreen-control,.game-music {max-width:100%;}
+ .game-music {margin-left:auto;}
+ .deck-panel {flex-direction:column;}
+}

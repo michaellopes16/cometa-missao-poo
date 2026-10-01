@@ -33,6 +33,16 @@ Cada turno tem de 30 a 300 segundos e seu relógio começa quando o jogador é a
 
 Banco inicial de POO: classes e objetos, encapsulamento, construtores, agregação/composição e herança/polimorfismo (opcional). As explicações aparecem após a resposta. O jogo não executa código Java enviado por alunos.
 
+## Tela cheia, celular e música · BETA 1.7.3
+
+Na sala, use **Tela cheia** para ampliar a interface inteira: mapa com zoom e arraste, fila, dado, deck, perguntas, chat e coleção. **Sair da tela cheia** ou Esc volta à visualização normal sem reiniciar a partida ou limpar a resposta selecionada. Quando o navegador não permitir tela cheia nativa, o botão ativa um modo imersivo, mantendo a barra do navegador.
+
+No celular, a fila e a ação atual aparecem antes do mapa: lançar o dado, confirmar a casa, puxar a carta ou responder. Ao mudar de etapa, a tela acompanha os controles quando a aba Missão está aberta. O mapa permite pinça, arraste e os botões Minha região/Mapa todo. Os controles de toque têm pelo menos 44 px; a confirmação da resposta continua acessível ao rolar a questão. O jogo também funciona em orientação vertical, sem exigir a rotação do aparelho.
+
+**Ativar música** começa uma playlist aleatória de três instrumentais originais: Órbita feliz, Corrida das estrelas e Festa do cometa. Cada ciclo toca as três músicas sem repetição consecutiva. **Silenciar música** afeta somente o próprio dispositivo. O botão de ajustes permite mudar o volume e avançar para a próxima faixa. A preferência de som/volume é salva no navegador; uma nova abertura pode exigir outro toque para iniciar, conforme a política de reprodução do navegador. A música pausa quando a página fica em segundo plano e termina ao sair da sala.
+
+Os MP3 são servidos pela própria aplicação e carregados somente depois de ativar o som. Não são músicas nem amostras do Kahoot. A composição e síntese originais são reproduzíveis com `python scripts/generate-soundtrack.py` (NumPy e FFmpeg); nenhum serviço de streaming é necessário.
+
 ## QR Code e projeção · BETA 1.7.2
 
 Na sala, o painel **Arenas da turma** mostra o QR Code, o código e o link do convite. O QR Code é gerado na própria aplicação, sem serviço externo, e abre `/?sala=CODIGO` com a sala já preenchida. O aluno informa seu nome e escolhe um explorador; a entrada continua validada pelo servidor e os grupos de cinco são criados automaticamente.

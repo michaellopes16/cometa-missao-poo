@@ -37,6 +37,8 @@ import {
 } from "@/lib/types";
 import ArenaDashboard from "./ArenaDashboard";
 import RoomInvite from "./RoomInvite";
+import GameFullscreen from "./GameFullscreen";
+import GameMusic from "./GameMusic";
 import { roomCode, roomInviteUrl, roomProjectionPath, shouldResumeRoom } from '@/lib/room-invite';
 import QuestionManager from "./QuestionManager";
 import TurnQueue from "./TurnQueue";
@@ -94,6 +96,15 @@ export default function Game() {
     [copied, setCopied] = useState(false),
     [tab, setTab] = useState<"mission" | "chat" | "crew">("mission");
   const [arenaId,setArenaId]=useState<number|undefined>(undefined),[hostTab,setHostTab]=useState<"arenas"|"board"|"questions">("arenas");
+  const appRoot = useRef<HTMLDivElement>(null);
+  const missionActions = useRef<HTMLDivElement>(null);
+  const [fullscreen, setFullscreen] = useState(false);
+  useEffect(() => {
+    if (tab === "mission" && game?.me && matchMedia("(max-width: 760px)").matches) {
+      const frame = requestAnimationFrame(() => missionActions.current?.scrollIntoView({ block: "start", behavior: "instant" }));
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [game?.me?.phase, game?.round, game?.challenge?.id, tab]);
   const stations=game?gameStations(game):STATIONS;
   const chatEnd = useRef<HTMLDivElement>(null);
   const offset = useRef(0),
@@ -281,7 +292,7 @@ export default function Game() {
       )
     : [];
   return (
-    <div className="app">
+    <div ref={appRoot} className={`app ${fullscreen ? "game-immersive" : ""}`}>
       <header className="topbar">
         <a className="brand" href="/" aria-label={t("Missão COMETA início")}>
           <Rocket />
@@ -317,6 +328,7 @@ export default function Game() {
           )}
         </div>
       </header>
+      {game && <nav className="play-toolbar" aria-label={t("Tela e música da partida")}><GameFullscreen target={appRoot} onChange={setFullscreen}/><GameMusic/></nav>}
       {error && (
         <div role="alert" className="alert">
           <span>{t(error)}</span>
@@ -675,6 +687,7 @@ export default function Game() {
                   </div>
                 </div>
 
+                <div ref={missionActions} className="mission-actions">
                 {game.me?.lastRoll !== undefined && (
                   <div className="dice-result" role="status" aria-live="polite">
                     <div className={`physical-die die-${game.me.lastRoll}`} aria-label={`Dado: ${game.me.lastRoll}`}>
@@ -793,6 +806,7 @@ export default function Game() {
                     )}
                   </section>
                 )}
+                </div>
               </>
             )}
           </section>
