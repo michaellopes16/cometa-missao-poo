@@ -4,7 +4,17 @@ Verificação em 30/09/2026. O painel de arenas do professor mostra o QR Code, c
 
 66 testes, typecheck e build de produção passaram. Os convites descartam parâmetros privados, usam o endereço atual (Vercel, localhost ou rede local) e aceitam somente códigos hexadecimais de oito caracteres. O convite para outra sala tem prioridade sobre uma sessão anterior. Novas instruções e avisos estão traduzidos nos quatro idiomas.
 
-O SVG real do componente foi rasterizado e decodificado com um leitor independente nos tamanhos 184 e 400 pixels; ambos retornaram exatamente `https://cometa-missao-poo.vercel.app/?sala=A1B2C3D4`, sem tokens. A publicação e o fluxo visual de entrada serão confirmados após o deploy.
+O SVG real do componente foi rasterizado e decodificado com um leitor independente nos tamanhos 184 e 400 pixels; ambos retornaram exatamente `https://cometa-missao-poo.vercel.app/?sala=A1B2C3D4`, sem tokens.
+
+## Publicação e entrada por convite confirmadas
+
+- GitHub: commit `7bb22dfe178148bb051d87787b765a8bff8ae9dd`; [CI 36793889880](https://github.com/michaellopes16/cometa-missao-poo/actions/runs/36793889880) concluída com sucesso.
+- Vercel: `dpl_6pjMzxuhb5sRzE7tBrkP1zXzNCUS`, `READY`, produção por Git, commit `7bb22dfe178148bb051d87787b765a8bff8ae9dd`; alias https://cometa-missao-poo.vercel.app/ confirmado.
+- A tela de projeção foi verificada no navegador nos quatro idiomas. Copiar código e copiar link exibiram confirmação. Nenhum erro da aplicação foi observado no console.
+- O QR da captura real da tela publicada foi decodificado com um leitor independente e retornou exatamente o convite da sala fictícia de QA.
+- No navegador, um aluno entrou em uma primeira sala. Ao abrir o convite de outra sala, recebeu o código correto preenchido e a mensagem de convite, mesmo com a sessão anterior salva. A nova entrada foi o sexto aluno, criando a arena 2 com o mesmo código de turma. O retorno da projeção preservou a sessão, a arena e o total de seis alunos; não iniciou partidas nem duplicou o aluno.
+
+![Tela de projeção publicada, usando uma sala fictícia de QA.](figures/beta-1.7.2-qr-projecao.jpg)
 
 ## Verificação anterior preservada
 
