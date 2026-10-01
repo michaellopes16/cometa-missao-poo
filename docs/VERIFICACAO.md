@@ -1,3 +1,23 @@
+# Verificação da BETA 1.7.3-beta.1 · Tela cheia e trilha
+
+Verificação em 30/09/2026. A interface da sala ganhou Tela cheia/Sair da tela cheia e fallback imersivo quando a API nativa não estiver disponível. O mesmo componente de jogo permanece montado, preservando turno, carta e seleção da resposta. No celular (até 760 px), fila e ação atual vêm antes do mapa, com controles de toque de pelo menos 44 px e confirmação de resposta acessível durante a rolagem. O mapa conserva zoom, pinça, arraste e confirmação de destino validado pelo servidor.
+
+Foram adicionados três MP3 instrumentais originais, sintetizados sem amostras externas: Órbita feliz (34 s), Corrida das estrelas (31 s) e Festa do cometa (32 s), em estéreo a 44,1 kHz e 96 kbps. A playlist embaralha cada ciclo, visita todas as faixas e não repete a música na virada do ciclo. Som inicia por toque, volume e ativação são individuais e persistidos, a página oculta pausa o áudio e a saída libera o elemento de mídia. As faixas só são solicitadas após ativar o som.
+
+70 testes, typecheck e build de produção passaram. Os novos testes cobrem ciclos aleatórios, limite e corrupção das preferências de volume, presença dos MP3 no projeto e controles traduzidos nos quatro idiomas. O FFprobe confirmou formato, duração, canais e taxa de amostragem dos três arquivos. A revisão React verificou referências estáveis, limpeza de listeners/áudio, proteção contra promessas antigas de reprodução e preservação da seleção da carta.
+
+## Publicação e fluxo no navegador
+
+- GitHub: commit `56bd97521cea85f59171dd256cd8099cb8e4f44a`; [CI 36800748692](https://github.com/michaellopes16/cometa-missao-poo/actions/runs/36800748692) concluída com sucesso.
+- Vercel: `dpl_CvBpc87tEM2H8DvT91JpgfeV6SXn`, `READY`, produção por Git com o mesmo commit; alias https://cometa-missao-poo.vercel.app/ confirmado.
+- Em uma sala fictícia de QA, o navegador entrou no modo imersivo, lançou o dado, confirmou a casa, puxou a carta, selecionou a alternativa e entrou/saiu do modo imersivo sem perder a seleção. A resposta foi aceita, a insígnia concedida e o movimento de bônus confirmado, encerrando o turno.
+- O elemento de áudio apresentou reprodução real e avanço de tempo; foram observadas faixas diferentes por término automático e pelo botão Próxima música. Silenciar pausou a reprodução. O controle de volume exibiu 23% após ajuste por teclado. Após recarregar, o volume continuou em 23% e a preferência de mute foi preservada, com áudio pausado e sem solicitação de faixa.
+- O navegador de teste utilizou o fallback imersivo. A tela cheia nativa e gestos em aparelhos físicos não foram verificados; o layout móvel foi revisado no código, sem anunciar teste em celular real.
+
+![Carta selecionada e controles da trilha no modo imersivo publicado; sala fictícia de QA.](figures/beta-1.7.3-tela-cheia.jpg)
+
+## Verificação anterior preservada
+
 # Verificação da BETA 1.7.2-beta.1 · QR Code e projeção
 
 Verificação em 30/09/2026. O painel de arenas do professor mostra o QR Code, código e link; o cabeçalho também oferece a tela de projeção `/convite?sala=CODIGO`. O QR Code é gerado localmente em SVG, com margem de quatro módulos e alto contraste. A projeção não consulta dados privados nem inicia partidas; o retorno recupera a sessão da mesma sala.
