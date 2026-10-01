@@ -33,15 +33,19 @@ Cada turno tem de 30 a 300 segundos e seu relógio começa quando o jogador é a
 
 Banco inicial de POO: classes e objetos, encapsulamento, construtores, agregação/composição e herança/polimorfismo (opcional). As explicações aparecem após a resposta. O jogo não executa código Java enviado por alunos.
 
-## Tela cheia, celular e música · BETA 1.7.3
+## Mapa em tela cheia e música · BETA 1.7.4
 
-Na sala, use **Tela cheia** para ampliar a interface inteira: mapa com zoom e arraste, fila, dado, deck, perguntas, chat e coleção. **Sair da tela cheia** ou Esc volta à visualização normal sem reiniciar a partida ou limpar a resposta selecionada. Quando o navegador não permitir tela cheia nativa, o botão ativa um modo imersivo, mantendo a barra do navegador.
+Use **Ampliar mapa**, no cabeçalho do próprio mapa. Apenas a cena do tabuleiro ocupa a tela: mapa com zoom, personagem e casas. Cabeçalho da aplicação, chat, classificação e painel do professor ficam fora desse modo. Uma faixa sobre a cena mostra o turno, a arena, o relógio, a rota e o número de insígnias.
 
-No celular, a fila e a ação atual aparecem antes do mapa: lançar o dado, confirmar a casa, puxar a carta ou responder. Ao mudar de etapa, a tela acompanha os controles quando a aba Missão está aberta. O mapa permite pinça, arraste e os botões Minha região/Mapa todo. Os controles de toque têm pelo menos 44 px; a confirmação da resposta continua acessível ao rolar a questão. O jogo também funciona em orientação vertical, sem exigir a rotação do aparelho.
+As mecânicas continuam no mapa: lançar o dado, confirmar/arrastar o personagem, puxar a carta, responder e ver o resultado. O painel da jogada fica sobre a cena e pode ser recolhido com **Recolher controles**; **Abrir controles** o recupera. Uma nova etapa da jogada reabre o painel automaticamente. Cartas longas e minijogos rolam dentro desse painel. A resposta selecionada, a carta, o turno e a câmera não são recriados ao recolher controles ou alternar o modo ampliado.
 
-**Ativar música** começa uma playlist aleatória de três instrumentais originais: Órbita feliz, Corrida das estrelas e Festa do cometa. Cada ciclo toca as três músicas sem repetição consecutiva. **Silenciar música** afeta somente o próprio dispositivo. O botão de ajustes permite mudar o volume e avançar para a próxima faixa. A preferência de som/volume é salva no navegador; uma nova abertura pode exigir outro toque para iniciar, conforme a política de reprodução do navegador. A música pausa quando a página fica em segundo plano e termina ao sair da sala.
+**Sair do mapa ampliado** ou Esc retorna ao tabuleiro normal. Quando o navegador não permitir tela cheia nativa, o mapa ocupa toda a área útil da janela em um modo imersivo. No celular, a câmera adapta a proporção sem deformar o cenário. Os botões **Minha região** e **Mapa todo**, pinça e arraste continuam disponíveis; Mapa todo mostra todas as rotas e estações. Os controles de toque têm pelo menos 44 px.
 
-Os MP3 são servidos pela própria aplicação e carregados somente depois de ativar o som. Não são músicas nem amostras do Kahoot. A composição e síntese originais são reproduzíveis com `python scripts/generate-soundtrack.py` (NumPy e FFmpeg); nenhum serviço de streaming é necessário.
+No mapa, **Ativar música** começa uma playlist aleatória de três instrumentais originais: Órbita feliz, Corrida das estrelas e Festa do cometa. Cada ciclo toca as três músicas sem repetição consecutiva. **Silenciar música** afeta somente o próprio dispositivo. O botão de ajustes permite mudar o volume e avançar para a próxima faixa. A preferência de som/volume é salva no navegador; uma nova abertura pode exigir outro toque para iniciar, conforme a política de reprodução do navegador. A música pausa quando a página fica em segundo plano e termina ao sair da cena ou da sala.
+
+Os MP3 são servidos pela própria aplicação e carregados somente depois de ativar o som. A composição e síntese originais são reproduzíveis com `python scripts/generate-soundtrack.py` (NumPy e FFmpeg); nenhum serviço de streaming é necessário.
+
+A branch **main** já está conectada ao projeto Vercel existente: cada novo commit dispara automaticamente o build e a publicação de produção. Uma entrega por GitHub atualiza as duas plataformas; não é necessário enviar a mesma alteração novamente à Vercel.
 
 ## QR Code e projeção · BETA 1.7.2
 

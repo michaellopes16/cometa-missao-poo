@@ -7,9 +7,10 @@ import { gameStations } from "@/lib/curriculum";
 import { stationAt, JUNCTIONS, ROUTE_PROFILES, spaceEffect } from "@/lib/stations";
 import { COLORS, HEIGHT, WIDTH, BASE, STATION_POINTS, STATION_SPACES, PATH_STRINGS, SPACES, location, travelPoint, kind, Point } from "@/lib/board";
 import Pawn from "./Pawn";
+import { mapCameraSize, mapCameraOrigin } from "@/lib/map-camera";
 import { SpaceIcon, TopicIcon } from "./BoardSymbols";
 export { location } from "@/lib/board";
-export default function Board({game,busy,onPlace}:{game:GameView;busy:boolean;onPlace:(position:number,route:number)=>void}) {
+export default function Board({game,busy,onPlace,expanded=false}:{game:GameView;busy:boolean;onPlace:(position:number,route:number)=>void;expanded?:boolean}) {
  const { t, locale } = useI18n();
 
   const STATIONS=gameStations(game);
@@ -42,23 +43,34 @@ export default function Board({game,busy,onPlace}:{game:GameView;busy:boolean;on
     el?.addEventListener("wheel",wheel,{passive:false});
     return ()=>el?.removeEventListener("wheel",wheel);
   },[]);
+  const [aspect,setAspect]=useState(WIDTH/HEIGHT),[overview,setOverview]=useState(false);
+  useEffect(()=>{
+    const el=surface.current;if(!el)return;
+    const observer=new ResizeObserver(([entry])=>{const {width,height}=entry.contentRect;if(width>0&&height>0)setAspect(width/height);});
+    observer.observe(el);return()=>observer.disconnect();
+  },[]);
   const [drag,setDrag]=useState<Point|null>(null), [notice,setNotice]=useState("");
   const pointers=useRef(new Map<number,Point>());
   const gesture=useRef<{mode:"pan"|"piece";point:Point}|null>(null), pinch=useRef<number|null>(null);
   const pending=game.me?.pendingMove, canMove=!!pending&&game.phase==="playing"&&!busy;
-  const viewWidth=WIDTH/zoom,viewHeight=HEIGHT/zoom;
-  const x=Math.max(0,Math.min(WIDTH-viewWidth,center.x-viewWidth/2)),y=Math.max(0,Math.min(HEIGHT-viewHeight,center.y-viewHeight/2));
+  const {width:viewWidth,height:viewHeight}=mapCameraSize(aspect,zoom,expanded,overview);
+  const {x,y}=mapCameraOrigin(center,viewWidth,viewHeight);
   const toPoint=(clientX:number,clientY:number)=>{
     const matrix=svg.current?.getScreenCTM();
     return matrix?new DOMPoint(clientX,clientY).matrixTransform(matrix.inverse()):{x:0,y:0};
   };
   function focus() {
     const p=game.me,from=p?location(p.route,p.position):BASE,to=pending?location(pending.route,pending.position):from;
+    let frame=mapCameraSize(aspect,1,expanded,false);
+    const fit=!!pending&&(frame.width<Math.abs(from.x-to.x)+650||frame.height<Math.abs(from.y-to.y)+500);
+    if(fit)frame=mapCameraSize(aspect,1,expanded,true);
+    setOverview(fit);
     setCenter({x:(from.x+to.x)/2,y:(from.y+to.y)/2});
-    setZoom(pending?Math.max(1.5,Math.min(3,WIDTH/(Math.abs(from.x-to.x)+650),HEIGHT/(Math.abs(from.y-to.y)+500))):3);
+    setZoom(pending?Math.max(1,Math.min(3,frame.width/(Math.abs(from.x-to.x)+650),frame.height/(Math.abs(from.y-to.y)+500))):3);
   }
+  useEffect(()=>{if(expanded)focus();},[expanded,aspect,pending?.position,pending?.route]);
   useEffect(()=>{if(zoom>1&&game.me)setCenter(location(game.me.route,game.me.position));},[game.me?.route,game.me?.position]);
-  useEffect(()=>{setDrag(null);setNotice("");gesture.current=null;},[game.round,game.me?.phase,game.me?.position,pending?.position,pending?.route]);
+  useEffect(()=>{setDrag(null);setNotice("");gesture.current=null;},[game.round,game.me?.phase,game.me?.position,pending?.position,pending?.route,expanded]);
   const activeRoute=game.me?.route;
   function renderSpace(point:Point,position:number,route:number,shared=false) {
     const k=kind(position,route),station=gameStations(game).find(s=>s.houses.includes(position)),target=!!pending&&pending.position===position&&pending.route===route;
@@ -78,7 +90,7 @@ export default function Board({game,busy,onPlace}:{game:GameView;busy:boolean;on
     <div className="map-tools"><span><Move size={16}/> {t("Arraste o mapa · amplie para explorar")}</span><div>
       <button aria-label={t("Diminuir zoom")} disabled={zoom<=1} onClick={()=>setZoom(z=>Math.max(1,z-.5))}><ZoomOut size={18}/></button><output aria-label={t("Zoom do mapa")}>{Math.round(zoom*100)}%</output>
       <button aria-label={t("Aumentar zoom")} disabled={zoom>=4} onClick={()=>setZoom(z=>Math.min(4,z+.5))}><ZoomIn size={18}/></button>
-      <button onClick={focus}><LocateFixed size={16}/> {t("Minha região")}</button><button onClick={()=>{setZoom(1);setCenter({x:WIDTH/2,y:HEIGHT/2});}}><MapIcon size={16}/> {t("Mapa todo")}</button>
+      <button onClick={focus}><LocateFixed size={16}/> {t("Minha região")}</button><button onClick={()=>{setOverview(true);setZoom(1);setCenter({x:WIDTH/2,y:HEIGHT/2});}}><MapIcon size={16}/> {t("Mapa todo")}</button>
     </div></div>
     <div className="board" ref={surface}>
       <svg ref={svg} viewBox={`${x} ${y} ${viewWidth} ${viewHeight}`} aria-label={t("Mapa com três rotas independentes de 30 casas, conectadas nos entroncamentos, e cinco estações obrigatórias. Cada estação tem três casas com seu símbolo. Arraste seu personagem até a casa iluminada.")}

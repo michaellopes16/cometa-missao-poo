@@ -1592,13 +1592,6 @@ input[type="checkbox"] {
 }
 
 /* BETA 1.7.3: full game viewport, touch controls and individual soundtrack. */
-.app:fullscreen {width:100%;height:100%;overflow:auto;background:var(--bg);overscroll-behavior:contain;}
-.game-immersive {min-height:100dvh;background:var(--bg);}
-.game-immersive .topbar {display:none;}
-.game-immersive .game-layout {max-width:1600px;padding-top:18px;}
-.game-immersive footer {display:none;}
-.play-toolbar {position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:#0e1b30;border-bottom:1px solid #344861;}
-.play-toolbar .button,.music-options summary {min-height:44px;}
 .fullscreen-control {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
 .fullscreen-control small,.music-notice {font-size:12px;color:#bbcee6;}
 .game-music {display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;}
@@ -1620,7 +1613,7 @@ input[type="checkbox"] {
  .fullscreen-control {max-width:50%;}
  .game-music {max-width:60%;}
  .music-notice {max-width:220px;}
- .game-layout,.game-immersive .game-layout {padding:14px 12px;gap:14px;}
+ .game-layout {padding:14px 12px;gap:14px;}
  .game-heading h1 {font-size:21px;overflow-wrap:anywhere;}
  .main-play.tab-mission {display:flex;flex-direction:column;}
  .main-play > .turn-queue {order:0;padding:12px;margin-bottom:14px;}
@@ -1657,4 +1650,82 @@ input[type="checkbox"] {
  .fullscreen-control,.game-music {max-width:100%;}
  .game-music {margin-left:auto;}
  .deck-panel {flex-direction:column;}
+}
+
+/* BETA 1.7.4: fullscreen belongs only to the playable map scene. */
+.map-stage {min-width:0;}
+.map-stage .board-title {flex-wrap:wrap;gap:12px;}
+.map-stage .map-display-controls {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-basis:100%;}
+.map-display-controls .button,.map-display-controls summary {min-height:44px;}
+.map-stage-active,.map-stage:fullscreen {position:fixed;inset:0;width:100%;height:100dvh;z-index:1000;overflow:hidden;background:#091329;isolation:isolate;overscroll-behavior:none;}
+.map-stage-active .board-panel,.map-stage-active .scene-board,.map-stage-active .board {position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;background:#091329;}
+.map-stage-active .board > svg {width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;}
+.map-stage-active .board-title {position:absolute;top:max(12px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));padding:0;border:0;z-index:15;background:transparent;}
+.map-stage-active .board-title > span,.map-stage-active .route-key,.map-stage-active .legend {display:none;}
+.map-stage-active .map-display-controls {flex-basis:100%;width:100%;align-items:flex-start;}
+.map-stage-active .map-display-controls .button,.map-stage-active .music-options summary {background:#10213bef;border:1px solid #7185a4;box-shadow:0 4px 20px #0005;min-height:44px;}
+.map-stage-active .fullscreen-control small {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.map-stage-active .game-music .music-label {display:none;}
+.map-stage-active .game-music > .button {min-width:44px;padding:10px;}
+.map-stage-active .game-music {max-width:270px;}
+.map-hud {position:absolute;z-index:12;left:16px;top:76px;display:flex;flex-wrap:wrap;gap:4px 12px;max-width:calc(100% - 230px);padding:10px 14px;border:1px solid #6e859c;border-radius:12px;background:#0a1d34e8;pointer-events:none;box-shadow:0 4px 18px #0003;}
+.map-hud strong {color:#a0ffe7;font-size:15px;}
+.map-hud span {font-size:13px;color:#e4efff;}
+.map-hud span:last-child {flex-basis:100%;}
+.map-actions-toggle {position:absolute;right:16px;top:76px;z-index:18;min-height:44px;background:#10213bef;border:1px solid #7185a4;box-shadow:0 4px 20px #0005;}
+.map-stage-active .map-tools {position:absolute;left:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:14;background:#10213bed;border:1px solid #7185a4;border-radius:12px;max-width:calc(100% - 490px);padding:10px;}
+.map-stage-active .map-tools > span {display:none;}
+.map-stage-active .map-tools button {min-height:44px;min-width:44px;}
+.map-stage-active .mission-actions {position:absolute;right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 32px));max-height:calc(100% - 142px);z-index:16;margin:0;padding:12px;overflow:auto;overscroll-behavior:contain;border:1px solid #7990ad;border-radius:16px;background:#0d1e35ee;box-shadow:0 12px 45px #0007;scrollbar-width:thin;scroll-margin:0;}
+.map-stage-active .mission-actions .dice-result {margin:0 0 12px;padding:10px;gap:12px;}
+.map-stage-active .physical-die {width:50px;height:50px;padding:8px;gap:4px;border-radius:10px;}
+.map-stage-active .dice-result strong {font-size:21px;}
+.map-stage-active .dice-result p {font-size:13px;}
+.map-stage-active .mission-actions .turn-card,.map-stage-active .mission-actions .deck-panel,.map-stage-active .mission-actions .challenge-card,.map-stage-active .mission-actions .station-challenge-note {margin:0;padding:16px;}
+.map-stage-active .mission-actions .turn-card {flex-direction:column;align-items:stretch;gap:12px;}
+.map-stage-active .mission-actions h2 {font-size:22px;}
+.map-stage-active .mission-actions .button.primary {min-height:48px;}
+.map-stage-active .deck-panel {gap:18px;}
+.map-stage-active .card-deck {width:90px;height:130px;margin:6px;}
+.map-stage-active .card-back {padding:9px;gap:7px;}
+.map-stage-active .card-back strong {font-size:12px;}
+.map-stage-active .card-back span {font-size:10px;}
+.map-stage-active .card-back > svg {width:23px;height:23px;}
+.map-stage-active .deck-panel p {font-size:14px;}
+.map-stage-active .station-challenge-note {font-size:14px;margin-bottom:12px!important;}
+.map-stage-active .answer-result {margin:0 0 14px;padding:16px;}
+.map-stage-active .answer-result .answer-movement {font-size:19px;}
+.map-stage-active .challenge-card .confirm-answer {position:sticky;bottom:0;box-shadow:0 5px 20px #080f2088;}
+.map-stage-active.map-controls-collapsed .mission-actions {display:none;}
+.map-stage-active.map-controls-collapsed .map-tools {max-width:calc(100% - 32px);}
+.map-stage-active .map-notice {position:absolute;left:16px;bottom:90px;z-index:18;max-width:calc(100% - 490px);border:1px solid #ec9fab;border-radius:10px;}
+.map-connection-notice {position:absolute;top:140px;left:16px;z-index:20;max-width:calc(100% - 32px);background:#452833ee;border:1px solid #f5a9b4;border-radius:10px;padding:12px;}
+.map-connection-notice button {margin-left:12px;background:transparent;border:0;min-width:44px;min-height:44px;}
+@media(max-width:760px) {
+ .main-play > .map-stage {order:1;}
+ .map-stage:not(.map-stage-active) {display:flex;flex-direction:column;}
+ .map-stage:not(.map-stage-active) > .board-panel {order:2;}
+ .map-display-controls .fullscreen-control {max-width:none;}
+ .map-display-controls .button {padding:9px 10px;font-size:13px;}
+ .map-display-controls .game-music .music-label {display:none;}
+ .map-display-controls .game-music {max-width:50%;}
+ .map-stage-active .board-title {left:12px;right:12px;gap:0;}
+ .map-stage-active .map-hud {left:12px;top:70px;max-width:calc(100% - 155px);padding:9px;gap:3px;}
+ .map-stage-active .map-hud strong {font-size:13px;}
+ .map-stage-active .map-hud span {font-size:11px;flex-basis:100%;}
+ .map-stage-active .map-actions-toggle {top:70px;right:12px;padding:10px;font-size:12px;}
+ .map-stage-active .map-tools {left:12px;right:12px;top:162px;bottom:auto;max-width:none;padding:6px;}
+ .map-stage-active .map-tools > div {gap:4px;}
+ .map-stage-active .map-tools button {padding:7px;font-size:12px;}
+ .map-stage-active .mission-actions {left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-height:min(56dvh,calc(100dvh - 225px));padding:10px;}
+ .map-stage-active .mission-actions:has(.movement-card) {top:222px;bottom:auto;max-height:30dvh;}
+ .map-stage-active .mission-actions .turn-card {padding:12px;}
+ .map-stage-active .movement-card p {font-size:13px;}
+ .map-stage-active .mission-actions h2 {font-size:20px;}
+ .map-stage-active .map-notice {left:12px;right:12px;top:220px;bottom:auto;max-width:none;}
+ .map-stage-active .map-connection-notice {top:122px;left:12px;}
+}
+@media(max-height:550px) and (min-width:761px) {
+ .map-stage-active .mission-actions {max-height:calc(100% - 140px);width:360px;}
+ .map-stage-active .map-tools {max-width:calc(100% - 410px);}
 }

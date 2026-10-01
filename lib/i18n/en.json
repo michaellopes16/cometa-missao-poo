@@ -557,7 +557,7 @@
   "Você mudou para {route} na mesma casa.": "You switched to {route} on the same space.",
   "A passagem está bloqueada. Na sua próxima vez, use “Voltar por atalho” na coleção e acerte a carta para conquistar {badge}.": "The passage is blocked. On your next turn, use “Return by shortcut” in your collection and answer correctly to earn {badge}.",
   "Casa {n} · {route}": "Space {n} · {route}",
-  "Agora joga {name}": "{name} is playing now",
+  "Agora joga {name}": "Now playing: {name}",
   "Sua posição na fila: {n}. Jogadores antes de você: {before}.": "Your queue position: {n}. Players before you: {before}.",
   "Vez de {name}": "{name}’s turn",
   "Encerrada": "Ended",
@@ -673,5 +673,11 @@
   "Não foi possível tocar a música. Tente novamente.": "Unable to play music. Try again.",
   "Órbita feliz": "Happy orbit",
   "Corrida das estrelas": "Star race",
-  "Festa do cometa": "Comet party"
+  "Festa do cometa": "Comet party",
+  "Ampliar mapa": "Expand map",
+  "Sair do mapa ampliado": "Exit expanded map",
+  "Mapa e controles da missão": "Mission map and controls",
+  "Recolher controles": "Hide controls",
+  "Abrir controles": "Show controls",
+  "Fila: {n}": "Queue: {n}"
 }

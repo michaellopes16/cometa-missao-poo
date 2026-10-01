@@ -673,5 +673,11 @@
   "Não foi possível tocar a música. Tente novamente.": "Impossibile riprodurre la musica. Riprova.",
   "Órbita feliz": "Orbita felice",
   "Corrida das estrelas": "Corsa delle stelle",
-  "Festa do cometa": "Festa della cometa"
+  "Festa do cometa": "Festa della cometa",
+  "Ampliar mapa": "Espandi mappa",
+  "Sair do mapa ampliado": "Esci dalla mappa espansa",
+  "Mapa e controles da missão": "Mappa e comandi della missione",
+  "Recolher controles": "Nascondi comandi",
+  "Abrir controles": "Mostra comandi",
+  "Fila: {n}": "Coda: {n}"
 }

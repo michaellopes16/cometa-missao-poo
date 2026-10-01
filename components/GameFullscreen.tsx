@@ -45,7 +45,7 @@ export default function GameFullscreen({ target, onChange }: {
   return <div className="fullscreen-control">
     <button className="button ghost" onClick={toggle} aria-pressed={active}>
       {active ? <Minimize size={19}/> : <Maximize size={19}/>}
-      {t(active ? 'Sair da tela cheia' : 'Tela cheia')}
+      {t(active ? 'Sair do mapa ampliado' : 'Ampliar mapa')}
     </button>
     {immersive && <small role="status">{t('Modo imersivo: seu navegador mantém a barra de navegação.')}</small>}
   </div>;

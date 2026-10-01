@@ -96,15 +96,32 @@ export default function Game() {
     [copied, setCopied] = useState(false),
     [tab, setTab] = useState<"mission" | "chat" | "crew">("mission");
   const [arenaId,setArenaId]=useState<number|undefined>(undefined),[hostTab,setHostTab]=useState<"arenas"|"board"|"questions">("arenas");
-  const appRoot = useRef<HTMLDivElement>(null);
+  const mapRoot = useRef<HTMLDivElement>(null);
   const missionActions = useRef<HTMLDivElement>(null);
   const [fullscreen, setFullscreen] = useState(false);
+  const [controlsOpen, setControlsOpen] = useState(true);
   useEffect(() => {
-    if (tab === "mission" && game?.me && matchMedia("(max-width: 760px)").matches) {
+    if (!fullscreen) return;
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const background:HTMLElement[]=[];
+    let node:HTMLElement|null=mapRoot.current;
+    while(node&&node!==document.body) {
+      const parent:HTMLElement|null=node.parentElement;
+      for(const sibling of Array.from(parent?.children??[])) {
+        if(sibling!==node&&sibling instanceof HTMLElement&&!sibling.inert) { sibling.inert=true; background.push(sibling); }
+      }
+      node=parent;
+    }
+    return () => { document.body.style.overflow = before; background.forEach(el=>{el.inert=false;}); };
+  }, [fullscreen]);
+  useEffect(() => { setControlsOpen(true); }, [game?.me?.phase, game?.challenge?.id, game?.feedback?.challengeId, game?.phase]);
+  useEffect(() => {
+    if (!fullscreen && tab === "mission" && game?.me && matchMedia("(max-width: 760px)").matches) {
       const frame = requestAnimationFrame(() => missionActions.current?.scrollIntoView({ block: "start", behavior: "instant" }));
       return () => cancelAnimationFrame(frame);
     }
-  }, [game?.me?.phase, game?.round, game?.challenge?.id, tab]);
+  }, [game?.me?.phase, game?.round, game?.challenge?.id, tab, fullscreen]);
   const stations=game?gameStations(game):STATIONS;
   const chatEnd = useRef<HTMLDivElement>(null);
   const offset = useRef(0),
@@ -292,7 +309,7 @@ export default function Game() {
       )
     : [];
   return (
-    <div ref={appRoot} className={`app ${fullscreen ? "game-immersive" : ""}`}>
+    <div className="app">
       <header className="topbar">
         <a className="brand" href="/" aria-label={t("Missão COMETA início")}>
           <Rocket />
@@ -328,7 +345,6 @@ export default function Game() {
           )}
         </div>
       </header>
-      {game && <nav className="play-toolbar" aria-label={t("Tela e música da partida")}><GameFullscreen target={appRoot} onChange={setFullscreen}/><GameMusic/></nav>}
       {error && (
         <div role="alert" className="alert">
           <span>{t(error)}</span>
@@ -668,15 +684,17 @@ export default function Game() {
                   <div className="route-token"><Dices size={24}/></div><div><span>{t("SUA ROTA INICIAL FOI SORTEADA")}</span><h2>{t(ROUTES[game.me.initialRoute??game.me.route])}</h2><p>{t("O sorteio equilibra a turma entre três rotas. Todas visitam as cinco estações. Impulsos, meteoros e cartas variam por rota; errar no entroncamento muda seu caminho.")}</p>{game.me.route!==(game.me.initialRoute??game.me.route)&&<small>{t("Agora você está em ")}{t(ROUTES[game.me.route])}.</small>}</div>
                   <a className="collection-counter" href="#sua-colecao"><ShieldCheck size={22}/><strong>{game.me.badges.length}/{game.settings.topics.length}</strong><span>{t("insígnias")}</span></a>
                 </section>}
+                <div ref={mapRoot} className={`map-stage ${fullscreen ? 'map-stage-active' : ''} ${!controlsOpen ? 'map-controls-collapsed' : ''}`} role={fullscreen ? 'dialog' : undefined} aria-modal={fullscreen || undefined} aria-label={t('Mapa e controles da missão')}>
                 <div className="board-panel">
                   <div className="board-title">
                     <span>
                       <Flag size={17} /> {t("MAPA DA EXPEDIÇÃO ")}</span>
-                    <span>
+                    <span className="map-route-label">
                       {game.me ? t(ROUTES[game.me.route]) : t("3 rotas · 30 casas em cada")}
                     </span>
+                    <div className="map-display-controls"><GameFullscreen target={mapRoot} onChange={setFullscreen}/><GameMusic/></div>
                   </div>
-                  <Board game={game} busy={busy || !connected} onPlace={(position, route) => action("place", { position, route })} />
+                  <Board expanded={fullscreen} game={game} busy={busy || !connected} onPlace={(position, route) => action("place", { position, route })} />
                   <div className="legend">
                     <span><SpaceIcon kind="card" size={17}/>{t("Carta de treino")}</span>
                     <span><SpaceIcon kind="mini" size={17}/>{t("Minijogo")}</span>
@@ -687,7 +705,16 @@ export default function Game() {
                   </div>
                 </div>
 
-                <div ref={missionActions} className="mission-actions">
+                {fullscreen && <>
+                  <div className="map-hud" role="status">
+                    <strong>{game.phase==='finished'?t('Arena encerrada'):game.phase==='review'?t('Rodada concluída'):game.turn.playerId===game.me?.id?t('É sua vez de jogar!'):t('Agora joga {name}',{name:game.players.find(p=>p.id===game.turn.playerId)?.name??t('a tripulação')})}</strong>
+                    <span>{t('Arena ')}{game.arenaId} · {t('Rodada ')}{game.round} · {Math.floor(time/60)}:{String(time%60).padStart(2,'0')}</span>
+                    {game.me && <span>{t(ROUTES[game.me.route])} · {game.me.badges.length}/{game.settings.topics.length} {t('insígnias')}{game.turn.playerId!==game.me.id&&game.phase==='playing'?` · ${t('Fila: {n}',{n:(game.turn.order.indexOf(game.me.id)-game.turn.position+game.turn.order.length)%game.turn.order.length+1})}`:''}</span>}
+                  </div>
+                  <button className="button ghost map-actions-toggle" aria-expanded={controlsOpen} aria-controls="map-turn-actions" onClick={()=>setControlsOpen(open=>!open)}>{t(controlsOpen?'Recolher controles':'Abrir controles')}</button>
+                  {(!connected||error)&&<div className="map-connection-notice" role="alert">{error?t(error):t('Reconectando... Suas ações confirmadas estão salvas. ')}{error&&<button onClick={()=>setError('')} aria-label={t('Fechar aviso')}>×</button>}</div>}
+                </>}
+                <div ref={missionActions} id="map-turn-actions" className="mission-actions" tabIndex={-1}>
                 {game.me?.lastRoll !== undefined && (
                   <div className="dice-result" role="status" aria-live="polite">
                     <div className={`physical-die die-${game.me.lastRoll}`} aria-label={`Dado: ${game.me.lastRoll}`}>
@@ -806,6 +833,7 @@ export default function Game() {
                     )}
                   </section>
                 )}
+                </div>
                 </div>
               </>
             )}

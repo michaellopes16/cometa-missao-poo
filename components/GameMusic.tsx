@@ -73,9 +73,9 @@ export default function GameMusic() {
   return <div className="game-music">
     <audio ref={audio} preload="none" onEnded={() => void play(true)}
       onError={() => { setPlaying(false); setNotice('Não foi possível tocar a música. Tente novamente.'); }}/>
-    <button className="button ghost" onClick={toggle} aria-pressed={playing}>
+    <button className="button ghost" onClick={toggle} aria-pressed={playing} aria-label={t(playing ? "Silenciar música" : "Ativar música")}>
       {playing ? <Volume2 size={19}/> : <VolumeX size={19}/>}
-      {t(playing ? 'Silenciar música' : 'Ativar música')}
+      <span className="music-label">{t(playing ? 'Silenciar música' : 'Ativar música')}</span>
     </button>
     <details className="music-options">
       <summary aria-label={t('Ajustar música')} title={t('Ajustar música')}><SlidersHorizontal size={19}/></summary>

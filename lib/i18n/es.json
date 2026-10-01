@@ -673,5 +673,11 @@
   "Não foi possível tocar a música. Tente novamente.": "No se pudo reproducir la música. Inténtalo de nuevo.",
   "Órbita feliz": "Órbita feliz",
   "Corrida das estrelas": "Carrera de estrellas",
-  "Festa do cometa": "Fiesta del cometa"
+  "Festa do cometa": "Fiesta del cometa",
+  "Ampliar mapa": "Ampliar mapa",
+  "Sair do mapa ampliado": "Salir del mapa ampliado",
+  "Mapa e controles da missão": "Mapa y controles de la misión",
+  "Recolher controles": "Ocultar controles",
+  "Abrir controles": "Mostrar controles",
+  "Fila: {n}": "Turno: {n}"
 }
