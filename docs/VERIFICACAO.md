@@ -1,3 +1,23 @@
+# Verificação da BETA 1.7.4-beta.1 · Mapa imersivo
+
+Verificação em 30/09/2026. A ampliação agora pertence somente à cena do mapa; o botão está no cabeçalho do próprio tabuleiro. O alvo de tela cheia contém o SVG, zoom/pan, controles da jogada e música. O restante da aplicação permanece fora desse alvo. Em navegadores sem a API nativa, a cena ocupa a área útil da janela; o fundo fica inerte e sua rolagem é restaurada ao sair.
+
+O painel sobre a cena contém dado, confirmação do movimento, deck, questões/minijogos e feedback. Recolher controles libera o cenário; abrir recupera o mesmo componente, e uma nova etapa reabre automaticamente o painel. A seleção da resposta e o áudio não são recriados ao alternar a ampliação. A câmera usa a proporção real da cena e possui modos para preencher a tela ou mostrar todas as rotas, sem deformar o mapa.
+
+74 testes, typecheck e build passaram. Os quatro novos testes verificam câmera em proporções de celular vertical/horizontal, desktop e quadrada; visão de todas as estações/base; limites de zoom/origem; e localização dos controles e da fila. Layout e gestos de dispositivos móveis físicos não foram testados.
+
+## Publicação automática e jogabilidade confirmadas
+
+- GitHub: commit `2b80a0bc9b26dfbbf65bf14ff86e76010b564cd4`; [CI 36803046915](https://github.com/michaellopes16/cometa-missao-poo/actions/runs/36803046915) concluída com sucesso.
+- Vercel: `dpl_3yGfqjNBNDSq4jZM7NcLEq9byn4c`, `READY`, produção por Git com esse commit e alias https://cometa-missao-poo.vercel.app/. O commit em main foi suficiente para disparar e publicar a atualização; não houve upload manual adicional.
+- Navegador: tanto a cena quanto o SVG mediram exatamente 1363 × 936 px, cobrindo toda a janela. Cabeçalho, chat e classificação ficaram fora do modo ampliado. O navegador utilizado ativou o fallback imersivo.
+- Em sala fictícia de QA, o aluno lançou o dado na cena, recolheu o painel e arrastou o avatar da base para a casa 4 iluminada. O servidor aceitou o destino e o deck reapareceu automaticamente. A carta foi puxada e respondida dentro do painel sobre o mapa, concedendo a insígnia e um avanço de duas casas, confirmado pelo botão. O turno terminou normalmente.
+- A seleção C/4 permaneceu após recolher/abrir controles e sair/entrar na ampliação. A música seguiu tocando nessas transições. Mapa todo exibiu todas as rotas e estações; Esc restaurou a interface e removeu o bloqueio do fundo. A sala de QA foi encerrada após a verificação.
+
+![Mapa ocupando a janela, com avatar, dado e deck sobre a cena publicada. Sala fictícia de QA.](figures/beta-1.7.4-mapa-ampliado.jpg)
+
+## Verificação anterior preservada
+
 # Verificação da BETA 1.7.3-beta.1 · Tela cheia e trilha
 
 Verificação em 30/09/2026. A interface da sala ganhou Tela cheia/Sair da tela cheia e fallback imersivo quando a API nativa não estiver disponível. O mesmo componente de jogo permanece montado, preservando turno, carta e seleção da resposta. No celular (até 760 px), fila e ação atual vêm antes do mapa, com controles de toque de pelo menos 44 px e confirmação de resposta acessível durante a rolagem. O mapa conserva zoom, pinça, arraste e confirmação de destino validado pelo servidor.

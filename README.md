@@ -35,6 +35,8 @@ Banco inicial de POO: classes e objetos, encapsulamento, construtores, agregaç�
 
 ## Mapa em tela cheia e música · BETA 1.7.4
 
+![Mapa ampliado com personagem, dado e deck de cartas sobre a cena.](docs/figures/beta-1.7.4-mapa-ampliado.jpg)
+
 Use **Ampliar mapa**, no cabeçalho do próprio mapa. Apenas a cena do tabuleiro ocupa a tela: mapa com zoom, personagem e casas. Cabeçalho da aplicação, chat, classificação e painel do professor ficam fora desse modo. Uma faixa sobre a cena mostra o turno, a arena, o relógio, a rota e o número de insígnias.
 
 As mecânicas continuam no mapa: lançar o dado, confirmar/arrastar o personagem, puxar a carta, responder e ver o resultado. O painel da jogada fica sobre a cena e pode ser recolhido com **Recolher controles**; **Abrir controles** o recupera. Uma nova etapa da jogada reabre o painel automaticamente. Cartas longas e minijogos rolam dentro desse painel. A resposta selecionada, a carta, o turno e a câmera não são recriados ao recolher controles ou alternar o modo ampliado.
@@ -174,7 +176,7 @@ Os caminhos adicionais são Corredor Nebulosa, Circuito Solar e Trilha Cometa. A
 
 Endereço de produção: **https://cometa-missao-poo.vercel.app**. Projeto Vercel: `cometa-missao-poo`, equipe `mlb-9659s-projects`. PostgreSQL Neon gratuito em São Paulo; `DATABASE_URL` e `TEACHER_KEY` configuradas em Production e Preview. A chave é a mesma fornecida no arquivo local e não faz parte deste ZIP.
 
-Em 30/09/2026, o repositório `michaellopes16/cometa-missao-poo` foi conectado ao projeto existente. A branch `main` publica em produção. A BETA 1.7.3, com tela cheia, controles móveis e trilha instrumental original, foi publicada a partir do commit `56bd97521cea85f59171dd256cd8099cb8e4f44a`. Mantém o QR Code e as 111 questões iniciais em quatro idiomas. Execute os testes e revise as alterações antes de enviá-las para `main`.
+Em 30/09/2026, o repositório `michaellopes16/cometa-missao-poo` foi conectado ao projeto existente. A branch `main` publica em produção. A BETA 1.7.4, com ampliação exclusiva do mapa, mecânicas sobre a cena e trilha instrumental original, foi publicada a partir do commit `2b80a0bc9b26dfbbf65bf14ff86e76010b564cd4`. Mantém o QR Code e as 111 questões iniciais em quatro idiomas. Execute os testes e revise as alterações antes de enviá-las para `main`.
 
 Para associar uma nova cópia ao projeto existente e atualizar o mesmo endereço:
 
