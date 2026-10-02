@@ -1,3 +1,16 @@
+# Verificação da BETA 1.7.5-beta.1 · Timeout e questões
+
+Verificação em 02/10/2026 (UTC), após os primeiros feedbacks de uso. Fluxo verificado: participante conectado → consulta ao prazo do servidor → transação da sala → próximo jogador da mesma arena → interface atualizada.
+
+- 84 testes automatizados aprovados, incluindo consulta exclusiva do próximo jogador, persistência da passagem de turno após uma requisição tardia (409), lançamento, arraste, deck, pergunta e revisão entre rodadas.
+- Timeout após acerto conclui o movimento sem reavaliar a resposta. Timeout sem resposta não concede insígnia. As oito arenas avançam independentemente; uma segunda consulta não passa dois turnos.
+- 111 questões iniciais válidas nos quatro idiomas; todas as questões de escolha única têm quatro opções distintas e um gabarito. 62 questões revisadas. Ordenação e associação conservam sua estrutura.
+- Migração de modelos não editados preserva questões personalizadas, traduções do professor, desativação, exclusão, progresso e cartas atribuídas. A revisão da disciplina avança uma única vez.
+- TypeScript e build de produção aprovados.
+- Integração HTTP local aprovada: 40 alunos em oito arenas, concorrência, moderação, permissões do banco, cadastro/login/recuperação, persistência e reutilização de disciplinas e tradução das cartas.
+
+## Histórico de verificações anteriores
+
 # Verificação da BETA 1.7.4-beta.1 · Mapa imersivo
 
 Verificação em 30/09/2026. A ampliação agora pertence somente à cena do mapa; o botão está no cabeçalho do próprio tabuleiro. O alvo de tela cheia contém o SVG, zoom/pan, controles da jogada e música. O restante da aplicação permanece fora desse alvo. Em navegadores sem a API nativa, a cena ocupa a área útil da janela; o fundo fica inerte e sua rolagem é restaurada ao sair.

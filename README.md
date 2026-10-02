@@ -2,6 +2,14 @@
 
 Jogo educativo de tabuleiro e cartas para diferentes disciplinas, com temática espacial e personagens COMETA. Inclui bancos iniciais de POO e Programação Web e permite preparar outros conteúdos. Inclui um código de turma, até oito arenas independentes, fila de turnos, chat moderado e painel do professor. O banco pode ser adaptado a outras disciplinas.
 
+## BETA 1.7.5 · Turnos automáticos e questões revisadas
+
+Ao terminar o tempo, a vez passa automaticamente na própria arena, mesmo que o jogador feche a página. As consultas dos participantes conectados verificam o prazo no servidor e se antecipam ao vencimento do relógio; a retomada de uma aba também sincroniza a fila. Uma jogada tardia recebe o estado atualizado e não desfaz a passagem de turno. Dado, movimento, deck e pergunta respeitam o mesmo prazo de 30 a 300 segundos por turno.
+
+As questões de escolha única dos bancos iniciais de POO e Web agora têm **quatro alternativas**. Foram revisados 62 enunciados ou conjuntos de itens, com contexto nos trechos de Java, instruções de ordenação explícitas e traduções em português, inglês, espanhol e italiano. Ordenação e associação mantêm a quantidade de itens necessária ao exercício.
+
+O editor e a API exigem quatro alternativas ao salvar questões de escolha única. Modelos antigos não editados são atualizados em salas e disciplinas salvas; questões e traduções personalizadas, desativações e exclusões são preservadas. O editor sinaliza questões personalizadas antigas com outra quantidade de alternativas para revisão pelo professor. Cartas já atribuídas e o progresso dos alunos permanecem intactos.
+
 ## Como a aplicação funciona
 
 As figuras descrevem a implementação da BETA 1.6, com o fluxo de uso e a arquitetura tecnológica.

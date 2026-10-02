@@ -2,6 +2,7 @@
 import { useI18n } from './LanguageProvider';
 import LanguageSelector from './LanguageSelector';
 import { LANGUAGE_TAGS } from '@/lib/i18n';
+import { nextTurnPollDelay } from '@/lib/turn-clock';
 import { useEffect, useRef, useState } from "react";
 import {
   Rocket,
@@ -126,8 +127,11 @@ export default function Game() {
   const chatEnd = useRef<HTMLDivElement>(null);
   const offset = useRef(0),
     sequence = useRef(0);
+  const serverDeadline = useRef(0);
   function accept(g: GameView) {
     offset.current = g.serverTime - Date.now();
+    serverDeadline.current = g.deadline;
+    setClock(g.serverTime);
     setGame(g);
     setConnected(true);
   }
@@ -153,12 +157,18 @@ export default function Game() {
     if (!session) return;
     let cancelled = false,
       timer: ReturnType<typeof setTimeout>;
+    let inFlight = false;
+    const controller = new AbortController();
     async function poll() {
+      if (cancelled || inFlight) return;
+      clearTimeout(timer);
+      inFlight = true;
       const seq = ++sequence.current;
       try {
         const r = await fetch(`/api/game?code=${session!.code}${arenaId?`&arena=${arenaId}`:""}${hostTab==="questions"?"&bank=1":""}`, {
           headers: { "Accept-Language":locale,...(session!.token?{ Authorization: `Bearer ${session!.token}` }:{}) },
           cache: "no-store",
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
         });
         const data = await r.json();
         if (cancelled || seq !== sequence.current) return;
@@ -173,13 +183,20 @@ export default function Game() {
       } catch {
         if (!cancelled) setConnected(false);
       } finally {
-        if (!cancelled) timer = setTimeout(poll, document.hidden ? 8000 : 2000);
+        inFlight = false;
+        if (!cancelled) timer = setTimeout(poll, nextTurnPollDelay(serverDeadline.current, Date.now() + offset.current, document.hidden));
       }
     }
+    function resume() { if (!document.hidden) void poll(); }
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("focus", resume);
     poll();
     return () => {
       cancelled = true;
       clearTimeout(timer);
+      controller.abort();
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("focus", resume);
     };
   }, [session,arenaId,hostTab,locale]);
   useEffect(() => {
@@ -206,6 +223,7 @@ export default function Game() {
         }),
       });
       const result = await r.json();
+      if (result.view && r.status === 409) accept(result.view);
       if (!r.ok) throw Error(result.error || t("Não foi possível concluir."));
       if (result.token) {
         const s = { token: result.token, code: result.code };

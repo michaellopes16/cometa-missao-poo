@@ -2993,5 +2993,475 @@
     "target on the form",
     "target en el formulario",
     "target nel modulo"
+  ],
+  "Considere as instruções em sequência, com acelerar() definido em Nave. Qual linha precisa de parênteses para chamar o método?": [
+    "Read the statements in sequence, with acelerar() defined in Nave. Which line needs parentheses to call the method?",
+    "Lee las instrucciones en orden, con acelerar() definido en Nave. ¿Qué línea necesita paréntesis para llamar al método?",
+    "Leggi le istruzioni in sequenza, con acelerar() definito in Nave. Quale riga richiede le parentesi per chiamare il metodo?"
+  ],
+  "Leia as instruções em sequência. Qual chamada lança NullPointerException porque nave não referencia um objeto?": [
+    "Read the statements in sequence. Which call throws NullPointerException because nave does not reference an object?",
+    "Lee las instrucciones en orden. ¿Qué llamada lanza NullPointerException porque nave no referencia un objeto?",
+    "Leggi le istruzioni in sequenza. Quale chiamata genera NullPointerException perché nave non fa riferimento a un oggetto?"
+  ],
+  "System.out.println(nave == null);": [
+    "System.out.println(nave == null);",
+    "System.out.println(nave == null);",
+    "System.out.println(nave == null);"
+  ],
+  "Após criar a, queremos criar uma segunda nave independente. Qual instrução apenas copia a referência e precisa ser substituída?": [
+    "After creating a, we want a second, independent spacecraft. Which statement only copies the reference and must be replaced?",
+    "Después de crear a, queremos una segunda nave independiente. ¿Qué instrucción solo copia la referencia y debe sustituirse?",
+    "Dopo aver creato a, vogliamo una seconda nave indipendente. Quale istruzione copia soltanto il riferimento e deve essere sostituita?"
+  ],
+  "System.out.println(a.energia);": [
+    "System.out.println(a.energia);",
+    "System.out.println(a.energia);",
+    "System.out.println(a.energia);"
+  ],
+  "O atributo energia deve aceitar somente valores maiores ou iguais a zero. Qual linha usa a condição invertida e aceita valores negativos?": [
+    "The energia field must only accept values greater than or equal to zero. Which line reverses the condition and accepts negative values?",
+    "El atributo energia solo debe aceptar valores mayores o iguales a cero. ¿Qué línea invierte la condición y acepta valores negativos?",
+    "L’attributo energia deve accettare solo valori maggiori o uguali a zero. Quale riga inverte la condizione e accetta valori negativi?"
+  ],
+  "    private int energia;": [
+    "    private int energia;",
+    "    private int energia;",
+    "    private int energia;"
+  ],
+  "Queremos que o saldo só seja alterado por métodos que validam as operações. Qual declaração permite que outras classes alterem o saldo diretamente?": [
+    "We want the balance to change only through methods that validate operations. Which declaration lets other classes change it directly?",
+    "Queremos que el saldo solo cambie mediante métodos que validan las operaciones. ¿Qué declaración permite modificarlo directamente desde otras clases?",
+    "Vogliamo modificare il saldo solo tramite metodi che convalidano le operazioni. Quale dichiarazione permette ad altre classi di modificarlo direttamente?"
+  ],
+  "    public double getSaldo() { return saldo; }": [
+    "    public double getSaldo() { return saldo; }",
+    "    public double getSaldo() { return saldo; }",
+    "    public double getSaldo() { return saldo; }"
+  ],
+  "Leia o método na ordem apresentada. Qual linha deve ficar depois da validação para não deixar energia negativa quando ocorrer uma exceção?": [
+    "Read the method in the displayed order. Which line must move after validation to avoid leaving energia negative when an exception occurs?",
+    "Lee el método en el orden mostrado. ¿Qué línea debe ir después de la validación para evitar que energia quede negativa si se lanza una excepción?",
+    "Leggi il metodo nell’ordine mostrato. Quale riga deve essere spostata dopo la convalida per evitare che energia rimanga negativa in caso di eccezione?"
+  ],
+  "Na classe Nave, queremos declarar um construtor sem argumentos. Qual declaração tem um tipo de retorno e, por isso, declara um método comum?": [
+    "In class Nave, we want a no-argument constructor. Which declaration has a return type and therefore declares an ordinary method?",
+    "En la clase Nave queremos un constructor sin argumentos. ¿Qué declaración tiene un tipo de retorno y, por tanto, declara un método normal?",
+    "Nella classe Nave vogliamo un costruttore senza argomenti. Quale dichiarazione ha un tipo restituito e quindi definisce un metodo ordinario?"
+  ],
+  "Nave(int energia) já está declarado na classe. Qual das outras declarações repete essa assinatura e impede a compilação?": [
+    "Nave(int energia) is already declared in the class. Which of the other declarations repeats its signature and prevents compilation?",
+    "Nave(int energia) ya está declarado en la clase. ¿Qué otra declaración repite su firma e impide la compilación?",
+    "Nave(int energia) è già dichiarato nella classe. Quale delle altre dichiarazioni ne ripete la firma e impedisce la compilazione?"
+  ],
+  "Nave() { }": [
+    "Nave() { }",
+    "Nave() { }",
+    "Nave() { }"
+  ],
+  "A classe Nave tem um atributo nome e o construtor recebe um parâmetro também chamado nome. Qual linha deixa o atributo sem receber o valor do parâmetro?": [
+    "Class Nave has a nome field, and its constructor receives a parameter also named nome. Which line fails to assign the parameter value to the field?",
+    "La clase Nave tiene un atributo nome y su constructor recibe un parámetro con el mismo nombre. ¿Qué línea no asigna el valor del parámetro al atributo?",
+    "La classe Nave ha un attributo nome e il costruttore riceve un parametro con lo stesso nome. Quale riga non assegna il valore del parametro all’attributo?"
+  ],
+  "Equipe tem o atributo membro. O construtor deve guardar o Astronauta recebido em a, sem criar outro. Qual linha contraria esse objetivo?": [
+    "Equipe has a membro field. Its constructor must store the Astronauta received as a, without creating another one. Which line contradicts this goal?",
+    "Equipe tiene el atributo membro. Su constructor debe guardar el Astronauta recibido en a, sin crear otro. ¿Qué línea contradice este objetivo?",
+    "Equipe ha l’attributo membro. Il costruttore deve memorizzare l’Astronauta ricevuto in a, senza crearne un altro. Quale riga contraddice questo obiettivo?"
+  ],
+  "No domínio, Nave possui um Motor, mas não é um tipo de Motor. Qual declaração estabelece uma herança inadequada para esse modelo?": [
+    "In this domain, Nave has a Motor but is not a type of Motor. Which declaration establishes inappropriate inheritance for this model?",
+    "En este dominio, Nave tiene un Motor, pero no es un tipo de Motor. ¿Qué declaración establece una herencia inadecuada para este modelo?",
+    "In questo dominio, Nave possiede un Motor, ma non è un tipo di Motor. Quale dichiarazione stabilisce un’ereditarietà inappropriata per questo modello?"
+  ],
+  "Ao distinguir agregação de composição no modelo de domínio, qual afirmação está incorreta?": [
+    "When distinguishing aggregation from composition in the domain model, which statement is incorrect?",
+    "Al distinguir agregación de composición en el modelo de dominio, ¿qué afirmación es incorrecta?",
+    "Distinguendo aggregazione e composizione nel modello di dominio, quale affermazione è errata?"
+  ],
+  "Nave é uma classe, não uma interface. Qual linha usa a palavra-chave errada para declarar sua subclasse NaveRapida?": [
+    "Nave is a class, not an interface. Which line uses the wrong keyword to declare its subclass NaveRapida?",
+    "Nave es una clase, no una interfaz. ¿Qué línea usa la palabra clave incorrecta para declarar su subclase NaveRapida?",
+    "Nave è una classe, non un’interfaccia. Quale riga usa la parola chiave errata per dichiarare la sottoclasse NaveRapida?"
+  ],
+  "    private int velocidade;": [
+    "    private int velocidade;",
+    "    private int velocidade;",
+    "    private int velocidade;"
+  ],
+  "Nave declara public void mover(). Qual declaração em NaveRapida cria uma sobrecarga em vez de sobrescrever esse método?": [
+    "Nave declares public void mover(). Which declaration in NaveRapida creates an overload instead of overriding that method?",
+    "Nave declara public void mover(). ¿Qué declaración en NaveRapida crea una sobrecarga en lugar de sobrescribir ese método?",
+    "Nave dichiara public void mover(). Quale dichiarazione in NaveRapida crea un sovraccarico invece di ridefinire quel metodo?"
+  ],
+  "Nave declara public void mover(). Qual declaração em NaveRapida tenta sobrescrever esse método reduzindo sua visibilidade, o que não é permitido?": [
+    "Nave declares public void mover(). Which declaration in NaveRapida attempts to override it while reducing its visibility, which is not allowed?",
+    "Nave declara public void mover(). ¿Qué declaración en NaveRapida intenta sobrescribirlo reduciendo su visibilidad, algo no permitido?",
+    "Nave dichiara public void mover(). Quale dichiarazione in NaveRapida tenta di ridefinirlo riducendone la visibilità, operazione non consentita?"
+  ],
+  "A composição considera a propriedade e o ciclo de vida das partes no domínio.": [
+    "Composition considers ownership and the life cycle of parts in the domain.",
+    "La composición considera la propiedad y el ciclo de vida de las partes en el dominio.",
+    "La composizione considera la proprietà e il ciclo di vita delle parti nel dominio."
+  ],
+  "Considere energia um atributo de instância acessível. Após executar o código abaixo, qual valor será lido em a.energia?": [
+    "Assume energia is an accessible instance field. After the code below runs, what value is read from a.energia?",
+    "Supón que energia es un atributo de instancia accesible. Tras ejecutar el código, ¿qué valor se lee en a.energia?",
+    "Supponi che energia sia un attributo di istanza accessibile. Dopo l’esecuzione del codice, quale valore si legge in a.energia?"
+  ],
+  "Em Java, o que significa uma variável de referência ter o valor null?": [
+    "In Java, what does it mean for a reference variable to have the value null?",
+    "En Java, ¿qué significa que una variable de referencia tenga el valor null?",
+    "In Java, cosa significa che una variabile di riferimento ha valore null?"
+  ],
+  "Ordene as instruções nesta sequência: crie a nave, copie sua referência para b, atribua energia e imprima o valor usando b.": [
+    "Order the statements in this sequence: create the spacecraft, copy its reference to b, assign energia, and print the value using b.",
+    "Ordena las instrucciones en esta secuencia: crear la nave, copiar su referencia en b, asignar energia e imprimir el valor usando b.",
+    "Ordina le istruzioni in questa sequenza: crea la nave, copia il riferimento in b, assegna energia e stampa il valore usando b."
+  ],
+  "Qual é a função habitual de um método getter na interface de um objeto?": [
+    "What is the usual role of a getter method in an object’s interface?",
+    "¿Cuál es la función habitual de un método getter en la interfaz de un objeto?",
+    "Qual è il ruolo abituale di un metodo getter nell’interfaccia di un oggetto?"
+  ],
+  "Em Java, qual declaração representa um construtor sem argumentos da classe Astronauta?": [
+    "In Java, which declaration represents a no-argument constructor of class Astronauta?",
+    "En Java, ¿qué declaración representa un constructor sin argumentos de la clase Astronauta?",
+    "In Java, quale dichiarazione rappresenta un costruttore senza argomenti della classe Astronauta?"
+  ],
+  "Dentro de um método de instância, a classe tem um atributo nome. O que a expressão this.nome acessa?": [
+    "Inside an instance method, the class has a nome field. What does the expression this.nome access?",
+    "Dentro de un método de instancia, la clase tiene un atributo nome. ¿A qué accede la expresión this.nome?",
+    "All’interno di un metodo di istanza, la classe ha un attributo nome. A cosa accede l’espressione this.nome?"
+  ],
+  "Dentro de um construtor Java, qual expressão chama outro construtor da mesma classe?": [
+    "Inside a Java constructor, which expression calls another constructor of the same class?",
+    "Dentro de un constructor Java, ¿qué expresión llama a otro constructor de la misma clase?",
+    "All’interno di un costruttore Java, quale espressione richiama un altro costruttore della stessa classe?"
+  ],
+  "A classe Nave declara um construtor Nave(int energia). Em new Nave(20), qual valor é recebido pelo parâmetro energia?": [
+    "Class Nave declares a constructor Nave(int energia). In new Nave(20), which value does the energia parameter receive?",
+    "La clase Nave declara un constructor Nave(int energia). En new Nave(20), ¿qué valor recibe el parámetro energia?",
+    "La classe Nave dichiara un costruttore Nave(int energia). In new Nave(20), quale valore riceve il parametro energia?"
+  ],
+  "A classe Nave já declara o atributo nome. Organize as três linhas para definir o construtor que recebe nome e o atribui ao objeto.": [
+    "Class Nave already declares a nome field. Order the three lines to define the constructor that receives nome and assigns it to the object.",
+    "La clase Nave ya declara el atributo nome. Ordena las tres líneas para definir el constructor que recibe nome y lo asigna al objeto.",
+    "La classe Nave dichiara già l’attributo nome. Ordina le tre righe per definire il costruttore che riceve nome e lo assegna all’oggetto."
+  ],
+  "A classe Nave já declara o atributo energia. Ordene o construtor: abra o corpo, rejeite energia negativa, atribua o valor e feche o corpo.": [
+    "Class Nave already declares an energia field. Order the constructor: open the body, reject negative energia, assign the value, and close the body.",
+    "La clase Nave ya declara el atributo energia. Ordena el constructor: abrir el cuerpo, rechazar energia negativa, asignar el valor y cerrar el cuerpo.",
+    "La classe Nave dichiara già l’attributo energia. Ordina il costruttore: apri il corpo, rifiuta energia negativa, assegna il valore e chiudi il corpo."
+  ],
+  "Organize a classe Nave: primeiro abra a classe, depois declare o atributo, escreva o construtor e feche a classe.": [
+    "Arrange class Nave: first open the class, then declare the field, write the constructor, and close the class.",
+    "Organiza la clase Nave: primero abre la clase, declara el atributo, escribe el constructor y cierra la clase.",
+    "Organizza la classe Nave: prima apri la classe, poi dichiara l’attributo, scrivi il costruttore e chiudi la classe."
+  ],
+  "Associe cada expressão Java à sua função: criar uma instância, referenciar o objeto atual ou declarar um construtor.": [
+    "Match each Java expression to its role: create an instance, reference the current object, or declare a constructor.",
+    "Asocia cada expresión Java con su función: crear una instancia, referenciar el objeto actual o declarar un constructor.",
+    "Associa ogni espressione Java alla sua funzione: creare un’istanza, riferirsi all’oggetto corrente o dichiarare un costruttore."
+  ],
+  "Organize a classe Equipe: abra a classe, declare membro, escreva o construtor que recebe um astronauta existente e feche a classe.": [
+    "Arrange class Equipe: open the class, declare membro, write the constructor that receives an existing astronaut, and close the class.",
+    "Organiza la clase Equipe: abre la clase, declara membro, escribe el constructor que recibe un astronauta existente y cierra la clase.",
+    "Organizza la classe Equipe: apri la classe, dichiara membro, scrivi il costruttore che riceve un astronauta esistente e chiudi la classe."
+  ],
+  "Organize a classe Nave: abra a classe, declare o atributo Motor, escreva o construtor que recebe motor e feche a classe.": [
+    "Arrange class Nave: open the class, declare the Motor field, write the constructor that receives motor, and close the class.",
+    "Organiza la clase Nave: abre la clase, declara el atributo Motor, escribe el constructor que recibe motor y cierra la clase.",
+    "Organizza la classe Nave: apri la classe, dichiara l’attributo Motor, scrivi il costruttore che riceve motor e chiudi la classe."
+  ],
+  "Em um diagrama UML, qual relação todo-parte é representada por um losango vazio junto à classe que representa o todo?": [
+    "In a UML diagram, which whole–part relationship is represented by a hollow diamond next to the class representing the whole?",
+    "En un diagrama UML, ¿qué relación todo-parte se representa con un rombo vacío junto a la clase que representa el todo?",
+    "In un diagramma UML, quale relazione tutto-parte è rappresentata da un rombo vuoto accanto alla classe che rappresenta il tutto?"
+  ],
+  "NaveRapida estende Nave e sobrescreve o método de instância mover(). Na chamada abaixo, qual implementação será executada?": [
+    "NaveRapida extends Nave and overrides the instance method mover(). Which implementation runs for the call below?",
+    "NaveRapida extiende Nave y sobrescribe el método de instancia mover(). ¿Qué implementación se ejecuta en la llamada siguiente?",
+    "NaveRapida estende Nave e ridefinisce il metodo di istanza mover(). Quale implementazione viene eseguita nella chiamata seguente?"
+  ],
+  "Em Java, qual alternativa descreve a sobrescrita de um método de instância herdado?": [
+    "In Java, which option describes overriding an inherited instance method?",
+    "En Java, ¿qué alternativa describe la sobrescritura de un método de instancia heredado?",
+    "In Java, quale alternativa descrive la ridefinizione di un metodo di istanza ereditato?"
+  ],
+  "Dentro de uma subclasse Java, qual expressão chama a implementação acessível de mover() definida na superclasse?": [
+    "Inside a Java subclass, which expression calls the accessible implementation of mover() defined in its superclass?",
+    "Dentro de una subclase Java, ¿qué expresión llama a la implementación accesible de mover() definida en la superclase?",
+    "All’interno di una sottoclasse Java, quale espressione richiama l’implementazione accessibile di mover() definita nella superclasse?"
+  ],
+  "Em uma mesma classe Java, mover() e mover(int velocidade) têm o mesmo nome e parâmetros diferentes. Qual mecanismo é esse?": [
+    "In the same Java class, mover() and mover(int velocidade) have the same name and different parameters. What mechanism is this?",
+    "En una misma clase Java, mover() y mover(int velocidade) tienen el mismo nombre y distintos parámetros. ¿Qué mecanismo es este?",
+    "Nella stessa classe Java, mover() e mover(int velocidade) hanno lo stesso nome e parametri diversi. Di quale meccanismo si tratta?"
+  ],
+  "Nave declara public void mover(). Ordene a subclasse: abra NaveRapida, coloque @Override antes do método, declare mover() e feche a classe.": [
+    "Nave declares public void mover(). Order the subclass: open NaveRapida, place @Override before the method, declare mover(), and close the class.",
+    "Nave declara public void mover(). Ordena la subclase: abre NaveRapida, coloca @Override antes del método, declara mover() y cierra la clase.",
+    "Nave dichiara public void mover(). Ordina la sottoclasse: apri NaveRapida, inserisci @Override prima del metodo, dichiara mover() e chiudi la classe."
+  ],
+  "Nave declara public void mover(). Ordene NaveSegura: abra a subclasse, coloque @Override, declare o método que chama super.mover() e feche a classe.": [
+    "Nave declares public void mover(). Order NaveSegura: open the subclass, place @Override, declare the method that calls super.mover(), and close the class.",
+    "Nave declara public void mover(). Ordena NaveSegura: abre la subclase, coloca @Override, declara el método que llama a super.mover() y cierra la clase.",
+    "Nave dichiara public void mover(). Ordina NaveSegura: apri la sottoclasse, inserisci @Override, dichiara il metodo che richiama super.mover() e chiudi la classe."
+  ],
+  "Curso agrupa alunos que continuam existindo fora dele": [
+    "A course groups students who continue to exist independently of it",
+    "Un curso agrupa alumnos que siguen existiendo fuera de él",
+    "Un corso raggruppa studenti che continuano a esistere indipendentemente da esso"
+  ],
+  "Em HTML, qual elemento identifica semanticamente uma região com os links principais de navegação?": [
+    "In HTML, which element semantically identifies a region containing the main navigation links?",
+    "En HTML, ¿qué elemento identifica semánticamente una región con los enlaces principales de navegación?",
+    "In HTML, quale elemento identifica semanticamente una regione con i collegamenti principali di navigazione?"
+  ],
+  "Em HTML, como associar explicitamente um label a um campo de formulário para que o rótulo identifique esse controle?": [
+    "In HTML, how do you explicitly associate a label with a form field so that the label identifies that control?",
+    "En HTML, ¿cómo se asocia explícitamente un label con un campo de formulario para identificar ese control?",
+    "In HTML, come si associa esplicitamente un label a un campo di modulo affinché l’etichetta identifichi quel controllo?"
+  ],
+  "Dar ao label a mesma classe CSS do campo": [
+    "Give the label the same CSS class as the field",
+    "Asignar al label la misma clase CSS que al campo",
+    "Assegnare al label la stessa classe CSS del campo"
+  ],
+  "Dentro de um formulário HTML, qual elemento envia o formulário com comportamento nativo de botão?": [
+    "Inside an HTML form, which element submits the form with native button behavior?",
+    "Dentro de un formulario HTML, ¿qué elemento envía el formulario con el comportamiento nativo de un botón?",
+    "All’interno di un modulo HTML, quale elemento invia il modulo con il comportamento nativo di un pulsante?"
+  ],
+  "<button type=\"button\">": [
+    "<button type=\"button\">",
+    "<button type=\"button\">",
+    "<button type=\"button\">"
+  ],
+  "No elemento img de uma imagem informativa, qual atributo deve descrever a informação transmitida pela imagem?": [
+    "On the img element for an informative image, which attribute should describe the information conveyed by the image?",
+    "En el elemento img de una imagen informativa, ¿qué atributo debe describir la información que transmite la imagen?",
+    "Nell’elemento img di un’immagine informativa, quale attributo deve descrivere l’informazione trasmessa dall’immagine?"
+  ],
+  "src": [
+    "src",
+    "src",
+    "src"
+  ],
+  "Em HTML, qual elemento identifica o conteúdo central e específico da página, separado da navegação e do rodapé?": [
+    "In HTML, which element identifies the page’s central, specific content, separate from navigation and the footer?",
+    "En HTML, ¿qué elemento identifica el contenido central y específico de la página, separado de la navegación y del pie?",
+    "In HTML, quale elemento identifica il contenuto centrale e specifico della pagina, separato dalla navigazione e dal piè di pagina?"
+  ],
+  "Em CSS, qual contexto de layout é criado ao aplicar display: flex a um elemento?": [
+    "In CSS, what layout context is created by applying display: flex to an element?",
+    "En CSS, ¿qué contexto de diseño se crea al aplicar display: flex a un elemento?",
+    "In CSS, quale contesto di layout viene creato applicando display: flex a un elemento?"
+  ],
+  "Um contexto de layout em grade (grid)": [
+    "A grid layout context",
+    "Un contexto de diseño en cuadrícula (grid)",
+    "Un contesto di layout a griglia (grid)"
+  ],
+  "Em CSS, qual propriedade controla a distância entre o conteúdo de uma caixa e sua borda?": [
+    "In CSS, which property controls the distance between a box’s content and its border?",
+    "En CSS, ¿qué propiedad controla la distancia entre el contenido de una caja y su borde?",
+    "In CSS, quale proprietà controlla la distanza tra il contenuto di un riquadro e il suo bordo?"
+  ],
+  "border-width": [
+    "border-width",
+    "border-width",
+    "border-width"
+  ],
+  "Em CSS, qual seletor de classe seleciona elementos que possuem a classe card?": [
+    "In CSS, which class selector selects elements that have the class card?",
+    "En CSS, ¿qué selector de clase selecciona elementos que tienen la clase card?",
+    "In CSS, quale selettore di classe seleziona gli elementi che hanno la classe card?"
+  ],
+  "card": [
+    "card",
+    "card",
+    "card"
+  ],
+  "Em CSS, para que serve uma media query como @media (max-width: 600px)?": [
+    "In CSS, what is a media query such as @media (max-width: 600px) used for?",
+    "En CSS, ¿para qué sirve una media query como @media (max-width: 600px)?",
+    "In CSS, a cosa serve una media query come @media (max-width: 600px)?"
+  ],
+  "Alterar automaticamente o conteúdo textual do HTML": [
+    "Automatically change the HTML text content",
+    "Cambiar automáticamente el contenido textual del HTML",
+    "Modificare automaticamente il contenuto testuale dell’HTML"
+  ],
+  "Uma caixa CSS tem width: 200px, padding e bordas. Qual regra inclui padding e bordas nos 200px declarados?": [
+    "A CSS box has width: 200px, padding, and borders. Which rule includes padding and borders within the declared 200px?",
+    "Una caja CSS tiene width: 200px, padding y bordes. ¿Qué regla incluye el padding y los bordes dentro de los 200px declarados?",
+    "Un riquadro CSS ha width: 200px, padding e bordi. Quale regola include padding e bordi nei 200px dichiarati?"
+  ],
+  "box-sizing: content-box": [
+    "box-sizing: content-box",
+    "box-sizing: content-box",
+    "box-sizing: content-box"
+  ],
+  "Em JavaScript no navegador, qual método registra uma função para ser chamada quando um elemento recebe um evento?": [
+    "In browser JavaScript, which method registers a function to be called when an element receives an event?",
+    "En JavaScript del navegador, ¿qué método registra una función para llamarla cuando un elemento recibe un evento?",
+    "In JavaScript nel browser, quale metodo registra una funzione da richiamare quando un elemento riceve un evento?"
+  ],
+  "removeEventListener": [
+    "removeEventListener",
+    "removeEventListener",
+    "removeEventListener"
+  ],
+  "Em JavaScript, qual método interpreta uma string com JSON válido e retorna o valor correspondente?": [
+    "In JavaScript, which method parses a string containing valid JSON and returns the corresponding value?",
+    "En JavaScript, ¿qué método interpreta una cadena con JSON válido y devuelve el valor correspondiente?",
+    "In JavaScript, quale metodo interpreta una stringa con JSON valido e restituisce il valore corrispondente?"
+  ],
+  "String.trim": [
+    "String.trim",
+    "String.trim",
+    "String.trim"
+  ],
+  "Dentro de uma função async, o que acontece ao executar await sobre uma promessa ainda pendente?": [
+    "Inside an async function, what happens when await is applied to a promise that is still pending?",
+    "Dentro de una función async, ¿qué ocurre al ejecutar await sobre una promesa todavía pendiente?",
+    "All’interno di una funzione async, cosa accade eseguendo await su una promessa ancora in sospeso?"
+  ],
+  "Bloqueia toda a thread do navegador até a promessa terminar": [
+    "Blocks the entire browser thread until the promise settles",
+    "Bloquea todo el hilo del navegador hasta que la promesa termina",
+    "Blocca l’intero thread del browser finché la promessa non si conclude"
+  ],
+  "Em JavaScript, qual operador verifica a igualdade estrita de dois valores, sem conversão implícita de tipos?": [
+    "In JavaScript, which operator checks strict equality between two values without implicit type conversion?",
+    "En JavaScript, ¿qué operador comprueba la igualdad estricta de dos valores sin conversión implícita de tipos?",
+    "In JavaScript, quale operatore verifica l’uguaglianza stretta di due valori senza conversione implicita dei tipi?"
+  ],
+  "!=": [
+    "!=",
+    "!=",
+    "!="
+  ],
+  "Em JavaScript, qual é o resultado de chamar map com uma função de transformação em um array de números?": [
+    "In JavaScript, what is the result of calling map with a transformation function on an array of numbers?",
+    "En JavaScript, ¿cuál es el resultado de llamar a map con una función de transformación sobre un array de números?",
+    "In JavaScript, qual è il risultato della chiamata a map con una funzione di trasformazione su un array di numeri?"
+  ],
+  "O próprio array, com seus elementos substituídos automaticamente": [
+    "The same array, with its elements automatically replaced",
+    "El mismo array, con sus elementos reemplazados automáticamente",
+    "Lo stesso array, con gli elementi sostituiti automaticamente"
+  ],
+  "Em HTTP, qual método solicita a representação de um recurso sem ter como objetivo modificar seu estado?": [
+    "In HTTP, which method requests a representation of a resource without intending to modify its state?",
+    "En HTTP, ¿qué método solicita la representación de un recurso sin tener como objetivo modificar su estado?",
+    "In HTTP, quale metodo richiede la rappresentazione di una risorsa senza avere lo scopo di modificarne lo stato?"
+  ],
+  "PATCH": [
+    "PATCH",
+    "PATCH",
+    "PATCH"
+  ],
+  "Ao solicitar uma página ou recurso, qual é o significado do status HTTP 404?": [
+    "When requesting a page or resource, what does HTTP status 404 mean?",
+    "Al solicitar una página o un recurso, ¿qué significa el estado HTTP 404?",
+    "Richiedendo una pagina o una risorsa, cosa significa lo stato HTTP 404?"
+  ],
+  "O cliente não está autenticado (401)": [
+    "The client is not authenticated (401)",
+    "El cliente no está autenticado (401)",
+    "Il client non è autenticato (401)"
+  ],
+  "Uma requisição HTTP envia um corpo em JSON. Qual cabeçalho informa ao servidor o tipo de mídia desse corpo?": [
+    "An HTTP request sends a JSON body. Which header tells the server the media type of that body?",
+    "Una petición HTTP envía un cuerpo en JSON. ¿Qué cabecera informa al servidor del tipo de contenido de ese cuerpo?",
+    "Una richiesta HTTP invia un corpo in JSON. Quale intestazione comunica al server il tipo di contenuto del corpo?"
+  ],
+  "Accept: application/json": [
+    "Accept: application/json",
+    "Accept: application/json",
+    "Accept: application/json"
+  ],
+  "Depois de fetch retornar um objeto Response, o que response.json() retorna antes de usar await ou then?": [
+    "After fetch returns a Response object, what does response.json() return before await or then is used?",
+    "Después de que fetch devuelve un objeto Response, ¿qué devuelve response.json() antes de usar await o then?",
+    "Dopo che fetch restituisce un oggetto Response, cosa restituisce response.json() prima di usare await o then?"
+  ],
+  "O número do status HTTP, como 200": [
+    "The HTTP status number, such as 200",
+    "El número del estado HTTP, como 200",
+    "Il numero dello stato HTTP, come 200"
+  ],
+  "Uma aplicação permite editar dados de uma turma. Onde deve ser verificado se o usuário tem permissão para cada alteração?": [
+    "An application allows users to edit class data. Where must the user’s permission for each change be checked?",
+    "Una aplicación permite editar datos de una clase. ¿Dónde se debe comprobar el permiso del usuario para cada modificación?",
+    "Un’applicazione consente di modificare i dati di una classe. Dove deve essere verificato il permesso dell’utente per ogni modifica?"
+  ],
+  "Somente em uma variável do localStorage do navegador": [
+    "Only in a browser localStorage variable",
+    "Solo en una variable de localStorage del navegador",
+    "Solo in una variabile di localStorage del browser"
+  ],
+  "Qual prática ajuda uma pessoa a operar links, botões e campos da página usando apenas o teclado?": [
+    "Which practice helps a person operate page links, buttons, and fields using only the keyboard?",
+    "¿Qué práctica ayuda a una persona a usar enlaces, botones y campos de la página solo con el teclado?",
+    "Quale pratica aiuta una persona a utilizzare collegamenti, pulsanti e campi della pagina soltanto con la tastiera?"
+  ],
+  "Usar apenas divs com onclick, sem suporte ao teclado": [
+    "Use only divs with onclick and no keyboard support",
+    "Usar solo divs con onclick, sin soporte de teclado",
+    "Usare soltanto div con onclick, senza supporto per la tastiera"
+  ],
+  "Uma imagem em HTML é apenas decorativa e não transmite informação. Qual valor de alt permite que o leitor de tela a ignore?": [
+    "An HTML image is purely decorative and conveys no information. Which alt value lets a screen reader ignore it?",
+    "Una imagen HTML es puramente decorativa y no transmite información. ¿Qué valor de alt permite que el lector de pantalla la ignore?",
+    "Un’immagine HTML è puramente decorativa e non trasmette informazioni. Quale valore di alt permette al lettore di schermo di ignorarla?"
+  ],
+  "Usar alt=\"imagem\" em todas as imagens decorativas": [
+    "Use alt=\"image\" for every decorative image",
+    "Usar alt=\"imagen\" en todas las imágenes decorativas",
+    "Usare alt=\"immagine\" per tutte le immagini decorative"
+  ],
+  "Um campo de formulário tem um erro de preenchimento. Qual solução comunica esse erro de forma acessível?": [
+    "A form field contains an input error. Which solution communicates that error accessibly?",
+    "Un campo de formulario contiene un error de entrada. ¿Qué solución comunica ese error de forma accesible?",
+    "Un campo di modulo contiene un errore di compilazione. Quale soluzione comunica l’errore in modo accessibile?"
+  ],
+  "Mostrar apenas um alerta sonoro, sem mensagem textual": [
+    "Play only a sound alert, without a text message",
+    "Emitir solo una alerta sonora, sin mensaje textual",
+    "Riprodurre soltanto un avviso sonoro, senza un messaggio testuale"
+  ],
+  "Ao navegar com a tecla Tab, por que botões, links e campos devem mostrar um indicador de foco visível?": [
+    "When navigating with the Tab key, why should buttons, links, and fields show a visible focus indicator?",
+    "Al navegar con la tecla Tab, ¿por qué los botones, enlaces y campos deben mostrar un indicador de foco visible?",
+    "Navigando con il tasto Tab, perché pulsanti, collegamenti e campi devono mostrare un indicatore di focus visibile?"
+  ],
+  "Para informar que todos os campos já foram preenchidos": [
+    "To indicate that all fields have already been filled in",
+    "Para indicar que todos los campos ya se han rellenado",
+    "Per indicare che tutti i campi sono già stati compilati"
+  ],
+  "Em um documento HTML, qual atributo do elemento html informa o idioma principal do conteúdo às tecnologias assistivas?": [
+    "In an HTML document, which attribute on the html element tells assistive technologies the main language of the content?",
+    "En un documento HTML, ¿qué atributo del elemento html informa a las tecnologías de asistencia del idioma principal del contenido?",
+    "In un documento HTML, quale attributo dell’elemento html comunica alle tecnologie assistive la lingua principale del contenuto?"
+  ],
+  "dir no elemento html": [
+    "dir on the html element",
+    "dir en el elemento html",
+    "dir nell’elemento html"
+  ],
+  "Suspende apenas a continuação dessa função até a promessa ser resolvida ou rejeitada": [
+    "Suspends only the continuation of that function until the promise is fulfilled or rejected",
+    "Suspende solo la continuación de esa función hasta que la promesa se resuelva o rechace",
+    "Sospende soltanto la continuazione di quella funzione finché la promessa non viene risolta o rifiutata"
+  ],
+  "System.out.println(nave);": [
+    "System.out.println(nave);",
+    "System.out.println(nave);",
+    "System.out.println(nave);"
   ]
 }

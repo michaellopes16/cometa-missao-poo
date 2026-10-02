@@ -1,0 +1,76 @@
+[
+  {
+    "id": "f6",
+    "topic": "fundamentos",
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Depois de b = a e b.energia = 7, qual é a energia vista por a?",
+    "options": [
+      "7",
+      "0",
+      "Um valor aleatório",
+      "O programa cria outra nave"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "a e b referenciam a mesma instância; a alteração do objeto é observável pelas duas referências.",
+    "code": "Nave a = new Nave();\nNave b = a;\nb.energia = 7;"
+  },
+  {
+    "id": "fd",
+    "topic": "fundamentos",
+    "kind": "debug",
+    "title": "Caça ao bug",
+    "prompt": "Qual linha deve ser corrigida para chamar o método corretamente?",
+    "options": [
+      "Nave nave = new Nave();",
+      "nave.acelerar;",
+      "System.out.println(\"Missão\");"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "A chamada deve ser nave.acelerar();, com parênteses."
+  },
+  {
+    "id": "rm",
+    "topic": "relacoes",
+    "kind": "match",
+    "title": "Conecte os conceitos",
+    "prompt": "Associe cada situação ao relacionamento mais adequado.",
+    "labels": [
+      "Aluno participa de um curso",
+      "Livro é dono exclusivo de seus capítulos",
+      "Professor utiliza um projetor"
+    ],
+    "options": [
+      "Associação",
+      "Agregação",
+      "Composição"
+    ],
+    "answer": [
+      1,
+      2,
+      0
+    ],
+    "explanation": "Aqui, aluno pode existir fora do curso; capítulos pertencem ao livro no modelo; uso de projetor é associação."
+  },
+  {
+    "id": "web_fundamentos_0",
+    "topic": "fundamentos",
+    "kind": "quiz",
+    "title": "HTML semântico",
+    "prompt": "Qual elemento representa a navegação principal?",
+    "options": [
+      "<nav>",
+      "<section>",
+      "<span>"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "nav identifica uma região de navegação.",
+    "enabled": true
+  }
+]

@@ -10,6 +10,7 @@ import { CHALLENGES } from './challenges';
 import { withKnownTranslations } from './i18n/questions';
 import { WEB_CURRICULUM,WEB_CHALLENGES } from './web-challenges';
 import { validSession } from './teacher-auth';
+import { reviseDefaultQuestions } from './question-revisions';
 const file=path.join(process.cwd(),'.data','teachers.json');
 let pending:Promise<unknown>=Promise.resolve();
 async function lock<T>(fn:()=>Promise<T>){const next=pending.catch(()=>{}).then(fn);pending=next.catch(()=>{});return next;}
@@ -31,11 +32,12 @@ export async function withTeacher<T>(id:string,fn:(t:Teacher,client?:PoolClient)
  const c=client??await(await pool()).connect();
  try{if(!client)await c.query('BEGIN');const r=await c.query('SELECT state FROM cometa_teachers WHERE id=$1 FOR UPDATE',[id]);if(!r.rows.length)throw new GameError('Conta não encontrada.',404);const t=r.rows[0].state as Teacher,result=await fn(t,c);await c.query('UPDATE cometa_teachers SET state=$2 WHERE id=$1',[id,JSON.stringify(t)]);if(!client)await c.query('COMMIT');return result;}catch(e){if(!client)await c.query('ROLLBACK');throw e;}finally{if(!client)c.release();}
 }
-export function getSubject(t:Teacher,id:string){const s=t.subjects.find(s=>s.id===id);if(!s)throw new GameError('Disciplina não encontrada nesta conta.',404);return s;}
+export function getSubject(t:Teacher,id:string){const s=t.subjects.find(s=>s.id===id);if(!s)throw new GameError('Disciplina não encontrada nesta conta.',404);const revised=reviseDefaultQuestions(s.questions);if(revised!==s.questions){s.questions=revised;s.revision++;s.updatedAt=Date.now();}return s;}
 export async function persistRoomBank(r:Room,teacherId:string,client?:PoolClient){
  return withTeacher(teacherId,t=>{const id='room_'+r.code;let s=t.subjects.find(s=>s.id===id);if(!s){if(t.subjects.length>=50)throw new GameError('Limite de 50 bancos atingido. Os bancos já salvos continuam disponíveis.',409);s={id,name:`${r.curriculum.subject} · ${r.name}`,curriculum:r.curriculum,topics:r.settings.topics,questions:r.questions,revision:0,updatedAt:0,roomCode:r.code};t.subjects.push(s);}s.curriculum=structuredClone(r.curriculum);s.topics=[...r.settings.topics];s.questions=structuredClone(r.questions);s.revision++;s.updatedAt=Date.now();},client);
 }
 export async function teacherView(t:Teacher,subjectId?:string,client?:PoolClient):Promise<TeacherView>{
+ t.subjects.forEach(s=>getSubject(t,s.id));
  let rooms:Room[]=[];
  if(local()){try{const names=await fs.readdir(path.dirname(file));for(const name of names.filter(n=>/^[A-F0-9]{8}\.json$/.test(n))){const r:Room=JSON.parse(await fs.readFile(path.join(path.dirname(file),name),'utf8'));if(r.teacherId===t.id&&r.expires>Date.now())rooms.push(r);}}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}}
  else rooms=(await(client??await pool()).query("SELECT state FROM cometa_rooms WHERE state->>'teacherId'=$1 AND expires_at>now() ORDER BY expires_at DESC",[t.id])).rows.map(r=>r.state);

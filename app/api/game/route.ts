@@ -142,10 +142,17 @@ export async function POST(req: NextRequest) {
       const id = engine.identity(r, t,teacher?.id);
       engine.tick(r);
       if (["roll","return","place","draw","answer"].includes(b.action)){
-        if(!id.player)throw new engine.GameError("Entre como explorador para jogar.",403);
-        const arena=engine.assertTurn(r,id.player);
-        if(b.round!==arena.round||b.turn!==arena.turnSerial)throw new engine.GameError("O turno mudou. Atualize sua tela.",409);
-        if(b.arenaId!==undefined&&b.arenaId!==id.player.arenaId)throw new engine.GameError("Esta ação pertence a outra arena.",403);
+        // A late request must not roll back the timeout it just processed.
+        // No player action has mutated the room at this point.
+        try {
+          if(!id.player)throw new engine.GameError("Entre como explorador para jogar.",403);
+          const arena=engine.assertTurn(r,id.player);
+          if(b.round!==arena.round||b.turn!==arena.turnSerial)throw new engine.GameError("O turno mudou. Atualize sua tela.",409);
+          if(b.arenaId!==undefined&&b.arenaId!==id.player.arenaId)throw new engine.GameError("Esta ação pertence a outra arena.",403);
+        } catch (e) {
+          if (!(e instanceof engine.GameError)) throw e;
+          return {error:e.message,status:e.status,view:engine.view(r,t,undefined,false,teacher?.id,requestLocale(req.headers.get("accept-language")))};
+        }
       }
       if (b.action === "chat") {
         if (!b.message) throw new engine.GameError("Digite uma mensagem.");
@@ -190,6 +197,7 @@ export async function POST(req: NextRequest) {
       if(bankChanged&&r.teacherId)await persistRoomBank(r,r.teacherId,client);
       return engine.view(r,t,id.isHost?b.arenaId:undefined,b.includeBank||bankChanged,teacher?.id,requestLocale(req.headers.get("accept-language")));
     });
+    if ("error" in v) return response({error:v.error,view:v.view},v.status);
     return response(v);
   } catch (e) {
     return fail(e);

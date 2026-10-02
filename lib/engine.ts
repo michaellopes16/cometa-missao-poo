@@ -22,6 +22,7 @@ import {
 import { DEFAULT_CURRICULUM, gameStations } from "./curriculum";
 import { Locale } from './i18n';
 import { questionInLanguage,withKnownTranslations } from './i18n/questions';
+import { reviseDefaultQuestions } from './question-revisions';
 export class GameError extends Error {
   constructor(
     message: string,
@@ -163,6 +164,7 @@ function newRound(r:Room,a:Arena){
 }
 export function ensureRoom(r:Room){
  r.questions??=structuredClone(CHALLENGES);r.curriculum??=structuredClone(DEFAULT_CURRICULUM);
+ r.questions=reviseDefaultQuestions(r.questions);
  if(r.arenas)return;
  r.arenas=[];
  const players=r.players.filter(p=>!p.kicked);
@@ -377,8 +379,9 @@ function settle(r:Room,p:Player){
  if(a.cursor<a.order.length)activate(r,a);
  else {a.phase="review";a.deadline=Date.now()+5000;system(r,`Arena ${a.id}: rodada ${a.round} concluída. Próxima fila em instantes.`,a.id);syncRoom(r);}
 }
-function timeoutTurn(r:Room,a:Arena){
+function timeoutTurn(r:Room,a:Arena,expired=false){
  const p=active(r,a.id).find(p=>p.id===a.order[a.cursor]);if(!p)return;
+ if(expired)system(r,`Tempo esgotado: ${p.name}. A vez passa automaticamente para o próximo jogador.`,a.id);
  // Resolve only this arena's current player. Other arenas and waiting players are untouched.
  for(let i=0;p.pendingMove&&a.order[a.cursor]===p.id&&i<3;i++){const m=p.pendingMove;place(r,p,m.position,m.route);}
  if(a.order[a.cursor]!==p.id||a.phase!=="playing")return;
@@ -388,7 +391,7 @@ function timeoutTurn(r:Room,a:Arena){
 }
 export function tick(r:Room){
  ensureRoom(r);if(r.expires<Date.now())throw new GameError("Esta sala expirou após 24 horas.",410);
- for(const a of r.arenas){if(a.phase==="playing"&&Date.now()>=a.deadline)timeoutTurn(r,a);else if(a.phase==="review"&&Date.now()>=a.deadline)nextRound(r,a.id);}
+ for(const a of r.arenas){if(a.phase==="playing"&&Date.now()>=a.deadline)timeoutTurn(r,a,true);else if(a.phase==="review"&&Date.now()>=a.deadline)nextRound(r,a.id);}
 }
 export function nextRound(r:Room,arenaId?:number){
  const targets=r.arenas.filter(a=>(arenaId===undefined||a.id===arenaId)&&a.phase==="review");

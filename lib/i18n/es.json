@@ -679,5 +679,10 @@
   "Mapa e controles da missão": "Mapa y controles de la misión",
   "Recolher controles": "Ocultar controles",
   "Abrir controles": "Mostrar controles",
-  "Fila: {n}": "Turno: {n}"
+  "Fila: {n}": "Turno: {n}",
+  "Quando o tempo acaba, a vez passa automaticamente para o próximo jogador.": "Cuando se acaba el tiempo, el turno pasa automáticamente al siguiente jugador.",
+  "Tempo esgotado: {name}. A vez passa automaticamente para o próximo jogador.": "Tiempo agotado: {name}. El turno pasa automáticamente al siguiente jugador.",
+  "Questões de escolha única precisam de exatamente quatro alternativas.": "Las preguntas de opción única requieren exactamente cuatro alternativas.",
+  "Use quatro alternativas e selecione uma única resposta correta.": "Usa cuatro alternativas y selecciona una única respuesta correcta.",
+  "Há questões personalizadas antigas com outra quantidade de alternativas. Edite-as para usar quatro; seu conteúdo foi preservado.": "Hay preguntas personalizadas anteriores con otra cantidad de alternativas. Edítalas para usar cuatro; se ha conservado su contenido."
 }

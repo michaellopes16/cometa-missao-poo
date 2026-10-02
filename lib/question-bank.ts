@@ -16,6 +16,7 @@ export const questionSchema=z.object({
  language:z.enum(['pt','en','es','it']).default('pt'),
  translations:z.object({pt:translationSchema.optional(),en:translationSchema.optional(),es:translationSchema.optional(),it:translationSchema.optional()}).optional(),
 }).superRefine((q,ctx)=>{
+ if((q.kind==="quiz"||q.kind==="debug")&&q.options.length!==4)ctx.addIssue({code:"custom",path:["options"],message:"Questões de escolha única precisam de exatamente quatro alternativas."});
  const n=q.kind==="order"?q.options.length:q.kind==="match"?q.labels?.length:1;
  if(!n||q.answer.length!==n||q.answer.some(i=>i>=q.options.length)||((q.kind==="order"||q.kind==="match")&&new Set(q.answer).size!==q.answer.length))ctx.addIssue({code:"custom",message:"Confira o gabarito: marque uma resposta; ordenação e associação precisam de uma escolha distinta por item."});
  if(new Set(q.options).size!==q.options.length)ctx.addIssue({code:"custom",message:"As opções precisam ser diferentes entre si."});

@@ -679,5 +679,10 @@
   "Mapa e controles da missão": "Mission map and controls",
   "Recolher controles": "Hide controls",
   "Abrir controles": "Show controls",
-  "Fila: {n}": "Queue: {n}"
+  "Fila: {n}": "Queue: {n}",
+  "Quando o tempo acaba, a vez passa automaticamente para o próximo jogador.": "When time runs out, the turn automatically passes to the next player.",
+  "Tempo esgotado: {name}. A vez passa automaticamente para o próximo jogador.": "Time is up: {name}. The turn automatically passes to the next player.",
+  "Questões de escolha única precisam de exatamente quatro alternativas.": "Single-choice questions require exactly four answer options.",
+  "Use quatro alternativas e selecione uma única resposta correta.": "Use four answer options and select one correct answer.",
+  "Há questões personalizadas antigas com outra quantidade de alternativas. Edite-as para usar quatro; seu conteúdo foi preservado.": "Some older custom questions have a different number of options. Edit them to use four; their content has been preserved."
 }

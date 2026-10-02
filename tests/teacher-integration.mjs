@@ -38,7 +38,7 @@ const room=expect(await readGame(code,cookie),200).data;assert(room.isHost&&room
 expect(await readGame(code,other.cookie),403);
 expect(await game({action:'start',code,allArenas:true,teacherId:registered.data.teacher.id},other.cookie),403);
 const student=expect(await game({action:'join',code,name:'Aluno QA',mascot:0}),201);
-const question={topic:'fundamentos',kind:'quiz',title:'Questão QA persistente',prompt:'Qual elemento representa navegação?',options:['nav','aside'],answer:[0],explanation:'nav representa uma seção de navegação.',enabled:true};
+const question={topic:'fundamentos',kind:'quiz',title:'Questão QA persistente',prompt:'Qual elemento representa navegação?',options:['nav','aside','main','span'],answer:[0],explanation:'nav representa uma seção de navegação.',enabled:true};
 expect(await game({action:'question-save',code,question},'',student.data.token),403);
 const changed=expect(await game({action:'question-save',code,question},cookie),200).data;
 assert.equal(changed.questions.length,26);
@@ -59,7 +59,7 @@ const copy=expect(await account({action:'subject-copy',subjectId:own.id},cookie)
 const empty=expect(await account({action:'subject-create',name:'Matemática QA',seed:'empty'},cookie),200).data.subject;
 expect(await account({action:'create-room',name:'QA · sem questões',subjectId:empty.id,settings},cookie),400);
 const curriculum=structuredClone(empty.curriculum);curriculum.subject='Matemática';curriculum.topics.fundamentos={name:'Números',station:'Estação dos números',badge:'Mestre dos números'};
-const imported=expect(await account({action:'bank-import',subjectId:empty.id,revision:empty.revision,bank:{curriculum,topics:['fundamentos'],questions:[{...question,prompt:'Quanto é dois mais dois?',options:['4','5'],explanation:'Somar dois e dois resulta em quatro.'}]}},cookie),200).data.subject;
+const imported=expect(await account({action:'bank-import',subjectId:empty.id,revision:empty.revision,bank:{curriculum,topics:['fundamentos'],questions:[{...question,prompt:'Quanto é dois mais dois?',options:['4','5','6','7'],explanation:'Somar dois e dois resulta em quatro.'}]}},cookie),200).data.subject;
 assert.equal(imported.questions.length,1);
 expect(await account({action:'subject-rename',subjectId:imported.id,revision:imported.revision,name:'Matemática · semestre'},cookie),200);
 expect(await account({action:'subject-copy',subjectId:own.id},cookie,'','https://site-malicioso.example'),403);

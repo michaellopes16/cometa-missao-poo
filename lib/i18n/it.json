@@ -679,5 +679,10 @@
   "Mapa e controles da missão": "Mappa e comandi della missione",
   "Recolher controles": "Nascondi comandi",
   "Abrir controles": "Mostra comandi",
-  "Fila: {n}": "Coda: {n}"
+  "Fila: {n}": "Coda: {n}",
+  "Quando o tempo acaba, a vez passa automaticamente para o próximo jogador.": "Quando il tempo scade, il turno passa automaticamente al giocatore successivo.",
+  "Tempo esgotado: {name}. A vez passa automaticamente para o próximo jogador.": "Tempo scaduto: {name}. Il turno passa automaticamente al giocatore successivo.",
+  "Questões de escolha única precisam de exatamente quatro alternativas.": "Le domande a scelta singola richiedono esattamente quattro alternative.",
+  "Use quatro alternativas e selecione uma única resposta correta.": "Usa quattro alternative e seleziona una sola risposta corretta.",
+  "Há questões personalizadas antigas com outra quantidade de alternativas. Edite-as para usar quatro; seu conteúdo foi preservado.": "Alcune domande personalizzate precedenti hanno un numero diverso di alternative. Modificale per usarne quattro; il contenuto è stato preservato."
 }

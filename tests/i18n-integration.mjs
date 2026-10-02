@@ -7,10 +7,10 @@ async function request(body,token='',locale='pt',code=''){
  const data=await r.json();assert(r.ok,data.error);return data;
 }
 const settings={topics:['fundamentos'],roundSeconds:300,maxRounds:20,winMin:1,winMax:1,loseMin:2,loseMax:2,capacity:40};
-const q={id:'qa_languages',topic:'fundamentos',kind:'quiz',language:'pt',title:'Soma de números',prompt:'Quanto é dois mais dois?',options:['4','5'],answer:[0],explanation:'PRIVATE_PT_EXPLANATION',translations:{
- en:{title:'Adding numbers',prompt:'What is two plus two?',options:['four','five'],explanation:'PRIVATE_EN_EXPLANATION'},
- es:{title:'Sumar números',prompt:'¿Cuánto es dos más dos?',options:['cuatro','cinco'],explanation:'PRIVATE_ES_EXPLANATION'},
- it:{title:'Somma di numeri',prompt:'Quanto fa due più due?',options:['quattro','cinque'],explanation:'PRIVATE_IT_EXPLANATION'}
+const q={id:'qa_languages',topic:'fundamentos',kind:'quiz',language:'pt',title:'Soma de números',prompt:'Quanto é dois mais dois?',options:['4','5','6','7'],answer:[0],explanation:'PRIVATE_PT_EXPLANATION',translations:{
+ en:{title:'Adding numbers',prompt:'What is two plus two?',options:['four','five','six','seven'],explanation:'PRIVATE_EN_EXPLANATION'},
+ es:{title:'Sumar números',prompt:'¿Cuánto es dos más dos?',options:['cuatro','cinco','seis','siete'],explanation:'PRIVATE_ES_EXPLANATION'},
+ it:{title:'Somma di numeri',prompt:'Quanto fa due più due?',options:['quattro','cinque','sei','sette'],explanation:'PRIVATE_IT_EXPLANATION'}
 }};
 let checked=false;
 for(let attempt=0;attempt<8&&!checked;attempt++){

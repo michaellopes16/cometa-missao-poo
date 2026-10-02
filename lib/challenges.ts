@@ -62,8 +62,9 @@ const debug = (
   options: string[],
   correct: number,
   explanation: string,
+  code?: string,
 ): Challenge => ({
-  ...quiz(id, topic, prompt, options, correct, explanation),
+  ...quiz(id, topic, prompt, options, correct, explanation, code),
   kind: "debug",
   title: "Caça ao bug",
 });
@@ -135,14 +136,10 @@ export const CHALLENGES: Challenge[] = [
   debug(
     "fd",
     "fundamentos",
-    "Qual linha deve ser corrigida para chamar o método corretamente?",
-    [
-      "Nave nave = new Nave();",
-      "nave.acelerar;",
-      'System.out.println("Missão");',
-    ],
+    "Considere as instruções em sequência, com acelerar() definido em Nave. Qual linha precisa de parênteses para chamar o método?",
+    ["Nave nave = new Nave();","nave.acelerar;","System.out.println(\"Missão\");","System.out.println(nave);"],
     1,
-    "A chamada deve ser nave.acelerar();, com parênteses.",
+    "A chamada deve ser nave.acelerar();, com parênteses.", "Nave nave = new Nave();\nnave.acelerar;\nSystem.out.println(\"Missão\");\nSystem.out.println(nave);",
   ),
   quiz(
     "e1",
@@ -173,7 +170,7 @@ export const CHALLENGES: Challenge[] = [
   quiz(
     "e3",
     "encapsulamento",
-    "Um getter deve, normalmente...",
+    "Qual é a função habitual de um método getter na interface de um objeto?",
     [
       "Deletar o objeto",
       "Retornar uma informação do objeto",
@@ -221,19 +218,15 @@ export const CHALLENGES: Challenge[] = [
   debug(
     "ed",
     "encapsulamento",
-    "A energia não pode ser negativa. Qual linha permite um valor inválido?",
-    [
-      "public void setEnergia(int valor) {",
-      "    if (valor < 0) energia = valor;",
-      "}",
-    ],
+    "O atributo energia deve aceitar somente valores maiores ou iguais a zero. Qual linha usa a condição invertida e aceita valores negativos?",
+    ["public void setEnergia(int valor) {","    if (valor < 0) energia = valor;","}","    private int energia;"],
     1,
-    "A condição está invertida. Para aceitar valores válidos, use valor >= 0.",
+    "A condição está invertida. Para aceitar valores válidos, use valor >= 0.", "class Nave {\n    private int energia;\n    public void setEnergia(int valor) {\n        if (valor < 0) energia = valor;\n    }\n}",
   ),
   quiz(
     "c1",
     "construtores",
-    "Como se chama o construtor da classe Astronauta?",
+    "Em Java, qual declaração representa um construtor sem argumentos da classe Astronauta?",
     ["void Astronauta()", "Astronauta()", "new()", "init()"],
     1,
     "Em Java, o construtor tem o nome da classe e não declara tipo de retorno.",
@@ -241,7 +234,7 @@ export const CHALLENGES: Challenge[] = [
   quiz(
     "c2",
     "construtores",
-    "O que this.nome representa?",
+    "Dentro de um método de instância, a classe tem um atributo nome. O que a expressão this.nome acessa?",
     [
       "O parâmetro nome",
       "O atributo nome do objeto atual",
@@ -281,7 +274,7 @@ export const CHALLENGES: Challenge[] = [
   order(
     "co",
     "construtores",
-    "Organize o construtor da classe Nave, já declarada.",
+    "A classe Nave já declara o atributo nome. Organize as três linhas para definir o construtor que recebe nome e o atribui ao objeto.",
     ["    this.nome = nome;", "}", "public Nave(String nome) {"],
     [2, 0, 1],
     "O construtor recebe nome e usa this.nome para distinguir o atributo do parâmetro.",
@@ -289,7 +282,7 @@ export const CHALLENGES: Challenge[] = [
   match(
     "cm",
     "construtores",
-    "Relacione as expressões.",
+    "Associe cada expressão Java à sua função: criar uma instância, referenciar o objeto atual ou declarar um construtor.",
     ['new Nave("Luna")', "this", "Nave(String nome)"],
     [
       "Assinatura de construtor",
@@ -302,10 +295,10 @@ export const CHALLENGES: Challenge[] = [
   debug(
     "cd",
     "construtores",
-    "Qual linha está errada se a intenção é definir um construtor?",
-    ["class Nave {", "    public void Nave() { }", "}"],
+    "Na classe Nave, queremos declarar um construtor sem argumentos. Qual declaração tem um tipo de retorno e, por isso, declara um método comum?",
+    ["class Nave {","    public void Nave() { }","}","    private String nome;"],
     1,
-    "Um construtor não tem retorno, nem void. public void Nave() declara um método comum.",
+    "Um construtor não tem retorno, nem void. public void Nave() declara um método comum.", "class Nave {\n    private String nome;\n    public void Nave() { }\n}",
   ),
   quiz(
     "r1",
@@ -347,7 +340,7 @@ export const CHALLENGES: Challenge[] = [
   order(
     "ro",
     "relacoes",
-    "Complete a classe Equipe recebendo um astronauta existente.",
+    "Organize a classe Equipe: abra a classe, declare membro, escreva o construtor que recebe um astronauta existente e feche a classe.",
     [
       "    Equipe(Astronauta a) { membro = a; }",
       "}",
@@ -361,11 +354,7 @@ export const CHALLENGES: Challenge[] = [
     "rm",
     "relacoes",
     "Associe cada situação ao relacionamento mais adequado.",
-    [
-      "Aluno participa de um curso",
-      "Livro é dono exclusivo de seus capítulos",
-      "Professor utiliza um projetor",
-    ],
+    ["Curso agrupa alunos que continuam existindo fora dele","Livro é dono exclusivo de seus capítulos","Professor utiliza um projetor"],
     ["Associação", "Agregação", "Composição"],
     [1, 2, 0],
     "Aqui, aluno pode existir fora do curso; capítulos pertencem ao livro no modelo; uso de projetor é associação.",
@@ -373,10 +362,10 @@ export const CHALLENGES: Challenge[] = [
   debug(
     "rd",
     "relacoes",
-    "Equipe precisa guardar o astronauta recebido. Qual linha descarta a referência original?",
-    ["Equipe(Astronauta a) {", "    this.membro = new Astronauta();", "}"],
+    "Equipe tem o atributo membro. O construtor deve guardar o Astronauta recebido em a, sem criar outro. Qual linha contraria esse objetivo?",
+    ["Equipe(Astronauta a) {","    this.membro = new Astronauta();","}","    private Astronauta membro;"],
     1,
-    "Para guardar o astronauta recebido, atribua this.membro = a;.",
+    "Para guardar o astronauta recebido, atribua this.membro = a;.", "class Equipe {\n    private Astronauta membro;\n    Equipe(Astronauta a) {\n        this.membro = new Astronauta();\n    }\n}",
   ),
   quiz(
     "h1",
@@ -389,7 +378,7 @@ export const CHALLENGES: Challenge[] = [
   quiz(
     "h2",
     "heranca",
-    "O método mover foi sobrescrito em NaveRapida. Qual implementação será chamada?",
+    "NaveRapida estende Nave e sobrescreve o método de instância mover(). Na chamada abaixo, qual implementação será executada?",
     ["Sempre a de Nave", "A de NaveRapida", "Nenhuma", "Erro obrigatório"],
     1,
     "Na chamada de método de instância sobrescrito, o tipo real do objeto determina a implementação.",
@@ -398,7 +387,7 @@ export const CHALLENGES: Challenge[] = [
   quiz(
     "h3",
     "heranca",
-    "Sobrescrever um método significa...",
+    "Em Java, qual alternativa descreve a sobrescrita de um método de instância herdado?",
     [
       "Definir na subclasse uma implementação com assinatura compatível",
       "Trocar o nome de uma variável",
@@ -419,7 +408,7 @@ export const CHALLENGES: Challenge[] = [
   order(
     "ho",
     "heranca",
-    "Organize uma subclasse que sobrescreve mover().",
+    "Nave declara public void mover(). Ordene a subclasse: abra NaveRapida, coloque @Override antes do método, declare mover() e feche a classe.",
     [
       "    @Override",
       "}",
@@ -445,9 +434,9 @@ export const CHALLENGES: Challenge[] = [
   debug(
     "hd",
     "heranca",
-    "Qual linha contém a palavra-chave incorreta para herdar da classe Nave?",
-    ["class NaveRapida implements Nave {", "    public void mover() { }", "}"],
+    "Nave é uma classe, não uma interface. Qual linha usa a palavra-chave errada para declarar sua subclasse NaveRapida?",
+    ["class NaveRapida implements Nave {","    public void mover() { }","}","    private int velocidade;"],
     0,
-    "Para herdar de uma classe, use extends. implements se aplica a interfaces.",
+    "Para herdar de uma classe, use extends. implements se aplica a interfaces.", "class NaveRapida implements Nave {\n    private int velocidade;\n    public void mover() { }\n}",
   ),
 ];

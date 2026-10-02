@@ -6,7 +6,7 @@ import { questionSchema,saveQuestion,deleteQuestion,updateCurriculum,importBank 
 import { DEFAULT_CURRICULUM } from "../lib/curriculum";
 import { Settings } from "../lib/types";
 const settings:Settings={topics:["fundamentos","encapsulamento","construtores","relacoes","heranca"],roundSeconds:120,maxRounds:10,winMin:1,winMax:1,loseMin:0,loseMax:0,capacity:5};
-const custom={topic:"fundamentos",kind:"quiz",title:"Matemática",prompt:"Quanto é 3 + 4?",options:["6","7","8"],answer:[1],explanation:"A soma de três com quatro é sete.",enabled:true};
+const custom={topic:"fundamentos",kind:"quiz",title:"Matemática",prompt:"Quanto é 3 + 4?",options:["6","7","8","9"],answer:[1],explanation:"A soma de três com quatro é sete.",enabled:true};
 function setup(){const host=token(),r=createRoom("Banco",structuredClone(settings),host),secret=token(),p=joinRoom(r,"Aluno",0,secret);return {r,p,host,secret};}
 test("banco ampliado tem 86 questões válidas e variedade em todos os temas",()=>{
  assert.equal(CHALLENGES.length,86);for(const q of CHALLENGES)questionSchema.parse(q);

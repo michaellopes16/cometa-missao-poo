@@ -6,10 +6,10 @@ import { createRoom,token,joinRoom,start,place,draw,view,answer } from '../lib/e
 import { answerFeedback } from '../lib/answer-feedback';
 import { Challenge,Settings } from '../lib/types';
 const settings:Settings={topics:['fundamentos'],roundSeconds:120,maxRounds:20,winMin:1,winMax:1,loseMin:2,loseMax:2,capacity:40};
-const question:Challenge={id:'i18n_math',topic:'fundamentos',kind:'quiz',title:'Soma de números',prompt:'Quanto é dois mais dois?',options:['4','5'],answer:[0],explanation:'PRIVATE_PT_EXPLANATION',translations:{
- en:{title:'Adding numbers',prompt:'What is two plus two?',options:['four','five'],explanation:'PRIVATE_EN_EXPLANATION'},
- es:{title:'Sumar números',prompt:'¿Cuánto es dos más dos?',options:['cuatro','cinco'],explanation:'PRIVATE_ES_EXPLANATION'},
- it:{title:'Somma di numeri',prompt:'Quanto fa due più due?',options:['quattro','cinque'],explanation:'PRIVATE_IT_EXPLANATION'}
+const question:Challenge={id:'i18n_math',topic:'fundamentos',kind:'quiz',title:'Soma de números',prompt:'Quanto é dois mais dois?',options:['4','5','6','7'],answer:[0],explanation:'PRIVATE_PT_EXPLANATION',translations:{
+ en:{title:'Adding numbers',prompt:'What is two plus two?',options:['four','five','six','seven'],explanation:'PRIVATE_EN_EXPLANATION'},
+ es:{title:'Sumar números',prompt:'¿Cuánto es dos más dos?',options:['cuatro','cinco','seis','siete'],explanation:'PRIVATE_ES_EXPLANATION'},
+ it:{title:'Somma di numeri',prompt:'Quanto fa due più due?',options:['quattro','cinque','sei','sette'],explanation:'PRIVATE_IT_EXPLANATION'}
 }};
 function setup(){const host=token(),room=createRoom('Turma multilíngue',settings,host),secret=token(),player=joinRoom(room,'Entrar',0,secret);room.questions=[structuredClone(question)];start(room);player.route=0;player.phase='move';player.pendingMove={position:4,route:0,reason:'QA',after:'land'};place(room,player,4,0);draw(room,player);return {room,player,secret,host};}
 test('preferência aceita os quatro idiomas e variantes regionais, com fallback seguro',()=>{
