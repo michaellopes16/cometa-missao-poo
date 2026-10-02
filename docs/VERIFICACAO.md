@@ -9,6 +9,16 @@ Verificação em 02/10/2026 (UTC), após os primeiros feedbacks de uso. Fluxo ve
 - TypeScript e build de produção aprovados.
 - Integração HTTP local aprovada: 40 alunos em oito arenas, concorrência, moderação, permissões do banco, cadastro/login/recuperação, persistência e reutilização de disciplinas e tradução das cartas.
 
+## Confirmação na publicação de produção
+
+- Código publicado por Git: commit `094f0abaee3a74ee66e7a33555cb4617e545e475`; [CI 36950233995](https://github.com/michaellopes16/cometa-missao-poo/actions/runs/36950233995) concluída com sucesso.
+- Vercel: `dpl_BM6jypyhzR9nWUam2EtycFNjWQWg`, `READY`, alias https://cometa-missao-poo.vercel.app/. A atualização de main disparou a publicação automaticamente.
+- Sala fictícia com dois participantes e prazo real de 30 segundos: o primeiro jogador não manteve uma aba aberta nem lançou o dado. A aba do segundo consultou a sala e recebeu automaticamente a vez, mostrando “É sua vez de jogar!” e liberando “Lançar dado”, com registro de timeout no chat.
+- Uma tentativa atrasada recebeu 409; as consultas seguintes conservaram o avanço da fila. O banco POO publicado apresentou quatro opções em escolha única e versões completas em inglês, espanhol e italiano.
+- Nenhum erro da aplicação apareceu na verificação visual; as mensagens capturadas de erro pertenciam à extensão do navegador. A sala fictícia foi encerrada pelo host após a checagem.
+
+![O segundo jogador recebe a vez automaticamente, com o timeout do primeiro registrado no chat. Sala fictícia de QA na Vercel.](figures/beta-1.7.5-timeout.jpg)
+
 ## Histórico de verificações anteriores
 
 # Verificação da BETA 1.7.4-beta.1 · Mapa imersivo
