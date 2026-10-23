@@ -14,6 +14,7 @@ export const settingsSchema = z
       .min(1)
       .max(5)
       .transform((a) => [...new Set(a)]),
+    questionSubjects: z.array(z.string().trim().min(1).max(64)).min(1).max(50).transform(a => [...new Set(a)]).optional(),
     roundSeconds: z.number().int().min(30).max(300),
     maxRounds: z.number().int().min(5).max(50),
     winMin: z.number().int().min(1).max(6),

@@ -1729,3 +1729,6 @@ input[type="checkbox"] {
  .map-stage-active .mission-actions {max-height:calc(100% - 140px);width:360px;}
  .map-stage-active .map-tools {max-width:calc(100% - 410px);}
 }
+
+/* Missão COMETA identity: comet mint, orbital violet, learning gold. */
+.brand>img{width:52px;height:52px;object-fit:contain;flex-shrink:0}.subject-picker{border:1px solid #69f5de55;border-radius:18px;padding:20px;margin:22px 0;background:#69f5de08}.subject-picker legend{font-weight:800;color:#69f5de;padding:0 8px}.subject-picker p{font-size:14px;line-height:1.6;color:#bec9dc;margin:8px 0 16px}.subject-picker-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.subject-picker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.subject-picker-grid label{display:flex;align-items:center;gap:10px;border:1px solid #ffffff22;border-radius:12px;padding:12px;cursor:pointer}.subject-picker-grid input{width:18px;min-width:18px;height:18px;accent-color:#69f5de}.subject-picker-grid span{display:flex;flex-direction:column;gap:4px}.subject-picker-grid small{font-size:11px;color:#a4b2ca}@media(max-width:600px){.subject-picker-grid{grid-template-columns:1fr}.brand>img{width:40px;height:40px}.subject-picker{padding:14px}}

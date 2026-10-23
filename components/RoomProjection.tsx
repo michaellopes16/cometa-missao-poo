@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowLeft, Rocket } from 'lucide-react';
+import Brand from './Brand';
 import LanguageSelector from './LanguageSelector';
 import { useI18n } from './LanguageProvider';
 import { CopyInvite, InviteQr, useRoomInvite } from './RoomInvite';
@@ -10,7 +11,7 @@ export default function RoomProjection({ code }: { code: string | null }) {
   const url = useRoomInvite(code);
   return <div className="room-projection">
     <header className="projection-header">
-      <a className="brand" href="/"><Rocket/><span>Missão COMETA<small>{t('JOGO DE CONHECIMENTO · BETA')}</small></span></a>
+      <Brand/>
       <div className="projection-controls"><LanguageSelector/><a className="button ghost" href={code ? `/?sala=${code}` : '/'}><ArrowLeft size={18}/>{t('Voltar à sala')}</a></div>
     </header>
     {code ? <main className="projection-main">

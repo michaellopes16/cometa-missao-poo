@@ -684,5 +684,19 @@
   "Tempo esgotado: {name}. A vez passa automaticamente para o próximo jogador.": "Tempo scaduto: {name}. Il turno passa automaticamente al giocatore successivo.",
   "Questões de escolha única precisam de exatamente quatro alternativas.": "Le domande a scelta singola richiedono esattamente quattro alternative.",
   "Use quatro alternativas e selecione uma única resposta correta.": "Usa quattro alternative e seleziona una sola risposta corretta.",
-  "Há questões personalizadas antigas com outra quantidade de alternativas. Edite-as para usar quatro; seu conteúdo foi preservado.": "Alcune domande personalizzate precedenti hanno un numero diverso di alternative. Modificale per usarne quattro; il contenuto è stato preservato."
+  "Há questões personalizadas antigas com outra quantidade de alternativas. Edite-as para usar quatro; seu conteúdo foi preservado.": "Alcune domande personalizzate precedenti hanno un numero diverso di alternative. Modificale per usarne quattro; il contenuto è stato preservato.",
+  "Classes abstratas": "Classi astratte",
+  "Interfaces": "Interfacce",
+  "Modificador final": "Modificatore final",
+  "Membros static": "Membri static",
+  "Assuntos desta partida": "Argomenti di questa partita",
+  "Escolha os assuntos antes de iniciar. Só as questões e insígnias dos conteúdos selecionados entram na missão.": "Scegli gli argomenti prima di iniziare. La missione include solo domande e distintivi dei contenuti selezionati.",
+  "Selecionar todos": "Seleziona tutti",
+  "Limpar seleção": "Cancella selezione",
+  "Selecione ao menos um assunto para a partida.": "Seleziona almeno un argomento per la partita.",
+  "Há um assunto selecionado sem questões ativas neste banco.": "Un argomento selezionato non ha domande attive in questo archivio.",
+  "Selecione ao menos um assunto com questões ativas.": "Seleziona almeno un argomento con domande attive.",
+  "Assuntos da questão · separados por vírgula": "Argomenti della domanda · separati da virgole",
+  "Ex.: Interfaces, Classes abstratas": "Es.: Interfacce, Classi astratte",
+  "POO · 126 questões": "POO · 126 domande"
 }

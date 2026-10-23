@@ -7,6 +7,7 @@ import { validateOrigin,validateTeacherKey } from '@/lib/config';
 import { addSession,passwordHash,verifyPassword,TEACHER_COOKIE,SESSION_SECONDS,validSession } from '@/lib/teacher-auth';
 import { Teacher } from '@/lib/teacher-types';
 import { saveQuestion,deleteQuestion,updateCurriculum,importBank } from '@/lib/question-bank';
+import { configureQuestionSelection } from '@/lib/question-subjects';
 import { settingsSchema } from '@/lib/game-settings';
 export const runtime='nodejs';
 export const maxDuration=30;
@@ -17,7 +18,7 @@ const json=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{'C
 function setCookie(response:NextResponse,req:NextRequest,secret:string,maxAge=SESSION_SECONDS){response.cookies.set(TEACHER_COOKIE,secret,{httpOnly:true,secure:!!process.env.VERCEL||req.nextUrl.protocol==='https:',sameSite:'lax',path:'/',maxAge});return response;}
 function fail(e:unknown){if(e instanceof GameError)return json({error:e.message},e.status);if(e instanceof z.ZodError)return json({error:e.issues[0]?.message||'Confira os campos.'},400);console.error('teacher_request_failed',e instanceof Error?e.name:'unknown');return json({error:'Não foi possível salvar. Tente novamente.'},500);}
 async function signedIn(req:NextRequest){const secret=req.cookies.get(TEACHER_COOKIE)?.value,teacher=await accounts.teacherBySession(secret);if(!teacher||!secret)throw new GameError('Entre na sua conta de professor.',401);return{teacher,secret};}
-export async function GET(req:NextRequest){try{const{teacher}=await signedIn(req);return json(await accounts.teacherView(teacher,req.nextUrl.searchParams.get('subject')??undefined));}catch(e){return fail(e);}}
+export async function GET(req:NextRequest){try{const{teacher,secret}=await signedIn(req);return json(await accounts.withTeacher(teacher.id,(t,c)=>{if(!validSession(t,secret))throw new GameError('Entre na sua conta de professor.',401);return accounts.teacherView(t,req.nextUrl.searchParams.get('subject')??undefined,c);}));}catch(e){return fail(e);}}
 export async function POST(req:NextRequest){try{
  validateOrigin(req.headers.get('origin'),req.url,req.headers.get('host'));
  const raw=await req.text();if(raw.length>1_000_000)throw new GameError('Use um banco de até 1 MB.',413);
@@ -50,8 +51,8 @@ export async function POST(req:NextRequest){try{
  }
  if(b.action==='create-room'){
   if(!b.name||!b.settings||!b.subjectId)throw new GameError('Escolha a disciplina e o nome da turma.');if(b.name.length>32)throw new GameError('Use até 32 caracteres para o nome da turma.');
-  const subject=accounts.getSubject(teacher,b.subjectId);if(subject.topics.some(t=>!subject.questions.some(q=>q.topic===t&&q.enabled!==false)))throw new GameError('Adicione uma questão ativa para cada conteúdo da disciplina antes de criar uma sala.');
-  const r=createRoom(b.name,{...b.settings,topics:[...subject.topics]},token());r.teacherId=teacher.id;r.sourceSubjectId=subject.id;r.questions=structuredClone(subject.questions);r.curriculum=structuredClone(subject.curriculum);await store.create(r);return json({code:r.code},201);
+  const subject=accounts.getSubject(teacher,b.subjectId);if(!b.settings.questionSubjects&&subject.topics.some(t=>!subject.questions.some(q=>q.topic===t&&q.enabled!==false)))throw new GameError('Adicione uma questão ativa para cada conteúdo da disciplina antes de criar uma sala.');
+  const r=createRoom(b.name,{...b.settings,topics:[...subject.topics]},token());r.teacherId=teacher.id;r.sourceSubjectId=subject.id;r.questions=structuredClone(subject.questions);r.curriculum=structuredClone(subject.curriculum);try{configureQuestionSelection(r);}catch(e){throw new GameError((e as Error).message);}await store.create(r);return json({code:r.code},201);
  }
  const data=await accounts.withTeacher(teacher.id,async(t,c)=>{
   if(!validSession(t,secret))throw new GameError('Sua sessão terminou. Entre novamente.',401);

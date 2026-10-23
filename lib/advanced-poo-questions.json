@@ -1,0 +1,2437 @@
+[
+  {
+    "id": "abs_q1",
+    "topic": "heranca",
+    "subjects": [
+      "Classes abstratas"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Uma classe Java foi declarada abstract. Qual operação não é permitida diretamente?",
+    "options": [
+      "Criar uma instância dessa própria classe com new",
+      "Declarar um construtor",
+      "Ter um método concreto",
+      "Ter atributos de instância"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Uma classe abstrata não pode ser instanciada diretamente. Seus construtores participam da criação de subclasses concretas.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "A Java class is declared abstract. Which operation is not directly allowed?",
+        "options": [
+          "Create an instance of that class itself with new",
+          "Declare a constructor",
+          "Have a concrete method",
+          "Have instance fields"
+        ],
+        "explanation": "An abstract class cannot be instantiated directly. Its constructors participate in constructing concrete subclasses."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "Una clase Java se declara abstract. ¿Qué operación no se permite directamente?",
+        "options": [
+          "Crear una instancia de esa misma clase con new",
+          "Declarar un constructor",
+          "Tener un método concreto",
+          "Tener atributos de instancia"
+        ],
+        "explanation": "Una clase abstracta no se puede instanciar directamente. Sus constructores participan en la creación de subclases concretas."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Una classe Java è dichiarata abstract. Quale operazione non è consentita direttamente?",
+        "options": [
+          "Creare un’istanza di quella stessa classe con new",
+          "Dichiarare un costruttore",
+          "Avere un metodo concreto",
+          "Avere attributi di istanza"
+        ],
+        "explanation": "Una classe astratta non può essere istanziata direttamente. I suoi costruttori partecipano alla creazione delle sottoclassi concrete."
+      }
+    }
+  },
+  {
+    "id": "abs_q2",
+    "topic": "heranca",
+    "subjects": [
+      "Classes abstratas"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Nave declara abstract void mover(). Uma subclasse concreta, sem implementação herdada desse método, deve fazer o quê?",
+    "options": [
+      "Implementar mover() com assinatura e acesso compatíveis",
+      "Trocar abstract por final no método herdado",
+      "Apagar o construtor da superclasse",
+      "Declarar apenas um atributo chamado mover"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Uma classe concreta precisa ter implementações para todos os métodos abstratos herdados.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "Nave declares abstract void mover(). What must a concrete subclass do if it inherits no implementation of that method?",
+        "options": [
+          "Implement mover() with a compatible signature and visibility",
+          "Replace abstract with final on the inherited method",
+          "Delete the superclass constructor",
+          "Declare only a field named mover"
+        ],
+        "explanation": "A concrete class must have implementations for all inherited abstract methods."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "Nave declara abstract void mover(). ¿Qué debe hacer una subclase concreta si no hereda una implementación de ese método?",
+        "options": [
+          "Implementar mover() con firma y acceso compatibles",
+          "Cambiar abstract por final en el método heredado",
+          "Eliminar el constructor de la superclase",
+          "Declarar solo un atributo llamado mover"
+        ],
+        "explanation": "Una clase concreta debe tener implementaciones de todos los métodos abstractos heredados."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Nave dichiara abstract void mover(). Cosa deve fare una sottoclasse concreta se non eredita un’implementazione di quel metodo?",
+        "options": [
+          "Implementare mover() con firma e visibilità compatibili",
+          "Sostituire abstract con final nel metodo ereditato",
+          "Eliminare il costruttore della superclasse",
+          "Dichiarare soltanto un attributo chiamato mover"
+        ],
+        "explanation": "Una classe concreta deve avere implementazioni di tutti i metodi astratti ereditati."
+      }
+    }
+  },
+  {
+    "id": "abs_q3",
+    "topic": "heranca",
+    "subjects": [
+      "Classes abstratas"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Uma classe abstract pode declarar apenas métodos concretos, sem nenhum método abstract?",
+    "options": [
+      "Sim; ainda assim, não pode ser instanciada diretamente",
+      "Não; precisa de exatamente um método abstract",
+      "Somente se todos os atributos forem public",
+      "Somente se também for final"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "O modificador abstract pode impedir a instanciação mesmo quando a classe não contém métodos abstratos.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "Can an abstract class declare only concrete methods, without any abstract method?",
+        "options": [
+          "Yes; it still cannot be instantiated directly",
+          "No; it needs exactly one abstract method",
+          "Only if all fields are public",
+          "Only if it is also final"
+        ],
+        "explanation": "The abstract modifier can prevent instantiation even when the class contains no abstract methods."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "¿Puede una clase abstract declarar solo métodos concretos, sin ningún método abstract?",
+        "options": [
+          "Sí; aun así, no se puede instanciar directamente",
+          "No; necesita exactamente un método abstract",
+          "Solo si todos los atributos son public",
+          "Solo si también es final"
+        ],
+        "explanation": "El modificador abstract puede impedir la instanciación aunque la clase no contenga métodos abstractos."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Una classe abstract può dichiarare soltanto metodi concreti, senza alcun metodo abstract?",
+        "options": [
+          "Sì; comunque non può essere istanziata direttamente",
+          "No; richiede esattamente un metodo abstract",
+          "Solo se tutti gli attributi sono public",
+          "Solo se è anche final"
+        ],
+        "explanation": "Il modificatore abstract può impedire l’istanziazione anche quando la classe non contiene metodi astratti."
+      }
+    }
+  },
+  {
+    "id": "abs_q4",
+    "topic": "heranca",
+    "subjects": [
+      "Classes abstratas"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "A classe concreta NaveSolar estende a classe abstrata Nave e implementa mover(). Qual implementação a chamada executa?",
+    "options": [
+      "A implementação de NaveSolar",
+      "Nenhuma, pois a referência tem tipo abstrato",
+      "Um construtor de Nave",
+      "Um método escolhido aleatoriamente"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Uma referência de tipo abstrato pode apontar para uma instância concreta; o objeto determina o método de instância sobrescrito.",
+    "language": "pt",
+    "enabled": true,
+    "code": "Nave nave = new NaveSolar();\nnave.mover();",
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "Concrete class NaveSolar extends abstract class Nave and implements mover(). Which implementation does the call execute?",
+        "options": [
+          "The NaveSolar implementation",
+          "None, because the reference has an abstract type",
+          "A Nave constructor",
+          "A randomly chosen method"
+        ],
+        "explanation": "An abstract-type reference may point to a concrete instance; the object determines the overridden instance method."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "La clase concreta NaveSolar extiende la clase abstracta Nave e implementa mover(). ¿Qué implementación ejecuta la llamada?",
+        "options": [
+          "La implementación de NaveSolar",
+          "Ninguna, porque la referencia tiene tipo abstracto",
+          "Un constructor de Nave",
+          "Un método elegido al azar"
+        ],
+        "explanation": "Una referencia de tipo abstracto puede apuntar a una instancia concreta; el objeto determina el método de instancia sobrescrito."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "La classe concreta NaveSolar estende la classe astratta Nave e implementa mover(). Quale implementazione esegue la chiamata?",
+        "options": [
+          "L’implementazione di NaveSolar",
+          "Nessuna, perché il riferimento ha un tipo astratto",
+          "Un costruttore di Nave",
+          "Un metodo scelto casualmente"
+        ],
+        "explanation": "Un riferimento di tipo astratto può puntare a un’istanza concreta; l’oggetto determina il metodo di istanza ridefinito."
+      }
+    }
+  },
+  {
+    "id": "abs_o1",
+    "topic": "heranca",
+    "subjects": [
+      "Classes abstratas"
+    ],
+    "kind": "order",
+    "title": "Organize a sequência",
+    "prompt": "Ordene: abra a classe abstrata Forma, declare area() e feche a classe.",
+    "options": [
+      "    public abstract double area();",
+      "}",
+      "abstract class Forma {"
+    ],
+    "answer": [
+      2,
+      0,
+      1
+    ],
+    "explanation": "O método abstrato declara um contrato e termina com ponto e vírgula, sem corpo.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Arrange the sequence",
+        "prompt": "Order: open abstract class Forma, declare area(), and close the class.",
+        "options": [
+          "    public abstract double area();",
+          "}",
+          "abstract class Forma {"
+        ],
+        "explanation": "The abstract method declares a contract and ends with a semicolon, without a body."
+      },
+      "es": {
+        "title": "Ordena la secuencia",
+        "prompt": "Ordena: abre la clase abstracta Forma, declara area() y cierra la clase.",
+        "options": [
+          "    public abstract double area();",
+          "}",
+          "abstract class Forma {"
+        ],
+        "explanation": "El método abstracto declara un contrato y termina con punto y coma, sin cuerpo."
+      },
+      "it": {
+        "title": "Ordina la sequenza",
+        "prompt": "Ordina: apri la classe astratta Forma, dichiara area() e chiudi la classe.",
+        "options": [
+          "    public abstract double area();",
+          "}",
+          "abstract class Forma {"
+        ],
+        "explanation": "Il metodo astratto dichiara un contratto e termina con un punto e virgola, senza corpo."
+      }
+    }
+  },
+  {
+    "id": "abs_o2",
+    "topic": "heranca",
+    "subjects": [
+      "Classes abstratas"
+    ],
+    "kind": "order",
+    "title": "Organize a sequência",
+    "prompt": "Forma declara public abstract double area(). Ordene a subclasse: abertura, atributo lado, @Override, método e fechamento.",
+    "options": [
+      "    public double area() { return lado * lado; }",
+      "    private double lado = 2;",
+      "class Quadrado extends Forma {",
+      "}",
+      "    @Override"
+    ],
+    "answer": [
+      2,
+      1,
+      4,
+      0,
+      3
+    ],
+    "explanation": "Quadrado fornece a implementação concreta de area(); o enunciado define a posição do atributo e da anotação.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Arrange the sequence",
+        "prompt": "Forma declares public abstract double area(). Order the subclass: opening, lado field, @Override, method, and closing.",
+        "options": [
+          "    public double area() { return lado * lado; }",
+          "    private double lado = 2;",
+          "class Quadrado extends Forma {",
+          "}",
+          "    @Override"
+        ],
+        "explanation": "Quadrado provides the concrete area() implementation; the prompt specifies where the field and annotation go."
+      },
+      "es": {
+        "title": "Ordena la secuencia",
+        "prompt": "Forma declara public abstract double area(). Ordena la subclase: apertura, atributo lado, @Override, método y cierre.",
+        "options": [
+          "    public double area() { return lado * lado; }",
+          "    private double lado = 2;",
+          "class Quadrado extends Forma {",
+          "}",
+          "    @Override"
+        ],
+        "explanation": "Quadrado proporciona la implementación concreta de area(); el enunciado define la posición del atributo y la anotación."
+      },
+      "it": {
+        "title": "Ordina la sequenza",
+        "prompt": "Forma dichiara public abstract double area(). Ordina la sottoclasse: apertura, attributo lado, @Override, metodo e chiusura.",
+        "options": [
+          "    public double area() { return lado * lado; }",
+          "    private double lado = 2;",
+          "class Quadrado extends Forma {",
+          "}",
+          "    @Override"
+        ],
+        "explanation": "Quadrado fornisce l’implementazione concreta di area(); la consegna definisce la posizione dell’attributo e dell’annotazione."
+      }
+    }
+  },
+  {
+    "id": "abs_m1",
+    "topic": "heranca",
+    "subjects": [
+      "Classes abstratas"
+    ],
+    "kind": "match",
+    "title": "Conecte os conceitos",
+    "prompt": "Associe cada elemento de uma hierarquia abstrata à sua função.",
+    "options": [
+      "Define um contrato sem corpo",
+      "Pode ser instanciada se cumprir os contratos herdados",
+      "Fornece comportamento já implementado"
+    ],
+    "answer": [
+      0,
+      2,
+      1
+    ],
+    "explanation": "Métodos abstratos definem contratos; métodos concretos possuem corpo; subclasses concretas completam as obrigações herdadas.",
+    "language": "pt",
+    "enabled": true,
+    "labels": [
+      "Método abstrato",
+      "Método concreto",
+      "Subclasse concreta"
+    ],
+    "translations": {
+      "en": {
+        "title": "Match the concepts",
+        "prompt": "Match each element of an abstract hierarchy to its role.",
+        "options": [
+          "Defines a contract without a body",
+          "Can be instantiated if inherited contracts are fulfilled",
+          "Provides an already implemented behavior"
+        ],
+        "explanation": "Abstract methods define contracts; concrete methods have bodies; concrete subclasses fulfill inherited obligations.",
+        "labels": [
+          "Abstract method",
+          "Concrete method",
+          "Concrete subclass"
+        ]
+      },
+      "es": {
+        "title": "Relaciona los conceptos",
+        "prompt": "Relaciona cada elemento de una jerarquía abstracta con su función.",
+        "options": [
+          "Define un contrato sin cuerpo",
+          "Puede instanciarse si cumple los contratos heredados",
+          "Proporciona un comportamiento ya implementado"
+        ],
+        "explanation": "Los métodos abstractos definen contratos; los concretos tienen cuerpo; las subclases concretas cumplen las obligaciones heredadas.",
+        "labels": [
+          "Método abstracto",
+          "Método concreto",
+          "Subclase concreta"
+        ]
+      },
+      "it": {
+        "title": "Collega i concetti",
+        "prompt": "Associa ogni elemento di una gerarchia astratta alla sua funzione.",
+        "options": [
+          "Definisce un contratto senza corpo",
+          "Può essere istanziata se soddisfa i contratti ereditati",
+          "Fornisce un comportamento già implementato"
+        ],
+        "explanation": "I metodi astratti definiscono contratti; i metodi concreti hanno un corpo; le sottoclassi concrete soddisfano gli obblighi ereditati.",
+        "labels": [
+          "Metodo astratto",
+          "Metodo concreto",
+          "Sottoclasse concreta"
+        ]
+      }
+    }
+  },
+  {
+    "id": "abs_m2",
+    "topic": "heranca",
+    "subjects": [
+      "Classes abstratas"
+    ],
+    "kind": "match",
+    "title": "Conecte os conceitos",
+    "prompt": "Associe cada declaração ao seu significado em Java.",
+    "options": [
+      "Implementação concreta de uma operação",
+      "Classe que não admite instanciação direta",
+      "Operação sem implementação nessa declaração"
+    ],
+    "answer": [
+      1,
+      2,
+      0
+    ],
+    "explanation": "abstract qualifica classes ou métodos; um método concreto inclui seu corpo de execução.",
+    "language": "pt",
+    "enabled": true,
+    "labels": [
+      "abstract class Nave",
+      "abstract void mover();",
+      "void mover() { }"
+    ],
+    "translations": {
+      "en": {
+        "title": "Match the concepts",
+        "prompt": "Match each declaration to its meaning in Java.",
+        "options": [
+          "Concrete implementation of an operation",
+          "Class that does not allow direct instantiation",
+          "Operation without an implementation in this declaration"
+        ],
+        "explanation": "abstract qualifies classes or methods; a concrete method includes its executable body.",
+        "labels": [
+          "abstract class Nave",
+          "abstract void mover();",
+          "void mover() { }"
+        ]
+      },
+      "es": {
+        "title": "Relaciona los conceptos",
+        "prompt": "Relaciona cada declaración con su significado en Java.",
+        "options": [
+          "Implementación concreta de una operación",
+          "Clase que no permite instanciación directa",
+          "Operación sin implementación en esa declaración"
+        ],
+        "explanation": "abstract califica clases o métodos; un método concreto incluye su cuerpo ejecutable.",
+        "labels": [
+          "abstract class Nave",
+          "abstract void mover();",
+          "void mover() { }"
+        ]
+      },
+      "it": {
+        "title": "Collega i concetti",
+        "prompt": "Associa ogni dichiarazione al suo significato in Java.",
+        "options": [
+          "Implementazione concreta di un’operazione",
+          "Classe che non consente l’istanziazione diretta",
+          "Operazione senza implementazione in questa dichiarazione"
+        ],
+        "explanation": "abstract qualifica classi o metodi; un metodo concreto include il proprio corpo eseguibile.",
+        "labels": [
+          "abstract class Nave",
+          "abstract void mover();",
+          "void mover() { }"
+        ]
+      }
+    }
+  },
+  {
+    "id": "abs_d1",
+    "topic": "heranca",
+    "subjects": [
+      "Classes abstratas"
+    ],
+    "kind": "debug",
+    "title": "Encontre o problema",
+    "prompt": "Qual tentativa de criação é inválida porque Forma é abstrata? Quadrado e Circulo são subclasses concretas.",
+    "options": [
+      "Forma a = new Forma();",
+      "Forma b = new Quadrado();",
+      "Quadrado c = new Quadrado();",
+      "Forma d = new Circulo();"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Não se pode executar new Forma() quando Forma é abstrata; referências Forma podem apontar para subclasses concretas.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Find the problem",
+        "prompt": "Which creation attempt is invalid because Forma is abstract? Quadrado and Circulo are concrete subclasses.",
+        "options": [
+          "Forma a = new Forma();",
+          "Forma b = new Quadrado();",
+          "Quadrado c = new Quadrado();",
+          "Forma d = new Circulo();"
+        ],
+        "explanation": "new Forma() is not allowed when Forma is abstract; Forma references may point to concrete subclasses."
+      },
+      "es": {
+        "title": "Encuentra el problema",
+        "prompt": "¿Qué creación es inválida porque Forma es abstracta? Quadrado y Circulo son subclases concretas.",
+        "options": [
+          "Forma a = new Forma();",
+          "Forma b = new Quadrado();",
+          "Quadrado c = new Quadrado();",
+          "Forma d = new Circulo();"
+        ],
+        "explanation": "No se permite new Forma() cuando Forma es abstracta; las referencias Forma pueden apuntar a subclases concretas."
+      },
+      "it": {
+        "title": "Trova il problema",
+        "prompt": "Quale creazione non è valida perché Forma è astratta? Quadrado e Circulo sono sottoclassi concrete.",
+        "options": [
+          "Forma a = new Forma();",
+          "Forma b = new Quadrado();",
+          "Quadrado c = new Quadrado();",
+          "Forma d = new Circulo();"
+        ],
+        "explanation": "new Forma() non è consentito quando Forma è astratta; i riferimenti Forma possono puntare a sottoclassi concrete."
+      }
+    }
+  },
+  {
+    "id": "abs_d2",
+    "topic": "heranca",
+    "subjects": [
+      "Classes abstratas"
+    ],
+    "kind": "debug",
+    "title": "Encontre o problema",
+    "prompt": "Qual declaração combina modificadores incompatíveis em uma classe de nível superior?",
+    "options": [
+      "abstract final class Nave { }",
+      "abstract class Forma { }",
+      "final class Ponto { }",
+      "class Cor { }"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "abstract permite especialização para completar o modelo, enquanto final proíbe subclasses; a combinação não compila.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Find the problem",
+        "prompt": "Which declaration combines incompatible modifiers on a top-level class?",
+        "options": [
+          "abstract final class Nave { }",
+          "abstract class Forma { }",
+          "final class Ponto { }",
+          "class Cor { }"
+        ],
+        "explanation": "abstract permits specialization to complete the model, while final prohibits subclasses; the combination does not compile."
+      },
+      "es": {
+        "title": "Encuentra el problema",
+        "prompt": "¿Qué declaración combina modificadores incompatibles en una clase de nivel superior?",
+        "options": [
+          "abstract final class Nave { }",
+          "abstract class Forma { }",
+          "final class Ponto { }",
+          "class Cor { }"
+        ],
+        "explanation": "abstract permite la especialización para completar el modelo, mientras final prohíbe subclases; la combinación no compila."
+      },
+      "it": {
+        "title": "Trova il problema",
+        "prompt": "Quale dichiarazione combina modificatori incompatibili in una classe di primo livello?",
+        "options": [
+          "abstract final class Nave { }",
+          "abstract class Forma { }",
+          "final class Ponto { }",
+          "class Cor { }"
+        ],
+        "explanation": "abstract consente la specializzazione per completare il modello, mentre final vieta sottoclassi; la combinazione non compila."
+      }
+    }
+  },
+  {
+    "id": "int_q1",
+    "topic": "heranca",
+    "subjects": [
+      "Interfaces"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Qual declaração indica que Robo assume o contrato da interface Movel?",
+    "options": [
+      "class Robo implements Movel { }",
+      "class Robo extends Movel { }",
+      "interface Robo implements Movel { }",
+      "class Robo imports Movel { }"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Uma classe usa implements para implementar interfaces. Para compilar como concreta, também deve fornecer os métodos exigidos.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "Which declaration states that Robo adopts the contract of interface Movel?",
+        "options": [
+          "class Robo implements Movel { }",
+          "class Robo extends Movel { }",
+          "interface Robo implements Movel { }",
+          "class Robo imports Movel { }"
+        ],
+        "explanation": "A class uses implements to implement interfaces. To compile as concrete, it must also provide the required methods."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "¿Qué declaración indica que Robo asume el contrato de la interfaz Movel?",
+        "options": [
+          "class Robo implements Movel { }",
+          "class Robo extends Movel { }",
+          "interface Robo implements Movel { }",
+          "class Robo imports Movel { }"
+        ],
+        "explanation": "Una clase usa implements para implementar interfaces. Para compilar como concreta también debe proporcionar los métodos exigidos."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Quale dichiarazione indica che Robo assume il contratto dell’interfaccia Movel?",
+        "options": [
+          "class Robo implements Movel { }",
+          "class Robo extends Movel { }",
+          "interface Robo implements Movel { }",
+          "class Robo imports Movel { }"
+        ],
+        "explanation": "Una classe usa implements per implementare interfacce. Per compilare come concreta deve anche fornire i metodi richiesti."
+      }
+    }
+  },
+  {
+    "id": "int_q2",
+    "topic": "heranca",
+    "subjects": [
+      "Interfaces"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Uma classe Java pode implementar as interfaces Movel e Recargavel ao mesmo tempo?",
+    "options": [
+      "Sim, cumprindo os contratos aplicáveis e resolvendo conflitos",
+      "Não; Java permite somente uma interface por classe",
+      "Somente se não estender nenhuma classe",
+      "Somente se ambas forem classes abstratas"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Java admite múltiplas interfaces em uma classe, embora permita estender diretamente apenas uma classe.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "Can a Java class implement interfaces Movel and Recargavel at the same time?",
+        "options": [
+          "Yes, fulfilling applicable contracts and resolving conflicts",
+          "No; Java allows only one interface per class",
+          "Only if it extends no class",
+          "Only if both are abstract classes"
+        ],
+        "explanation": "Java allows a class to implement multiple interfaces, although it may directly extend only one class."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "¿Puede una clase Java implementar las interfaces Movel y Recargavel al mismo tiempo?",
+        "options": [
+          "Sí, cumpliendo los contratos aplicables y resolviendo conflictos",
+          "No; Java permite solo una interfaz por clase",
+          "Solo si no extiende ninguna clase",
+          "Solo si ambas son clases abstractas"
+        ],
+        "explanation": "Java permite implementar varias interfaces, aunque una clase solo puede extender directamente una clase."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Una classe Java può implementare le interfacce Movel e Recargavel contemporaneamente?",
+        "options": [
+          "Sì, soddisfacendo i contratti applicabili e risolvendo i conflitti",
+          "No; Java consente una sola interfaccia per classe",
+          "Solo se non estende alcuna classe",
+          "Solo se entrambe sono classi astratte"
+        ],
+        "explanation": "Java consente a una classe di implementare più interfacce, anche se può estendere direttamente una sola classe."
+      }
+    }
+  },
+  {
+    "id": "int_q3",
+    "topic": "heranca",
+    "subjects": [
+      "Interfaces"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Em uma interface Java, o que identifica um método default?",
+    "options": [
+      "Um método de instância com uma implementação fornecida pela interface",
+      "Um construtor obrigatório de toda classe",
+      "Um atributo que pode ser reatribuído livremente",
+      "Um método que é sempre static e private"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Métodos default têm corpo e podem fornecer comportamento herdado; conflitos entre interfaces podem exigir sobrescrita.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "In a Java interface, what identifies a default method?",
+        "options": [
+          "An instance method with an implementation supplied by the interface",
+          "A required constructor of every class",
+          "A field that may be freely reassigned",
+          "A method that is always static and private"
+        ],
+        "explanation": "Default methods have bodies and may supply inherited behavior; conflicts between interfaces may require overriding."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "En una interfaz Java, ¿qué identifica a un método default?",
+        "options": [
+          "Un método de instancia con una implementación proporcionada por la interfaz",
+          "Un constructor obligatorio de toda clase",
+          "Un atributo que puede reasignarse libremente",
+          "Un método que siempre es static y private"
+        ],
+        "explanation": "Los métodos default tienen cuerpo y pueden aportar comportamiento heredado; los conflictos pueden requerir sobrescritura."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "In un’interfaccia Java, cosa identifica un metodo default?",
+        "options": [
+          "Un metodo di istanza con un’implementazione fornita dall’interfaccia",
+          "Un costruttore obbligatorio di ogni classe",
+          "Un attributo che può essere riassegnato liberamente",
+          "Un metodo che è sempre static e private"
+        ],
+        "explanation": "I metodi default hanno un corpo e possono fornire comportamento ereditato; i conflitti possono richiedere una ridefinizione."
+      }
+    }
+  },
+  {
+    "id": "int_q4",
+    "topic": "heranca",
+    "subjects": [
+      "Interfaces"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "A interface Sensor declara int LIMITE = 10;. Quais modificadores esse campo possui implicitamente?",
+    "options": [
+      "public static final",
+      "private final",
+      "protected static",
+      "public abstract"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Campos declarados em interfaces são implicitamente public, static e final e precisam de inicialização.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "Interface Sensor declares int LIMITE = 10;. Which modifiers does that field implicitly have?",
+        "options": [
+          "public static final",
+          "private final",
+          "protected static",
+          "public abstract"
+        ],
+        "explanation": "Fields declared in interfaces are implicitly public, static, and final and require initialization."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "La interfaz Sensor declara int LIMITE = 10;. ¿Qué modificadores tiene implícitamente ese campo?",
+        "options": [
+          "public static final",
+          "private final",
+          "protected static",
+          "public abstract"
+        ],
+        "explanation": "Los campos de las interfaces son implícitamente public, static y final y requieren inicialización."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "L’interfaccia Sensor dichiara int LIMITE = 10;. Quali modificatori possiede implicitamente questo campo?",
+        "options": [
+          "public static final",
+          "private final",
+          "protected static",
+          "public abstract"
+        ],
+        "explanation": "I campi dichiarati nelle interfacce sono implicitamente public, static e final e richiedono inizializzazione."
+      }
+    }
+  },
+  {
+    "id": "int_o1",
+    "topic": "heranca",
+    "subjects": [
+      "Interfaces"
+    ],
+    "kind": "order",
+    "title": "Organize a sequência",
+    "prompt": "Ordene a declaração de Movel: abra a interface, declare mover() e feche o corpo.",
+    "options": [
+      "    void mover();",
+      "}",
+      "interface Movel {"
+    ],
+    "answer": [
+      2,
+      0,
+      1
+    ],
+    "explanation": "Um método de interface sem private, default ou static é implicitamente public e abstract.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Arrange the sequence",
+        "prompt": "Order the Movel declaration: open the interface, declare mover(), and close the body.",
+        "options": [
+          "    void mover();",
+          "}",
+          "interface Movel {"
+        ],
+        "explanation": "An interface method without private, default, or static is implicitly public and abstract."
+      },
+      "es": {
+        "title": "Ordena la secuencia",
+        "prompt": "Ordena la declaración de Movel: abre la interfaz, declara mover() y cierra el cuerpo.",
+        "options": [
+          "    void mover();",
+          "}",
+          "interface Movel {"
+        ],
+        "explanation": "Un método de interfaz sin private, default o static es implícitamente public y abstract."
+      },
+      "it": {
+        "title": "Ordina la sequenza",
+        "prompt": "Ordina la dichiarazione di Movel: apri l’interfaccia, dichiara mover() e chiudi il corpo.",
+        "options": [
+          "    void mover();",
+          "}",
+          "interface Movel {"
+        ],
+        "explanation": "Un metodo di interfaccia senza private, default o static è implicitamente public e abstract."
+      }
+    }
+  },
+  {
+    "id": "int_o2",
+    "topic": "heranca",
+    "subjects": [
+      "Interfaces"
+    ],
+    "kind": "order",
+    "title": "Organize a sequência",
+    "prompt": "Movel declara void mover(). Ordene a classe: abertura, @Override, implementação pública e fechamento.",
+    "options": [
+      "    public void mover() { }",
+      "class Robo implements Movel {",
+      "}",
+      "    @Override"
+    ],
+    "answer": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "explanation": "A implementação de um método público da interface também deve ser pública.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Arrange the sequence",
+        "prompt": "Movel declares void mover(). Order the class: opening, @Override, public implementation, and closing.",
+        "options": [
+          "    public void mover() { }",
+          "class Robo implements Movel {",
+          "}",
+          "    @Override"
+        ],
+        "explanation": "The implementation of a public interface method must also be public."
+      },
+      "es": {
+        "title": "Ordena la secuencia",
+        "prompt": "Movel declara void mover(). Ordena la clase: apertura, @Override, implementación pública y cierre.",
+        "options": [
+          "    public void mover() { }",
+          "class Robo implements Movel {",
+          "}",
+          "    @Override"
+        ],
+        "explanation": "La implementación de un método público de interfaz también debe ser pública."
+      },
+      "it": {
+        "title": "Ordina la sequenza",
+        "prompt": "Movel dichiara void mover(). Ordina la classe: apertura, @Override, implementazione pubblica e chiusura.",
+        "options": [
+          "    public void mover() { }",
+          "class Robo implements Movel {",
+          "}",
+          "    @Override"
+        ],
+        "explanation": "L’implementazione di un metodo pubblico dell’interfaccia deve essere anch’essa pubblica."
+      }
+    }
+  },
+  {
+    "id": "int_m1",
+    "topic": "heranca",
+    "subjects": [
+      "Interfaces"
+    ],
+    "kind": "match",
+    "title": "Conecte os conceitos",
+    "prompt": "Associe os recursos de uma interface à sua finalidade.",
+    "options": [
+      "Implementação associada à interface, chamada pelo nome dela",
+      "Contrato de operação sem corpo",
+      "Comportamento de instância fornecido com corpo"
+    ],
+    "answer": [
+      1,
+      2,
+      0
+    ],
+    "explanation": "Métodos abstratos definem contratos; default fornece comportamento de instância; static pertence à interface.",
+    "language": "pt",
+    "enabled": true,
+    "labels": [
+      "Método abstrato",
+      "default",
+      "static"
+    ],
+    "translations": {
+      "en": {
+        "title": "Match the concepts",
+        "prompt": "Match interface features to their purpose.",
+        "options": [
+          "Implementation associated with the interface, called by its name",
+          "Operation contract without a body",
+          "Instance behavior supplied with a body"
+        ],
+        "explanation": "Abstract methods define contracts; default supplies instance behavior; static belongs to the interface.",
+        "labels": [
+          "Abstract method",
+          "default",
+          "static"
+        ]
+      },
+      "es": {
+        "title": "Relaciona los conceptos",
+        "prompt": "Relaciona los recursos de una interfaz con su finalidad.",
+        "options": [
+          "Implementación asociada a la interfaz, invocada por su nombre",
+          "Contrato de operación sin cuerpo",
+          "Comportamiento de instancia proporcionado con cuerpo"
+        ],
+        "explanation": "Los métodos abstractos definen contratos; default proporciona comportamiento de instancia; static pertenece a la interfaz.",
+        "labels": [
+          "Método abstracto",
+          "default",
+          "static"
+        ]
+      },
+      "it": {
+        "title": "Collega i concetti",
+        "prompt": "Associa le funzionalità di un’interfaccia al loro scopo.",
+        "options": [
+          "Implementazione associata all’interfaccia, richiamata tramite il suo nome",
+          "Contratto di operazione senza corpo",
+          "Comportamento di istanza fornito con un corpo"
+        ],
+        "explanation": "I metodi astratti definiscono contratti; default fornisce comportamento di istanza; static appartiene all’interfaccia.",
+        "labels": [
+          "Metodo astratto",
+          "default",
+          "static"
+        ]
+      }
+    }
+  },
+  {
+    "id": "int_m2",
+    "topic": "heranca",
+    "subjects": [
+      "Interfaces"
+    ],
+    "kind": "match",
+    "title": "Conecte os conceitos",
+    "prompt": "Associe cada trecho Java à relação que ele declara.",
+    "options": [
+      "Uma interface especializa outra interface",
+      "Uma referência usa o contrato de uma implementação concreta",
+      "Uma classe implementa uma interface"
+    ],
+    "answer": [
+      2,
+      0,
+      1
+    ],
+    "explanation": "Classes usam implements; interfaces usam extends para especializar interfaces; referências de interface permitem polimorfismo.",
+    "language": "pt",
+    "enabled": true,
+    "labels": [
+      "class Robo implements Movel",
+      "interface Voador extends Movel",
+      "Movel m = new Robo();"
+    ],
+    "translations": {
+      "en": {
+        "title": "Match the concepts",
+        "prompt": "Match each Java fragment to the relationship it declares.",
+        "options": [
+          "An interface specializes another interface",
+          "A reference uses the contract of a concrete implementation",
+          "A class implements an interface"
+        ],
+        "explanation": "Classes use implements; interfaces use extends to specialize interfaces; interface references allow polymorphism.",
+        "labels": [
+          "class Robo implements Movel",
+          "interface Voador extends Movel",
+          "Movel m = new Robo();"
+        ]
+      },
+      "es": {
+        "title": "Relaciona los conceptos",
+        "prompt": "Relaciona cada fragmento Java con la relación que declara.",
+        "options": [
+          "Una interfaz especializa otra interfaz",
+          "Una referencia usa el contrato de una implementación concreta",
+          "Una clase implementa una interfaz"
+        ],
+        "explanation": "Las clases usan implements; las interfaces usan extends para especializar interfaces; sus referencias permiten polimorfismo.",
+        "labels": [
+          "class Robo implements Movel",
+          "interface Voador extends Movel",
+          "Movel m = new Robo();"
+        ]
+      },
+      "it": {
+        "title": "Collega i concetti",
+        "prompt": "Associa ogni frammento Java alla relazione che dichiara.",
+        "options": [
+          "Un’interfaccia specializza un’altra interfaccia",
+          "Un riferimento usa il contratto di un’implementazione concreta",
+          "Una classe implementa un’interfaccia"
+        ],
+        "explanation": "Le classi usano implements; le interfacce usano extends per specializzare interfacce; i riferimenti di interfaccia consentono polimorfismo.",
+        "labels": [
+          "class Robo implements Movel",
+          "interface Voador extends Movel",
+          "Movel m = new Robo();"
+        ]
+      }
+    }
+  },
+  {
+    "id": "int_d1",
+    "topic": "heranca",
+    "subjects": [
+      "Interfaces"
+    ],
+    "kind": "debug",
+    "title": "Encontre o problema",
+    "prompt": "Movel declara void mover(). Qual método, usado como implementação em uma classe concreta, reduz indevidamente a visibilidade?",
+    "options": [
+      "private void mover() { }",
+      "public void mover() { }",
+      "public final void mover() { }",
+      "public synchronized void mover() { }"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "mover() é public na interface. Uma implementação private não cumpre esse contrato público.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Find the problem",
+        "prompt": "Movel declares void mover(). Which method, used as an implementation in a concrete class, improperly reduces visibility?",
+        "options": [
+          "private void mover() { }",
+          "public void mover() { }",
+          "public final void mover() { }",
+          "public synchronized void mover() { }"
+        ],
+        "explanation": "mover() is public in the interface. A private implementation does not fulfill that public contract."
+      },
+      "es": {
+        "title": "Encuentra el problema",
+        "prompt": "Movel declara void mover(). ¿Qué método, usado como implementación en una clase concreta, reduce indebidamente la visibilidad?",
+        "options": [
+          "private void mover() { }",
+          "public void mover() { }",
+          "public final void mover() { }",
+          "public synchronized void mover() { }"
+        ],
+        "explanation": "mover() es public en la interfaz. Una implementación private no cumple ese contrato público."
+      },
+      "it": {
+        "title": "Trova il problema",
+        "prompt": "Movel dichiara void mover(). Quale metodo, usato come implementazione in una classe concreta, riduce indebitamente la visibilità?",
+        "options": [
+          "private void mover() { }",
+          "public void mover() { }",
+          "public final void mover() { }",
+          "public synchronized void mover() { }"
+        ],
+        "explanation": "mover() è public nell’interfaccia. Un’implementazione private non soddisfa tale contratto pubblico."
+      }
+    }
+  },
+  {
+    "id": "int_d2",
+    "topic": "heranca",
+    "subjects": [
+      "Interfaces"
+    ],
+    "kind": "debug",
+    "title": "Encontre o problema",
+    "prompt": "Movel e Recargavel são interfaces; Robo é uma classe concreta que implementa ambas. Qual declaração de classe usa a palavra-chave errada?",
+    "options": [
+      "class Drone extends Movel { }",
+      "class Drone implements Movel { public void mover() { } }",
+      "abstract class Base implements Movel { }",
+      "class Drone extends Robo { }"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Para implementar uma interface, uma classe usa implements. extends entre classes expressa herança de classe.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Find the problem",
+        "prompt": "Movel and Recargavel are interfaces; Robo is a concrete class implementing both. Which class declaration uses the wrong keyword?",
+        "options": [
+          "class Drone extends Movel { }",
+          "class Drone implements Movel { public void mover() { } }",
+          "abstract class Base implements Movel { }",
+          "class Drone extends Robo { }"
+        ],
+        "explanation": "A class uses implements to implement an interface. extends between classes expresses class inheritance."
+      },
+      "es": {
+        "title": "Encuentra el problema",
+        "prompt": "Movel y Recargavel son interfaces; Robo es una clase concreta que implementa ambas. ¿Qué declaración de clase usa la palabra clave incorrecta?",
+        "options": [
+          "class Drone extends Movel { }",
+          "class Drone implements Movel { public void mover() { } }",
+          "abstract class Base implements Movel { }",
+          "class Drone extends Robo { }"
+        ],
+        "explanation": "Una clase usa implements para implementar una interfaz. extends entre clases expresa herencia de clase."
+      },
+      "it": {
+        "title": "Trova il problema",
+        "prompt": "Movel e Recargavel sono interfacce; Robo è una classe concreta che le implementa entrambe. Quale dichiarazione di classe usa la parola chiave errata?",
+        "options": [
+          "class Drone extends Movel { }",
+          "class Drone implements Movel { public void mover() { } }",
+          "abstract class Base implements Movel { }",
+          "class Drone extends Robo { }"
+        ],
+        "explanation": "Una classe usa implements per implementare un’interfaccia. extends tra classi esprime ereditarietà di classe."
+      }
+    }
+  },
+  {
+    "id": "fin_q1",
+    "topic": "fundamentos",
+    "subjects": [
+      "Modificador final"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Após final int limite = 5;, qual instrução não compila por tentar reatribuir a variável?",
+    "options": [
+      "limite = 8;",
+      "System.out.println(limite);",
+      "int dobro = limite * 2;",
+      "boolean positivo = limite > 0;"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Uma variável final só pode receber uma atribuição; ler seu valor ou usá-lo em expressões continua permitido.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "After final int limite = 5;, which statement fails to compile because it tries to reassign the variable?",
+        "options": [
+          "limite = 8;",
+          "System.out.println(limite);",
+          "int dobro = limite * 2;",
+          "boolean positivo = limite > 0;"
+        ],
+        "explanation": "A final variable can be assigned only once; reading its value or using it in expressions remains allowed."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "Después de final int limite = 5;, ¿qué instrucción no compila por intentar reasignar la variable?",
+        "options": [
+          "limite = 8;",
+          "System.out.println(limite);",
+          "int dobro = limite * 2;",
+          "boolean positivo = limite > 0;"
+        ],
+        "explanation": "Una variable final solo puede asignarse una vez; se permite leer su valor o usarlo en expresiones."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Dopo final int limite = 5;, quale istruzione non compila perché tenta di riassegnare la variabile?",
+        "options": [
+          "limite = 8;",
+          "System.out.println(limite);",
+          "int dobro = limite * 2;",
+          "boolean positivo = limite > 0;"
+        ],
+        "explanation": "Una variabile final può essere assegnata una sola volta; leggerne il valore o usarla in espressioni rimane consentito."
+      }
+    }
+  },
+  {
+    "id": "fin_q2",
+    "topic": "fundamentos",
+    "subjects": [
+      "Modificador final"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Uma variável final referencia um objeto mutável. O que final impede nessa variável?",
+    "options": [
+      "Reatribuir a referência a outro objeto",
+      "Toda alteração do estado interno do objeto",
+      "Chamar métodos públicos do objeto",
+      "Ler os atributos acessíveis do objeto"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "final fixa a referência, mas não torna automaticamente imutável o objeto referenciado.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "A final variable references a mutable object. What does final prevent for that variable?",
+        "options": [
+          "Reassigning the reference to another object",
+          "Every change to the object’s internal state",
+          "Calling the object’s public methods",
+          "Reading the object’s accessible fields"
+        ],
+        "explanation": "final fixes the reference but does not automatically make the referenced object immutable."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "Una variable final referencia un objeto mutable. ¿Qué impide final en esa variable?",
+        "options": [
+          "Reasignar la referencia a otro objeto",
+          "Cualquier cambio del estado interno del objeto",
+          "Llamar a métodos públicos del objeto",
+          "Leer los atributos accesibles del objeto"
+        ],
+        "explanation": "final fija la referencia, pero no vuelve automáticamente inmutable al objeto referenciado."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Una variabile final fa riferimento a un oggetto mutabile. Cosa impedisce final per quella variabile?",
+        "options": [
+          "Riassegnare il riferimento a un altro oggetto",
+          "Qualsiasi modifica dello stato interno dell’oggetto",
+          "Richiamare i metodi pubblici dell’oggetto",
+          "Leggere gli attributi accessibili dell’oggetto"
+        ],
+        "explanation": "final fissa il riferimento, ma non rende automaticamente immutabile l’oggetto referenziato."
+      }
+    }
+  },
+  {
+    "id": "fin_q3",
+    "topic": "fundamentos",
+    "subjects": [
+      "Modificador final"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Um atributo de instância final sem inicializador pode receber seu valor no construtor?",
+    "options": [
+      "Sim, desde que cada caminho normal de construção o inicialize exatamente uma vez",
+      "Não; final só pode ser usado em variáveis locais",
+      "Sim, e depois pode ser reatribuído em qualquer método",
+      "Somente se também for static"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Um atributo final em branco deve ser definitivamente inicializado durante a construção e não pode receber nova atribuição depois.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "Can an uninitialized final instance field receive its value in the constructor?",
+        "options": [
+          "Yes, provided each normal construction path initializes it exactly once",
+          "No; final can only be used on local variables",
+          "Yes, and it may then be reassigned in any method",
+          "Only if it is also static"
+        ],
+        "explanation": "A blank final instance field must be definitely assigned during construction and cannot be reassigned afterwards."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "¿Puede un atributo de instancia final sin inicializador recibir su valor en el constructor?",
+        "options": [
+          "Sí, si cada camino normal de construcción lo inicializa exactamente una vez",
+          "No; final solo puede usarse en variables locales",
+          "Sí, y después puede reasignarse en cualquier método",
+          "Solo si también es static"
+        ],
+        "explanation": "Un atributo final en blanco debe inicializarse definitivamente durante la construcción y no puede reasignarse después."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Un attributo di istanza final senza inizializzatore può ricevere il proprio valore nel costruttore?",
+        "options": [
+          "Sì, purché ogni percorso normale di costruzione lo inizializzi esattamente una volta",
+          "No; final può essere usato soltanto su variabili locali",
+          "Sì, e poi può essere riassegnato in qualsiasi metodo",
+          "Solo se è anche static"
+        ],
+        "explanation": "Un attributo di istanza final non inizializzato deve essere assegnato durante la costruzione e non può essere riassegnato in seguito."
+      }
+    }
+  },
+  {
+    "id": "fin_q4",
+    "topic": "fundamentos",
+    "subjects": [
+      "Modificador final"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "O array foi criado com final int[] valores = {1, 2};. Qual alteração continua permitida?",
+    "options": [
+      "valores[0] = 9;",
+      "valores = new int[2];",
+      "valores = null;",
+      "valores = new int[] {3, 4};"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "O conteúdo do array pode mudar; final impede reatribuir a variável valores a outro array ou a null.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "An array is created with final int[] valores = {1, 2};. Which change is still allowed?",
+        "options": [
+          "valores[0] = 9;",
+          "valores = new int[2];",
+          "valores = null;",
+          "valores = new int[] {3, 4};"
+        ],
+        "explanation": "The array contents may change; final prevents reassigning valores to another array or to null."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "Se crea un array con final int[] valores = {1, 2};. ¿Qué cambio sigue permitido?",
+        "options": [
+          "valores[0] = 9;",
+          "valores = new int[2];",
+          "valores = null;",
+          "valores = new int[] {3, 4};"
+        ],
+        "explanation": "El contenido del array puede cambiar; final impide reasignar valores a otro array o a null."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Un array viene creato con final int[] valores = {1, 2};. Quale modifica rimane consentita?",
+        "options": [
+          "valores[0] = 9;",
+          "valores = new int[2];",
+          "valores = null;",
+          "valores = new int[] {3, 4};"
+        ],
+        "explanation": "Il contenuto dell’array può cambiare; final impedisce di riassegnare valores a un altro array o a null."
+      }
+    }
+  },
+  {
+    "id": "fin_o1",
+    "topic": "fundamentos",
+    "subjects": [
+      "Modificador final"
+    ],
+    "kind": "order",
+    "title": "Organize a sequência",
+    "prompt": "Ordene: declare a variável final sem valor, inicialize-a e só então imprima seu valor.",
+    "options": [
+      "System.out.println(limite);",
+      "limite = 5;",
+      "final int limite;"
+    ],
+    "answer": [
+      2,
+      1,
+      0
+    ],
+    "explanation": "A variável local final precisa ser definitivamente atribuída antes da leitura e não pode ser reatribuída.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Arrange the sequence",
+        "prompt": "Order: declare the final variable without a value, initialize it, and only then print its value.",
+        "options": [
+          "System.out.println(limite);",
+          "limite = 5;",
+          "final int limite;"
+        ],
+        "explanation": "A final local variable must be definitely assigned before reading and cannot be reassigned."
+      },
+      "es": {
+        "title": "Ordena la secuencia",
+        "prompt": "Ordena: declara la variable final sin valor, inicialízala y después imprime su valor.",
+        "options": [
+          "System.out.println(limite);",
+          "limite = 5;",
+          "final int limite;"
+        ],
+        "explanation": "Una variable local final debe asignarse definitivamente antes de leerla y no puede reasignarse."
+      },
+      "it": {
+        "title": "Ordina la sequenza",
+        "prompt": "Ordina: dichiara la variabile final senza valore, inizializzala e soltanto dopo stampane il valore.",
+        "options": [
+          "System.out.println(limite);",
+          "limite = 5;",
+          "final int limite;"
+        ],
+        "explanation": "Una variabile locale final deve essere assegnata prima della lettura e non può essere riassegnata."
+      }
+    }
+  },
+  {
+    "id": "fin_o2",
+    "topic": "fundamentos",
+    "subjects": [
+      "Modificador final"
+    ],
+    "kind": "order",
+    "title": "Organize a sequência",
+    "prompt": "Organize Sensor: abra a classe, declare o atributo final, escreva o construtor que o inicializa e feche a classe.",
+    "options": [
+      "    Sensor(int id) { this.id = id; }",
+      "}",
+      "class Sensor {",
+      "    private final int id;"
+    ],
+    "answer": [
+      2,
+      3,
+      0,
+      1
+    ],
+    "explanation": "O atributo final recebe o argumento do construtor uma única vez para cada instância criada.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Arrange the sequence",
+        "prompt": "Arrange Sensor: open the class, declare the final field, write the constructor initializing it, and close the class.",
+        "options": [
+          "    Sensor(int id) { this.id = id; }",
+          "}",
+          "class Sensor {",
+          "    private final int id;"
+        ],
+        "explanation": "The final field receives the constructor argument once for each instance created."
+      },
+      "es": {
+        "title": "Ordena la secuencia",
+        "prompt": "Organiza Sensor: abre la clase, declara el atributo final, escribe el constructor que lo inicializa y cierra la clase.",
+        "options": [
+          "    Sensor(int id) { this.id = id; }",
+          "}",
+          "class Sensor {",
+          "    private final int id;"
+        ],
+        "explanation": "El atributo final recibe el argumento del constructor una vez por cada instancia creada."
+      },
+      "it": {
+        "title": "Ordina la sequenza",
+        "prompt": "Organizza Sensor: apri la classe, dichiara l’attributo final, scrivi il costruttore che lo inizializza e chiudi la classe.",
+        "options": [
+          "    Sensor(int id) { this.id = id; }",
+          "}",
+          "class Sensor {",
+          "    private final int id;"
+        ],
+        "explanation": "L’attributo final riceve l’argomento del costruttore una sola volta per ogni istanza creata."
+      }
+    }
+  },
+  {
+    "id": "fin_m1",
+    "topic": "fundamentos",
+    "subjects": [
+      "Modificador final"
+    ],
+    "kind": "match",
+    "title": "Conecte os conceitos",
+    "prompt": "Associe cada uso de final à restrição que ele estabelece.",
+    "options": [
+      "Impede subclasses",
+      "Impede nova atribuição à variável",
+      "Impede sobrescrever o método"
+    ],
+    "answer": [
+      1,
+      2,
+      0
+    ],
+    "explanation": "O efeito de final depende do alvo: variável não é reatribuída, método não é sobrescrito e classe não tem subclasses.",
+    "language": "pt",
+    "enabled": true,
+    "labels": [
+      "Variável final",
+      "Método final",
+      "Classe final"
+    ],
+    "translations": {
+      "en": {
+        "title": "Match the concepts",
+        "prompt": "Match each use of final to the restriction it establishes.",
+        "options": [
+          "Prevents subclasses",
+          "Prevents reassignment of the variable",
+          "Prevents overriding the method"
+        ],
+        "explanation": "The effect of final depends on its target: a variable is not reassigned, a method is not overridden, and a class has no subclasses.",
+        "labels": [
+          "final variable",
+          "final method",
+          "final class"
+        ]
+      },
+      "es": {
+        "title": "Relaciona los conceptos",
+        "prompt": "Relaciona cada uso de final con la restricción que establece.",
+        "options": [
+          "Impide subclases",
+          "Impide reasignar la variable",
+          "Impide sobrescribir el método"
+        ],
+        "explanation": "El efecto de final depende del elemento: la variable no se reasigna, el método no se sobrescribe y la clase no tiene subclases.",
+        "labels": [
+          "Variable final",
+          "Método final",
+          "Clase final"
+        ]
+      },
+      "it": {
+        "title": "Collega i concetti",
+        "prompt": "Associa ogni uso di final al vincolo che stabilisce.",
+        "options": [
+          "Impedisce sottoclassi",
+          "Impedisce di riassegnare la variabile",
+          "Impedisce di ridefinire il metodo"
+        ],
+        "explanation": "L’effetto di final dipende dall’elemento: la variabile non viene riassegnata, il metodo non viene ridefinito e la classe non ha sottoclassi.",
+        "labels": [
+          "Variabile final",
+          "Metodo final",
+          "Classe final"
+        ]
+      }
+    }
+  },
+  {
+    "id": "fin_m2",
+    "topic": "fundamentos",
+    "subjects": [
+      "Modificador final"
+    ],
+    "kind": "match",
+    "title": "Conecte os conceitos",
+    "prompt": "Associe a declaração à característica correspondente.",
+    "options": [
+      "Referência fixa para um objeto cujo estado pode mudar",
+      "Variável local com uma única atribuição permitida",
+      "Campo da classe não reatribuível após a inicialização"
+    ],
+    "answer": [
+      1,
+      0,
+      2
+    ],
+    "explanation": "final em uma referência não implica imutabilidade; static final associa o campo à classe e impede reatribuição.",
+    "language": "pt",
+    "enabled": true,
+    "labels": [
+      "final int limite = 5;",
+      "final StringBuilder texto = new StringBuilder();",
+      "static final int MAXIMO = 10;"
+    ],
+    "translations": {
+      "en": {
+        "title": "Match the concepts",
+        "prompt": "Match each declaration to its corresponding characteristic.",
+        "options": [
+          "Fixed reference to an object whose state may change",
+          "Local variable allowing a single assignment",
+          "Class field that cannot be reassigned after initialization"
+        ],
+        "explanation": "final on a reference does not imply immutability; static final associates the field with the class and prevents reassignment.",
+        "labels": [
+          "final int limite = 5;",
+          "final StringBuilder texto = new StringBuilder();",
+          "static final int MAXIMO = 10;"
+        ]
+      },
+      "es": {
+        "title": "Relaciona los conceptos",
+        "prompt": "Relaciona cada declaración con su característica correspondiente.",
+        "options": [
+          "Referencia fija a un objeto cuyo estado puede cambiar",
+          "Variable local que permite una sola asignación",
+          "Campo de clase que no se reasigna tras la inicialización"
+        ],
+        "explanation": "final en una referencia no implica inmutabilidad; static final asocia el campo a la clase e impide reasignarlo.",
+        "labels": [
+          "final int limite = 5;",
+          "final StringBuilder texto = new StringBuilder();",
+          "static final int MAXIMO = 10;"
+        ]
+      },
+      "it": {
+        "title": "Collega i concetti",
+        "prompt": "Associa ogni dichiarazione alla caratteristica corrispondente.",
+        "options": [
+          "Riferimento fisso a un oggetto il cui stato può cambiare",
+          "Variabile locale che consente una sola assegnazione",
+          "Campo di classe che non può essere riassegnato dopo l’inizializzazione"
+        ],
+        "explanation": "final su un riferimento non implica immutabilità; static final associa il campo alla classe e ne impedisce la riassegnazione.",
+        "labels": [
+          "final int limite = 5;",
+          "final StringBuilder texto = new StringBuilder();",
+          "static final int MAXIMO = 10;"
+        ]
+      }
+    }
+  },
+  {
+    "id": "fin_d1",
+    "topic": "fundamentos",
+    "subjects": [
+      "Modificador final"
+    ],
+    "kind": "debug",
+    "title": "Encontre o problema",
+    "prompt": "Após final StringBuilder texto = new StringBuilder();, qual instrução tenta reatribuir a referência final?",
+    "options": [
+      "texto = new StringBuilder();",
+      "texto.append(\"A\");",
+      "System.out.println(texto.length());",
+      "texto.setLength(0);"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "append e setLength alteram o objeto; a atribuição a texto tenta trocar a referência e não compila.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Find the problem",
+        "prompt": "After final StringBuilder texto = new StringBuilder();, which statement attempts to reassign the final reference?",
+        "options": [
+          "texto = new StringBuilder();",
+          "texto.append(\"A\");",
+          "System.out.println(texto.length());",
+          "texto.setLength(0);"
+        ],
+        "explanation": "append and setLength change the object; assigning to texto attempts to replace the reference and does not compile."
+      },
+      "es": {
+        "title": "Encuentra el problema",
+        "prompt": "Después de final StringBuilder texto = new StringBuilder();, ¿qué instrucción intenta reasignar la referencia final?",
+        "options": [
+          "texto = new StringBuilder();",
+          "texto.append(\"A\");",
+          "System.out.println(texto.length());",
+          "texto.setLength(0);"
+        ],
+        "explanation": "append y setLength modifican el objeto; asignar a texto intenta sustituir la referencia y no compila."
+      },
+      "it": {
+        "title": "Trova il problema",
+        "prompt": "Dopo final StringBuilder texto = new StringBuilder();, quale istruzione tenta di riassegnare il riferimento final?",
+        "options": [
+          "texto = new StringBuilder();",
+          "texto.append(\"A\");",
+          "System.out.println(texto.length());",
+          "texto.setLength(0);"
+        ],
+        "explanation": "append e setLength modificano l’oggetto; assegnare a texto tenta di sostituire il riferimento e non compila."
+      }
+    }
+  },
+  {
+    "id": "fin_d2",
+    "topic": "fundamentos",
+    "subjects": [
+      "Modificador final"
+    ],
+    "kind": "debug",
+    "title": "Encontre o problema",
+    "prompt": "O atributo id é final e já foi inicializado no construtor. Qual método tenta alterá-lo de forma proibida?",
+    "options": [
+      "void trocarId(int novo) { this.id = novo; }",
+      "int getId() { return id; }",
+      "boolean temId(int valor) { return id == valor; }",
+      "String descrever() { return \"ID:\" + id; }"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Um atributo final inicializado não pode ser reatribuído por um setter; consultar seu valor é permitido.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Find the problem",
+        "prompt": "Field id is final and has already been initialized in the constructor. Which method attempts a prohibited change?",
+        "options": [
+          "void trocarId(int novo) { this.id = novo; }",
+          "int getId() { return id; }",
+          "boolean temId(int valor) { return id == valor; }",
+          "String descrever() { return \"ID:\" + id; }"
+        ],
+        "explanation": "An initialized final field cannot be reassigned by a setter; reading its value is allowed."
+      },
+      "es": {
+        "title": "Encuentra el problema",
+        "prompt": "El atributo id es final y ya se inicializó en el constructor. ¿Qué método intenta modificarlo de forma prohibida?",
+        "options": [
+          "void trocarId(int novo) { this.id = novo; }",
+          "int getId() { return id; }",
+          "boolean temId(int valor) { return id == valor; }",
+          "String descrever() { return \"ID:\" + id; }"
+        ],
+        "explanation": "Un atributo final inicializado no puede reasignarse mediante un setter; se permite consultar su valor."
+      },
+      "it": {
+        "title": "Trova il problema",
+        "prompt": "L’attributo id è final ed è già stato inizializzato nel costruttore. Quale metodo tenta una modifica vietata?",
+        "options": [
+          "void trocarId(int novo) { this.id = novo; }",
+          "int getId() { return id; }",
+          "boolean temId(int valor) { return id == valor; }",
+          "String descrever() { return \"ID:\" + id; }"
+        ],
+        "explanation": "Un attributo final inizializzato non può essere riassegnato da un setter; è consentito leggerne il valore."
+      }
+    }
+  },
+  {
+    "id": "sta_q1",
+    "topic": "fundamentos",
+    "subjects": [
+      "Membros static"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Dois objetos da mesma classe acessam o mesmo atributo static. A qual entidade esse atributo pertence?",
+    "options": [
+      "À classe, compartilhado entre suas instâncias",
+      "Separadamente a cada objeto",
+      "Apenas à primeira variável local",
+      "Ao último construtor executado"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Um atributo static é uma variável da classe; não existe uma cópia independente dele para cada objeto.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "Two objects of the same class access the same static field. Which entity owns that field?",
+        "options": [
+          "To the class, shared by its instances",
+          "Separately to each object",
+          "Only to the first local variable",
+          "To the last constructor executed"
+        ],
+        "explanation": "A static field is a class variable; it does not have an independent copy for each object."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "Dos objetos de la misma clase acceden al mismo atributo static. ¿A qué entidad pertenece ese atributo?",
+        "options": [
+          "A la clase, compartido entre sus instancias",
+          "Por separado a cada objeto",
+          "Solo a la primera variable local",
+          "Al último constructor ejecutado"
+        ],
+        "explanation": "Un atributo static es una variable de clase; no existe una copia independiente para cada objeto."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Due oggetti della stessa classe accedono allo stesso attributo static. A quale entità appartiene l’attributo?",
+        "options": [
+          "Alla classe, condiviso tra le sue istanze",
+          "Separatamente a ogni oggetto",
+          "Soltanto alla prima variabile locale",
+          "All’ultimo costruttore eseguito"
+        ],
+        "explanation": "Un attributo static è una variabile di classe; non esiste una copia indipendente per ogni oggetto."
+      }
+    }
+  },
+  {
+    "id": "sta_q2",
+    "topic": "fundamentos",
+    "subjects": [
+      "Membros static"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Util declara public static int dobro(int n). Qual chamada usa diretamente o nome da classe?",
+    "options": [
+      "Util.dobro(4);",
+      "new dobro(4);",
+      "static.dobro(4);",
+      "dobro.Util(4);"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Um método static acessível pode ser chamado pelo nome da classe, sem criar uma instância.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "Util declares public static int dobro(int n). Which call directly uses the class name?",
+        "options": [
+          "Util.dobro(4);",
+          "new dobro(4);",
+          "static.dobro(4);",
+          "dobro.Util(4);"
+        ],
+        "explanation": "An accessible static method can be called through the class name without creating an instance."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "Util declara public static int dobro(int n). ¿Qué llamada usa directamente el nombre de la clase?",
+        "options": [
+          "Util.dobro(4);",
+          "new dobro(4);",
+          "static.dobro(4);",
+          "dobro.Util(4);"
+        ],
+        "explanation": "Un método static accesible puede llamarse mediante el nombre de la clase sin crear una instancia."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Util dichiara public static int dobro(int n). Quale chiamata usa direttamente il nome della classe?",
+        "options": [
+          "Util.dobro(4);",
+          "new dobro(4);",
+          "static.dobro(4);",
+          "dobro.Util(4);"
+        ],
+        "explanation": "Un metodo static accessibile può essere richiamato tramite il nome della classe senza creare un’istanza."
+      }
+    }
+  },
+  {
+    "id": "sta_q3",
+    "topic": "fundamentos",
+    "subjects": [
+      "Membros static"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Dentro de um método static, por que this não pode ser usado?",
+    "options": [
+      "Não há uma instância atual associada à execução desse método",
+      "Porque todo método static é abstract",
+      "Porque todo atributo é final",
+      "Porque métodos static só retornam void"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "O contexto static não possui this. Para acessar estado de instância, é preciso uma referência explícita a um objeto.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "Why can this not be used inside a static method?",
+        "options": [
+          "There is no current instance associated with that method execution",
+          "Because every static method is abstract",
+          "Because every field is final",
+          "Because static methods only return void"
+        ],
+        "explanation": "A static context has no this. Accessing instance state requires an explicit object reference."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "¿Por qué no se puede usar this dentro de un método static?",
+        "options": [
+          "No hay una instancia actual asociada a la ejecución de ese método",
+          "Porque todo método static es abstract",
+          "Porque todo atributo es final",
+          "Porque los métodos static solo devuelven void"
+        ],
+        "explanation": "El contexto static no tiene this. Para acceder al estado de instancia se necesita una referencia explícita a un objeto."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Perché this non può essere usato all’interno di un metodo static?",
+        "options": [
+          "Non esiste un’istanza corrente associata all’esecuzione di quel metodo",
+          "Perché ogni metodo static è abstract",
+          "Perché ogni attributo è final",
+          "Perché i metodi static restituiscono soltanto void"
+        ],
+        "explanation": "Il contesto static non possiede this. Per accedere allo stato di istanza serve un riferimento esplicito a un oggetto."
+      }
+    }
+  },
+  {
+    "id": "sta_q4",
+    "topic": "fundamentos",
+    "subjects": [
+      "Membros static"
+    ],
+    "kind": "quiz",
+    "title": "Desafio de conhecimento",
+    "prompt": "Contador.total começa em zero e o construtor o incrementa uma vez. Após criar dois objetos, qual é o valor de Contador.total?",
+    "options": [
+      "2",
+      "0",
+      "1",
+      "4"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Os dois construtores incrementam o mesmo campo static; o total compartilhado passa de zero para dois.",
+    "language": "pt",
+    "enabled": true,
+    "code": "class Contador {\n  static int total = 0;\n  Contador() { total++; }\n  public static void main(String[] args) {\n    new Contador();\n    new Contador();\n    System.out.println(Contador.total);\n  }\n}",
+    "translations": {
+      "en": {
+        "title": "Knowledge challenge",
+        "prompt": "Contador.total starts at zero, and the constructor increments it once. After creating two objects, what is Contador.total?",
+        "options": [
+          "2",
+          "0",
+          "1",
+          "4"
+        ],
+        "explanation": "Both constructor calls increment the same static field; the shared total changes from zero to two."
+      },
+      "es": {
+        "title": "Desafío de conocimiento",
+        "prompt": "Contador.total empieza en cero y el constructor lo incrementa una vez. Después de crear dos objetos, ¿cuál es Contador.total?",
+        "options": [
+          "2",
+          "0",
+          "1",
+          "4"
+        ],
+        "explanation": "Ambas llamadas al constructor incrementan el mismo campo static; el total compartido pasa de cero a dos."
+      },
+      "it": {
+        "title": "Sfida di conoscenza",
+        "prompt": "Contador.total parte da zero e il costruttore lo incrementa una volta. Dopo aver creato due oggetti, quanto vale Contador.total?",
+        "options": [
+          "2",
+          "0",
+          "1",
+          "4"
+        ],
+        "explanation": "Entrambe le chiamate al costruttore incrementano lo stesso campo static; il totale condiviso passa da zero a due."
+      }
+    }
+  },
+  {
+    "id": "sta_o1",
+    "topic": "fundamentos",
+    "subjects": [
+      "Membros static"
+    ],
+    "kind": "order",
+    "title": "Organize a sequência",
+    "prompt": "Organize Util: abra a classe, declare dobro como método static e feche a classe.",
+    "options": [
+      "    static int dobro(int n) { return n * 2; }",
+      "}",
+      "class Util {"
+    ],
+    "answer": [
+      2,
+      0,
+      1
+    ],
+    "explanation": "O método static pertence à classe e pode usar o parâmetro n sem depender de um objeto atual.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Arrange the sequence",
+        "prompt": "Arrange Util: open the class, declare dobro as a static method, and close the class.",
+        "options": [
+          "    static int dobro(int n) { return n * 2; }",
+          "}",
+          "class Util {"
+        ],
+        "explanation": "The static method belongs to the class and can use parameter n without depending on a current object."
+      },
+      "es": {
+        "title": "Ordena la secuencia",
+        "prompt": "Organiza Util: abre la clase, declara dobro como método static y cierra la clase.",
+        "options": [
+          "    static int dobro(int n) { return n * 2; }",
+          "}",
+          "class Util {"
+        ],
+        "explanation": "El método static pertenece a la clase y puede usar el parámetro n sin depender de un objeto actual."
+      },
+      "it": {
+        "title": "Ordina la sequenza",
+        "prompt": "Organizza Util: apri la classe, dichiara dobro come metodo static e chiudi la classe.",
+        "options": [
+          "    static int dobro(int n) { return n * 2; }",
+          "}",
+          "class Util {"
+        ],
+        "explanation": "Il metodo static appartiene alla classe e può usare il parametro n senza dipendere da un oggetto corrente."
+      }
+    }
+  },
+  {
+    "id": "sta_o2",
+    "topic": "fundamentos",
+    "subjects": [
+      "Membros static"
+    ],
+    "kind": "order",
+    "title": "Organize a sequência",
+    "prompt": "Organize Contador: abra a classe, declare o total compartilhado, escreva o construtor e feche a classe.",
+    "options": [
+      "    Contador() { total++; }",
+      "class Contador {",
+      "}",
+      "    static int total = 0;"
+    ],
+    "answer": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "explanation": "O atributo static mantém a contagem compartilhada; cada criação executa o construtor e incrementa esse total.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Arrange the sequence",
+        "prompt": "Arrange Contador: open the class, declare the shared total, write the constructor, and close the class.",
+        "options": [
+          "    Contador() { total++; }",
+          "class Contador {",
+          "}",
+          "    static int total = 0;"
+        ],
+        "explanation": "The static field keeps the shared count; each creation executes the constructor and increments that total."
+      },
+      "es": {
+        "title": "Ordena la secuencia",
+        "prompt": "Organiza Contador: abre la clase, declara el total compartido, escribe el constructor y cierra la clase.",
+        "options": [
+          "    Contador() { total++; }",
+          "class Contador {",
+          "}",
+          "    static int total = 0;"
+        ],
+        "explanation": "El atributo static mantiene el contador compartido; cada creación ejecuta el constructor e incrementa ese total."
+      },
+      "it": {
+        "title": "Ordina la sequenza",
+        "prompt": "Organizza Contador: apri la classe, dichiara il totale condiviso, scrivi il costruttore e chiudi la classe.",
+        "options": [
+          "    Contador() { total++; }",
+          "class Contador {",
+          "}",
+          "    static int total = 0;"
+        ],
+        "explanation": "L’attributo static mantiene il conteggio condiviso; ogni creazione esegue il costruttore e incrementa quel totale."
+      }
+    }
+  },
+  {
+    "id": "sta_m1",
+    "topic": "fundamentos",
+    "subjects": [
+      "Membros static"
+    ],
+    "kind": "match",
+    "title": "Conecte os conceitos",
+    "prompt": "Associe cada declaração ao tipo de membro que ela representa.",
+    "options": [
+      "Método da classe",
+      "Atributo próprio de cada objeto",
+      "Atributo compartilhado da classe"
+    ],
+    "answer": [
+      2,
+      1,
+      0
+    ],
+    "explanation": "static associa o membro à classe; sem static, o atributo energia pertence ao estado de cada instância.",
+    "language": "pt",
+    "enabled": true,
+    "labels": [
+      "static int total;",
+      "int energia;",
+      "static int dobro(int n) { return 2 * n; }"
+    ],
+    "translations": {
+      "en": {
+        "title": "Match the concepts",
+        "prompt": "Match each declaration to the member type it represents.",
+        "options": [
+          "Class method",
+          "Field belonging to each object",
+          "Shared class field"
+        ],
+        "explanation": "static associates the member with the class; without static, energia belongs to each instance’s state.",
+        "labels": [
+          "static int total;",
+          "int energia;",
+          "static int dobro(int n) { return 2 * n; }"
+        ]
+      },
+      "es": {
+        "title": "Relaciona los conceptos",
+        "prompt": "Relaciona cada declaración con el tipo de miembro que representa.",
+        "options": [
+          "Método de clase",
+          "Atributo propio de cada objeto",
+          "Atributo compartido de clase"
+        ],
+        "explanation": "static asocia el miembro a la clase; sin static, energia pertenece al estado de cada instancia.",
+        "labels": [
+          "static int total;",
+          "int energia;",
+          "static int dobro(int n) { return 2 * n; }"
+        ]
+      },
+      "it": {
+        "title": "Collega i concetti",
+        "prompt": "Associa ogni dichiarazione al tipo di membro che rappresenta.",
+        "options": [
+          "Metodo di classe",
+          "Attributo proprio di ogni oggetto",
+          "Attributo condiviso della classe"
+        ],
+        "explanation": "static associa il membro alla classe; senza static, energia appartiene allo stato di ogni istanza.",
+        "labels": [
+          "static int total;",
+          "int energia;",
+          "static int dobro(int n) { return 2 * n; }"
+        ]
+      }
+    }
+  },
+  {
+    "id": "sta_m2",
+    "topic": "fundamentos",
+    "subjects": [
+      "Membros static"
+    ],
+    "kind": "match",
+    "title": "Conecte os conceitos",
+    "prompt": "Associe cada expressão à forma de acesso utilizada.",
+    "options": [
+      "Chamada de método static pelo nome da classe",
+      "Leitura de atributo de instância pela referência nave",
+      "Leitura de campo static final pelo nome da classe"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "O acesso pelo nome da classe explicita membros static; nave.energia acessa o estado do objeto referenciado.",
+    "language": "pt",
+    "enabled": true,
+    "labels": [
+      "Util.dobro(3);",
+      "nave.energia",
+      "Config.LIMITE"
+    ],
+    "translations": {
+      "en": {
+        "title": "Match the concepts",
+        "prompt": "Match each expression to the access form used.",
+        "options": [
+          "Static method call through the class name",
+          "Instance field read through reference nave",
+          "Static final field read through the class name"
+        ],
+        "explanation": "Access through the class name makes static members explicit; nave.energia accesses the referenced object’s state.",
+        "labels": [
+          "Util.dobro(3);",
+          "nave.energia",
+          "Config.LIMITE"
+        ]
+      },
+      "es": {
+        "title": "Relaciona los conceptos",
+        "prompt": "Relaciona cada expresión con la forma de acceso utilizada.",
+        "options": [
+          "Llamada a un método static por el nombre de la clase",
+          "Lectura de un atributo de instancia mediante la referencia nave",
+          "Lectura de un campo static final por el nombre de la clase"
+        ],
+        "explanation": "El acceso por el nombre de la clase explicita miembros static; nave.energia accede al estado del objeto referenciado.",
+        "labels": [
+          "Util.dobro(3);",
+          "nave.energia",
+          "Config.LIMITE"
+        ]
+      },
+      "it": {
+        "title": "Collega i concetti",
+        "prompt": "Associa ogni espressione alla forma di accesso utilizzata.",
+        "options": [
+          "Chiamata di un metodo static tramite il nome della classe",
+          "Lettura di un attributo di istanza tramite il riferimento nave",
+          "Lettura di un campo static final tramite il nome della classe"
+        ],
+        "explanation": "L’accesso tramite il nome della classe rende espliciti i membri static; nave.energia accede allo stato dell’oggetto referenziato.",
+        "labels": [
+          "Util.dobro(3);",
+          "nave.energia",
+          "Config.LIMITE"
+        ]
+      }
+    }
+  },
+  {
+    "id": "sta_d1",
+    "topic": "fundamentos",
+    "subjects": [
+      "Membros static"
+    ],
+    "kind": "debug",
+    "title": "Encontre o problema",
+    "prompt": "Nave declara int energia e static int total. Qual método static tenta acessar energia sem fornecer uma referência a uma instância?",
+    "options": [
+      "static int ler() { return energia; }",
+      "static int ler(Nave n) { return n.energia; }",
+      "static int contar() { return total; }",
+      "int ler() { return energia; }"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "energia é um atributo de instância. Um método static precisa de uma referência como n para acessá-lo.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Find the problem",
+        "prompt": "Nave declares int energia and static int total. Which static method attempts to access energia without an instance reference?",
+        "options": [
+          "static int ler() { return energia; }",
+          "static int ler(Nave n) { return n.energia; }",
+          "static int contar() { return total; }",
+          "int ler() { return energia; }"
+        ],
+        "explanation": "energia is an instance field. A static method needs a reference such as n to access it."
+      },
+      "es": {
+        "title": "Encuentra el problema",
+        "prompt": "Nave declara int energia y static int total. ¿Qué método static intenta acceder a energia sin una referencia de instancia?",
+        "options": [
+          "static int ler() { return energia; }",
+          "static int ler(Nave n) { return n.energia; }",
+          "static int contar() { return total; }",
+          "int ler() { return energia; }"
+        ],
+        "explanation": "energia es un atributo de instancia. Un método static necesita una referencia como n para acceder a él."
+      },
+      "it": {
+        "title": "Trova il problema",
+        "prompt": "Nave dichiara int energia e static int total. Quale metodo static tenta di accedere a energia senza un riferimento di istanza?",
+        "options": [
+          "static int ler() { return energia; }",
+          "static int ler(Nave n) { return n.energia; }",
+          "static int contar() { return total; }",
+          "int ler() { return energia; }"
+        ],
+        "explanation": "energia è un attributo di istanza. Un metodo static richiede un riferimento come n per accedervi."
+      }
+    }
+  },
+  {
+    "id": "sta_d2",
+    "topic": "fundamentos",
+    "subjects": [
+      "Membros static"
+    ],
+    "kind": "debug",
+    "title": "Encontre o problema",
+    "prompt": "Nave declara int energia e static int total. Qual corpo de método é inválido por usar this em um contexto static?",
+    "options": [
+      "static int valor() { return this.energia; }",
+      "int valor() { return this.energia; }",
+      "static int valor(Nave n) { return n.energia; }",
+      "static int valorTotal() { return total; }"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "this só existe em contexto de instância. Um método static pode usar um objeto recebido por parâmetro, mas não this.",
+    "language": "pt",
+    "enabled": true,
+    "translations": {
+      "en": {
+        "title": "Find the problem",
+        "prompt": "Nave declares int energia and static int total. Which method body is invalid because it uses this in a static context?",
+        "options": [
+          "static int valor() { return this.energia; }",
+          "int valor() { return this.energia; }",
+          "static int valor(Nave n) { return n.energia; }",
+          "static int valorTotal() { return total; }"
+        ],
+        "explanation": "this exists only in an instance context. A static method may use an object received as a parameter but not this."
+      },
+      "es": {
+        "title": "Encuentra el problema",
+        "prompt": "Nave declara int energia y static int total. ¿Qué método es inválido por usar this en un contexto static?",
+        "options": [
+          "static int valor() { return this.energia; }",
+          "int valor() { return this.energia; }",
+          "static int valor(Nave n) { return n.energia; }",
+          "static int valorTotal() { return total; }"
+        ],
+        "explanation": "this solo existe en un contexto de instancia. Un método static puede usar un objeto recibido como parámetro, pero no this."
+      },
+      "it": {
+        "title": "Trova il problema",
+        "prompt": "Nave dichiara int energia e static int total. Quale metodo non è valido perché usa this in un contesto static?",
+        "options": [
+          "static int valor() { return this.energia; }",
+          "int valor() { return this.energia; }",
+          "static int valor(Nave n) { return n.energia; }",
+          "static int valorTotal() { return total; }"
+        ],
+        "explanation": "this esiste soltanto in un contesto di istanza. Un metodo static può usare un oggetto ricevuto come parametro, ma non this."
+      }
+    }
+  }
+]

@@ -1,3 +1,18 @@
+# Verificação da BETA 1.8.0-beta.1 · POO e edição física
+
+Verificação em 22/10/2026 (horário de Brasília).
+
+- 90 testes automatizados aprovados. O novo conjunto adiciona 40 questões (10 por assunto), com múltipla escolha, ordenação, associação e identificação de erro. São 126 questões de POO e 25 de Web, todas com conteúdo nos quatro idiomas.
+- Seleção de assuntos validada: apenas Interfaces produz dez cartas elegíveis e exige somente a estação de Herança. Final + static produz vinte cartas elegíveis e exige somente Fundamentos. Cinquenta sorteios de estações nas três rotas não atribuíram cartas fora da seleção; os gabaritos continuam ocultos aos alunos antes da resposta.
+- CRUD protege a última carta elegível dos temas ativos; banco e disciplina de outra área mantêm seus próprios nomes. Migração de POO preserva edições/desativações e não repõe cartas novas que o professor excluiu depois da expansão.
+- TypeScript e build de produção aprovados. Quatro suítes de integração HTTP local aprovadas: 40 alunos / oito arenas; conta, recuperação e disciplinas; idiomas; seleção de assuntos em criação legada e pela conta do professor.
+- Marca, favicon PNG/ICO, ícone Apple e manifesto integrados. O cabeçalho usa PNG de 192 px para evitar baixar o original de impressão.
+- Kit físico em português: A1 PDF/SVG, PNG 9934 × 7016 a 300 dpi, mosaico de nove A4 (95% de A1), quatro baralhos com frente/verso (57 conceitos, 23 ordenações, 23 associações, 23 bugs), manual, gabarito separado, peões, insígnias, passaportes e identidade visual.
+- Revisão visual dos quatro baralhos, incluindo as cartas novas; frentes e versos usam os mesmos IDs e as colunas do verso são espelhadas para duplex pela borda longa. Os rótulos das estações no tabuleiro foram posicionados fora das casas e dos caminhos. A escala de impressão e a adaptação do cronômetro físico estão explicadas no manual.
+- Arquivos do kit gerados das mesmas questões, coordenadas e efeitos do aplicativo. Nenhuma conta de professor, sessão ou credencial foi incluída. O ensaio de impressão em papel/dispositivo físico fica a cargo do usuário.
+
+## Histórico de verificações anteriores
+
 # Verificação da BETA 1.7.5-beta.1 · Timeout e questões
 
 Verificação em 02/10/2026 (UTC), após os primeiros feedbacks de uso. Fluxo verificado: participante conectado → consulta ao prazo do servidor → transação da sala → próximo jogador da mesma arena → interface atualizada.

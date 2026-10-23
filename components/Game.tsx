@@ -1,5 +1,8 @@
 "use client";
 import { useI18n } from './LanguageProvider';
+import Brand from "./Brand";
+import SubjectPicker from "./SubjectPicker";
+import {POO_SUBJECT_NAMES,POO_SUBJECT_TOPICS} from "@/lib/question-subjects";
 import LanguageSelector from './LanguageSelector';
 import { LANGUAGE_TAGS } from '@/lib/i18n';
 import { nextTurnPollDelay } from '@/lib/turn-clock';
@@ -329,12 +332,7 @@ export default function Game() {
   return (
     <div className="app">
       <header className="topbar">
-        <a className="brand" href="/" aria-label={t("Missão COMETA início")}>
-          <Rocket />
-          <span>
-            Missão COMETA<small>{t("JOGO DE CONHECIMENTO · BETA")}</small>
-          </span>
-        </a>
+        <Brand/>
         <div className="topbar-right">
           <LanguageSelector/>
           {game ? (
@@ -502,6 +500,7 @@ export default function Game() {
                           onChange={(e) =>
                             setSettings((s) => ({
                               ...s,
+                              questionSubjects:undefined,
                               topics: e.target.checked
                                 ? [...s.topics, key as Topic]
                                 : s.topics.filter((topic) => topic !== key),
@@ -512,6 +511,7 @@ export default function Game() {
                       </label>
                     ))}
                   </fieldset>
+                  <SubjectPicker choices={POO_SUBJECT_NAMES.filter(name=>settings.topics.includes(POO_SUBJECT_TOPICS[name])).map(name=>({name}))} selected={settings.questionSubjects} onChange={questionSubjects=>setSettings(s=>({...s,questionSubjects}))}/>
                   <details className="advanced">
                     <summary>
                       <Settings2 size={16} /> {t("Configurar a partida")}{" "}
@@ -553,7 +553,7 @@ export default function Game() {
               <button
                 className="button primary full"
                 disabled={
-                  busy || (screen === "create" && !settings.topics.length)
+                  busy || (screen === "create" && (!settings.topics.length || settings.questionSubjects?.length===0))
                 }
                 type="submit"
               >
@@ -588,6 +588,7 @@ export default function Game() {
                 {game.isHost ? t("CENTRAL DO PROFESSOR") : t("PAINEL DO EXPLORADOR")}
               </div>
               <h1>{game.name}</h1>
+              {game.settings.questionSubjects&&<p className="mission-subjects">{t("Assuntos desta partida")}: {game.settings.questionSubjects.map(name=>t(name)).join(" · ")}</p>}
             </div>
             <div className="round-label">
               {game.phase === "lobby" || (game.isHost && hostTab !== "board") ? (

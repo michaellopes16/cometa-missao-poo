@@ -22,6 +22,7 @@ import {
 import { DEFAULT_CURRICULUM, gameStations } from "./curriculum";
 import { Locale } from './i18n';
 import { questionInLanguage,withKnownTranslations } from './i18n/questions';
+import { configureQuestionSelection, selectedQuestions } from './question-subjects';
 import { reviseDefaultQuestions } from './question-revisions';
 export class GameError extends Error {
   constructor(
@@ -184,11 +185,11 @@ export function assertTurn(r:Room,p:Player){
  return a;
 }
 function readyBank(r:Room){
- const missing=r.settings.topics.filter(t=>!r.questions.some(q=>q.topic===t&&q.enabled!==false));
+ const missing=r.settings.topics.filter(t=>!selectedQuestions(r).some(q=>q.topic===t));
  if(missing.length)throw new GameError(`Adicione ou ative uma questão para: ${missing.map(t=>r.curriculum.topics[t].name).join(", ")}.`);
 }
 export function start(r:Room,arenaId?:number){
- ensureRoom(r);readyBank(r);
+ ensureRoom(r);if(r.arenas.every(a=>a.phase==="lobby")){try{configureQuestionSelection(r);}catch(e){throw new GameError((e as Error).message);}}readyBank(r);
  const targets=r.arenas.filter(a=>(arenaId===undefined||a.id===arenaId)&&a.phase==="lobby"&&active(r,a.id).length>0);
  if(!targets.length)throw new GameError("Não há arena aguardando participantes para iniciar.");
  const routes=shuffle([0,1,2]);let routeOffset=0;
@@ -207,10 +208,10 @@ function assign(r: Room, p: Player, mini: boolean) {
     ? missing[(getArena(r,p.arenaId).round - 1) % missing.length]
     : r.settings.topics[(getArena(r,p.arenaId).round - 1) % r.settings.topics.length]);
   const kinds: ChallengeKind[] = challengeKinds(p.route,p.position,mini);
-  let pool = r.questions.filter(
+  let pool = selectedQuestions(r).filter(
     (q) => q.topic === topic && q.enabled!==false && kinds.includes(q.kind),
   );
-  if(!pool.length)pool=r.questions.filter(q=>q.topic===topic&&q.enabled!==false);
+  if(!pool.length)pool=selectedQuestions(r).filter(q=>q.topic===topic);
   if(!pool.length)throw new GameError("O professor precisa ativar uma questão para este conteúdo.");
   const fresh = pool.filter((q) => !p.seen.includes(q.id));
   if (fresh.length) pool = fresh;
@@ -486,7 +487,7 @@ export function view(r: Room, secret: string, selectedArenaId?:number, includeBa
     arenaId,arenaCount:r.arenas.length,totalPlayers:allPlayers.length,
     arenas:isHost?r.arenas.map(a=>({...a,players:allPlayers.filter(p=>p.arenaId===a.id)})):undefined,
     turn:{playerId:arena?.phase==="playing"?arena.order[arena.cursor]:undefined,serial:arena?.turnSerial??0,order:arena?.order??[],position:arena?.cursor??0},
-    curriculum:r.curriculum,questionCount:r.questions.filter(q=>q.enabled!==false).length,
+    curriculum:r.curriculum,questionCount:selectedQuestions(r).length,
     questions:isHost&&includeBank?r.questions.map(withKnownTranslations):undefined,
     me: player ? { ...players.find((p) => p.id === player.id)!, pendingMove: player.pendingMove } : undefined,
     stationReward: a && !a.answered ? a.reward : undefined,

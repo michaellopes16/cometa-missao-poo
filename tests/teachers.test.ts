@@ -16,7 +16,7 @@ test('sessões guardam somente hashes, expiram e podem ser revogadas',()=>{
  t.sessions[0].expires=Date.now()-1;assert(!validSession(t,secret));const next=addSession(t);assert.equal(t.sessions.length,1);assert(validSession(t,next));t.sessions=[];assert(!validSession(t,next));
 });
 test('os bancos POO e Web têm cobertura dos cinco conteúdos e cópias independentes',()=>{
- const poo=newSubject('POO','poo'),web=newSubject('Web','web'),other=newSubject('Web','web');assert.equal(poo.questions.length,86);assert.equal(web.questions.length,25);
+ const poo=newSubject('POO','poo'),web=newSubject('Web','web'),other=newSubject('Web','web');assert.equal(poo.questions.length,126);assert.equal(web.questions.length,25);
  for(const s of [poo,web]){for(const q of s.questions)assert(questionSchema.safeParse(q).success,q.id);assert(s.topics.every(t=>s.questions.some(q=>q.topic===t)));assert.equal(subjectGame(s).questions!.length,s.questions.length);}
  web.questions[0].prompt='Alteração de teste';assert.notEqual(other.questions[0].prompt,web.questions[0].prompt);
 });

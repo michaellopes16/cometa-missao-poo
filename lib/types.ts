@@ -13,6 +13,7 @@ export type QuestionTranslation = {title:string;prompt:string;options:string[];l
 export type Challenge = {
   id: string;
   topic: Topic;
+  subjects?: string[];
   kind: ChallengeKind;
   title: string;
   prompt: string;
@@ -28,6 +29,7 @@ export type Challenge = {
 export type PublicChallenge = Omit<Challenge, "answer" | "explanation" | 'translations'> & {contentLocale?:'pt'|'en'|'es'|'it'};
 export type Settings = {
   topics: Topic[];
+  questionSubjects?: string[];
   roundSeconds: number;
   maxRounds: number;
   winMin: number;
@@ -111,6 +113,7 @@ export type Arena = {
   finishReason?:string;
 };
 export type Room = {
+  pooExpansionVersion?: number;
   teacherId?:string;
   sourceSubjectId?:string;
   code: string;

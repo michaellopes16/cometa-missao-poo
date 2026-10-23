@@ -8,15 +8,15 @@ import { Settings } from "../lib/types";
 const settings:Settings={topics:["fundamentos","encapsulamento","construtores","relacoes","heranca"],roundSeconds:120,maxRounds:10,winMin:1,winMax:1,loseMin:0,loseMax:0,capacity:5};
 const custom={topic:"fundamentos",kind:"quiz",title:"Matemática",prompt:"Quanto é 3 + 4?",options:["6","7","8","9"],answer:[1],explanation:"A soma de três com quatro é sete.",enabled:true};
 function setup(){const host=token(),r=createRoom("Banco",structuredClone(settings),host),secret=token(),p=joinRoom(r,"Aluno",0,secret);return {r,p,host,secret};}
-test("banco ampliado tem 86 questões válidas e variedade em todos os temas",()=>{
- assert.equal(CHALLENGES.length,86);for(const q of CHALLENGES)questionSchema.parse(q);
+test("banco ampliado tem 126 questões válidas e variedade em todos os temas",()=>{
+ assert.equal(CHALLENGES.length,126);for(const q of CHALLENGES)questionSchema.parse(q);
  for(const t of settings.topics)for(const k of ["quiz","order","match","debug"])assert(CHALLENGES.filter(q=>q.topic===t&&q.kind===k).length>=3);
 });
 test("CRUD e ativação são isolados por sala; somente a visão do dono inclui o banco",()=>{
- const {r,host,secret}=setup(),other=setup();saveQuestion(r,custom);const q=r.questions.at(-1)!;assert.match(q.id,/^q_/);assert.equal(other.r.questions.length,86);
+ const {r,host,secret}=setup(),other=setup();saveQuestion(r,custom);const q=r.questions.at(-1)!;assert.match(q.id,/^q_/);assert.equal(other.r.questions.length,126);
  saveQuestion(r,{...q,prompt:"Quanto é quatro mais três?",enabled:false});assert.equal(r.questions.at(-1)!.enabled,false);
- assert.equal(view(r,host,1,true).questions!.length,87);assert.equal(view(r,secret,1,true).questions,undefined);
- deleteQuestion(r,q.id);assert.equal(r.questions.length,86);assert.throws(()=>deleteQuestion(r,q.id),/não encontrada/);
+ assert.equal(view(r,host,1,true).questions!.length,127);assert.equal(view(r,secret,1,true).questions,undefined);
+ deleteQuestion(r,q.id);assert.equal(r.questions.length,126);assert.throws(()=>deleteQuestion(r,q.id),/não encontrada/);
 });
 test("gabaritos inválidos, duplicados, vazios e identificadores desconhecidos são rejeitados",()=>{
  assert.throws(()=>questionSchema.parse({...custom,answer:[9]}));assert.throws(()=>questionSchema.parse({...custom,options:["igual","igual"]}));

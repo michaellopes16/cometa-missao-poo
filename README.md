@@ -2,6 +2,31 @@
 
 Jogo educativo de tabuleiro e cartas para diferentes disciplinas, com temática espacial e personagens COMETA. Inclui bancos iniciais de POO e Programação Web e permite preparar outros conteúdos. Inclui um código de turma, até oito arenas independentes, fila de turnos, chat moderado e painel do professor. O banco pode ser adaptado a outras disciplinas.
 
+## BETA 1.8 · POO ampliada, assuntos e edição física
+
+O banco de POO tem **126 questões**, incluindo 40 cartas novas sobre **classes abstratas, interfaces, modificador final e membros static**, nos quatro tipos de desafio e em português, inglês, espanhol e italiano. O banco Web mantém suas 25 questões; são 151 questões iniciais no total.
+
+Ao criar uma sala, o professor seleciona os **assuntos daquela partida**. O servidor sorteia apenas questões elegíveis e exige insígnias somente das estações correspondentes. Interfaces e classes abstratas usam a Antena Evolução; final e static usam o Observatório Cristal. A seleção vale para todas as rodadas da sala e é definida antes do início. Questões próprias podem receber assuntos no editor, separados por vírgula; bancos de outras disciplinas usam seus próprios nomes de conteúdo.
+
+Bancos POO antigos reconhecidos com espaço no limite de 250 cartas recebem as 40 cartas uma única vez, sem reescrever questões personalizadas ou reativar cartas antigas. A versão da disciplina evita sobrescritas concorrentes. Bancos de outras disciplinas ou renomeados para outro conteúdo não recebem POO automaticamente; crie uma nova disciplina com a base POO se necessário. Partidas em andamento conservam suas cópias.
+
+A identidade visual ganhou símbolo de cometa, peça hexagonal e estrela, com menta orbital, violeta lunar e ouro da descoberta sobre azul profundo. O símbolo aparece no cabeçalho, favicon, ícone Apple e manifesto. As versões horizontais em SVG usam o símbolo PNG da mesma pasta.
+
+### Edição física de POO
+
+![Tabuleiro físico de POO, com três rotas, 30 movimentos por rota e cinco estações.](docs/physical/tabuleiro-poo-previa.png)
+
+O kit imprimível tem tabuleiro A1 em PDF/SVG e PNG de 9934 × 7016 px a 300 dpi, mosaico de nove A4 (95% de A1), 126 cartas de 88 × 126 mm, quatro baralhos com frente/verso, manual, gabarito separado, cinco peões, 25 insígnias e cinco passaportes. Para duplex, use borda longa e imprima uma folha de teste em 100% antes do conjunto completo. Dados de professores, salas e credenciais não entram no pacote.
+
+Para reproduzir a edição em português:
+
+```bash
+node --import tsx scripts/export-physical.ts /caminho/game-data.json
+python scripts/build-physical-kit.py /caminho/game-data.json /caminho/kit public/brand/cometa-mark.png
+```
+
+A geração física requer Python com ReportLab, Pillow e PyMuPDF, além de Inkscape. O tabuleiro e os efeitos são exportados das mesmas regras do aplicativo. O manual explica as adaptações de mediação, cronômetro e resposta sem tela. Não há gabaritos impressos nos versos das cartas.
+
 ## BETA 1.7.5 · Turnos automáticos e questões revisadas
 
 Ao terminar o tempo, a vez passa automaticamente na própria arena, mesmo que o jogador feche a página. As consultas dos participantes conectados verificam o prazo no servidor e se antecipam ao vencimento do relógio; a retomada de uma aba também sincroniza a fila. Uma jogada tardia recebe o estado atualizado e não desfaz a passagem de turno. Dado, movimento, deck e pergunta respeitam o mesmo prazo de 30 a 300 segundos por turno.
@@ -71,7 +96,7 @@ O convite utiliza o endereço em que o jogo foi aberto. Em testes por rede local
 
 O seletor no cabeçalho oferece **Português, English, Español e Italiano** no jogo e na central do professor. A preferência fica salva no navegador e pode ser alterada durante a partida. Turnos, cartas atribuídas, seleção da resposta, gabaritos, movimentos e insígnias são preservados.
 
-A seleção também traduz integralmente as **111 questões dos bancos iniciais** (86 de POO e 25 de Programação Web): títulos, enunciados, alternativas em linguagem natural, itens de associação e explicações após responder. A lista do banco do professor, as instruções, estações, insígnias e o feedback acompanham o idioma. As traduções dos bancos iniciais são revisadas e incluídas na aplicação; funcionam sem serviço externo, requisições de tradução ou custo por uso. Exemplos de código, palavras-chave e identificadores de programação são preservados.
+A seleção também traduz integralmente as **151 questões dos bancos iniciais** (126 de POO e 25 de Programação Web): títulos, enunciados, alternativas em linguagem natural, itens de associação e explicações após responder. A lista do banco do professor, as instruções, estações, insígnias e o feedback acompanham o idioma. As traduções dos bancos iniciais são revisadas e incluídas na aplicação; funcionam sem serviço externo, requisições de tradução ou custo por uso. Exemplos de código, palavras-chave e identificadores de programação são preservados.
 
 As salas e contas existentes recebem essas traduções sem perder progresso ou alterar o texto original salvo. Cartas que já estavam abertas também mudam de idioma sem novo sorteio. As versões seguem o mesmo embaralhamento e gabarito. Uma revisão cadastrada pelo professor tem prioridade sobre o texto inicial.
 
@@ -236,7 +261,7 @@ Salas da versão anterior migram automaticamente para grupos de cinco, preservan
 
 ## Versão 1.5.0 · Conta e biblioteca de disciplinas
 
-A central `/professor` oferece cadastro, login, logout e recuperação por código privado. Cada conta começa com 86 questões de POO e 25 de Programação Web; é possível criar bancos vazios, duplicar, renomear e adaptar conteúdos, estações e insígnias. Cada banco comporta até 250 questões; a conta comporta até 50 bancos, incluindo cópias de ajustes em sala.
+A central `/professor` oferece cadastro, login, logout e recuperação por código privado. Cada conta começa com 126 questões de POO e 25 de Programação Web; é possível criar bancos vazios, duplicar, renomear e adaptar conteúdos, estações e insígnias. Cada banco comporta até 250 questões; a conta comporta até 50 bancos, incluindo cópias de ajustes em sala.
 
 Os bancos pertencem à conta e ficam no PostgreSQL sem o prazo das partidas. Ao criar uma sala, o professor escolhe a disciplina e o servidor carrega uma cópia independente. Edições na biblioteca não alteram salas em andamento. Edições feitas na sala são salvas também em um banco identificado pela turma. Salas anteriores ainda abertas podem ser vinculadas à conta usando a sessão original do dono. Bancos de salas já expiradas só podem ser recuperados de um arquivo exportado anteriormente.
 

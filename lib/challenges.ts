@@ -1,3 +1,4 @@
+import { ADVANCED_CHALLENGES } from "./advanced-challenges";
 import { EXTRA_CHALLENGES } from "./extra-challenges";
 import { Challenge, Topic } from "./types";
 const quiz = (
@@ -70,6 +71,7 @@ const debug = (
 });
 export const CHALLENGES: Challenge[] = [
   ...EXTRA_CHALLENGES,
+  ...ADVANCED_CHALLENGES,
   quiz(
     "f1",
     "fundamentos",

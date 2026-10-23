@@ -11,7 +11,7 @@ const {code,token}=created.data;
 const students=await Promise.all(Array.from({length:40},(_,i)=>call({action:"join",code,name:"Explorador "+(i+1),mascot:i%5})));
 assert(students.every(s=>s.status===201));
 const host=(await read(code,token,"&bank=1")).data;
-assert.equal(host.totalPlayers,40);assert.equal(host.arenas.length,8);assert(host.arenas.every(a=>a.players.length===5));assert.equal(host.questions.length,86);
+assert.equal(host.totalPlayers,40);assert.equal(host.arenas.length,8);assert(host.arenas.every(a=>a.players.length===5));assert.equal(host.questions.length,126);
 assert.equal((await call({action:"join",code,name:"Aluno extra",mascot:0})).status,400);
 const editable={topic:"fundamentos",kind:"quiz",title:"Carta QA",prompt:"Qual palavra cria um objeto em Java?",options:["new","class","void","return"],answer:[0],explanation:"A expressão new instancia a classe.",enabled:true};
 assert.equal((await call({action:"question-save",code,question:editable},students[0].data.token)).status,403);
@@ -63,4 +63,4 @@ const partial=(await read(code,token)).data;assert.equal(partial.classroomPhase,
 assert.equal((await call({action:"finish",code,allArenas:true},token)).status,200);
 const final=(await read(code,token)).data;assert.equal(final.classroomPhase,"finished");assert.equal(final.report.length,40);assert(final.report.every(p=>p.arenaId>=1&&p.arenaId<=8));
 if(process.env.TEST_SESSION_FILE)await writeFile(process.env.TEST_SESSION_FILE,JSON.stringify({base,code,token,students:students.map(s=>s.data)}),{mode:0o600});
-console.log("PASS: 40 alunos, 8 arenas independentes, fila e turno, rejeição de jogadas fora de hora, concorrência, chat isolado, moderação, banco de 86 questões, CRUD exclusivo do dono, importação de outra disciplina e relatório por arena.");
+console.log("PASS: 40 alunos, 8 arenas independentes, fila e turno, rejeição de jogadas fora de hora, concorrência, chat isolado, moderação, banco de 126 questões, CRUD exclusivo do dono, importação de outra disciplina e relatório por arena.");

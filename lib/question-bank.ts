@@ -2,11 +2,13 @@ import { z } from "zod";
 import { randomBytes } from "node:crypto";
 import { Challenge, Curriculum, Room, Topic } from "./types";
 import { GameError } from "./engine";
+import { selectedQuestions } from "./question-subjects";
 import { withKnownTranslations } from "./i18n/questions";
 export const topicSchema=z.enum(["fundamentos","encapsulamento","construtores","relacoes","heranca"]);
 const translationSchema=z.object({title:z.string().trim().min(2).max(120),prompt:z.string().trim().min(5).max(2000),options:z.array(z.string().min(1).max(600).refine(v=>v.trim().length>0,"Preencha todas as opções.")).min(2).max(12),labels:z.array(z.string().trim().min(1).max(300)).min(2).max(12).optional(),explanation:z.string().trim().min(5).max(2000)});
 export const questionSchema=z.object({
  id:z.string().regex(/^[a-zA-Z0-9_-]+$/).max(60).optional(),
+ subjects:z.array(z.string().trim().min(1).max(64)).min(1).max(12).transform(a=>[...new Set(a)]).optional(),
  topic:topicSchema,kind:z.enum(["quiz","order","match","debug"]),
  title:z.string().trim().min(2).max(120),prompt:z.string().trim().min(5).max(2000),
  code:z.string().max(4000).optional(),options:z.array(z.string().min(1).max(600).refine(v=>v.trim().length>0,"Preencha todas as opções.")).min(2).max(12),
@@ -26,7 +28,8 @@ const contentSchema=z.object({name:z.string().trim().min(2).max(64),station:z.st
 export const curriculumSchema=z.object({subject:z.string().trim().min(2).max(100),topics:z.object({fundamentos:contentSchema,encapsulamento:contentSchema,construtores:contentSchema,relacoes:contentSchema,heranca:contentSchema})});
 export function validateCoverage(r:Room,questions:Challenge[]){
  if(r.arenas.some(a=>a.phase==="playing"||a.phase==="review")){
-  const missing=r.settings.topics.filter(t=>!questions.some(q=>q.topic===t&&q.enabled!==false));
+  const eligible=selectedQuestions({...r,questions});
+  const missing=r.settings.topics.filter(t=>!eligible.some(q=>q.topic===t));
   if(missing.length)throw new GameError("Mantenha ao menos uma questão ativa de cada conteúdo enquanto houver arenas jogando.");
  }
 }

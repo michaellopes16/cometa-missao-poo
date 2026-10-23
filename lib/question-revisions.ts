@@ -23,7 +23,7 @@ export function reviseDefaultQuestions(questions: Challenge[]): Challenge[] {
       if (version && digest(translationContent(version)) !== old.translations[locale]) return q;
     }
     changed = true;
-    return withKnownTranslations({...structuredClone(next), enabled: q.enabled, language: q.language ?? 'pt'});
+    return withKnownTranslations({...structuredClone(next), enabled: q.enabled, subjects:q.subjects ?? next.subjects, language: q.language ?? 'pt'});
   });
   return changed ? revised : questions;
 }

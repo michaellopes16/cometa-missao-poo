@@ -684,5 +684,19 @@
   "Tempo esgotado: {name}. A vez passa automaticamente para o próximo jogador.": "Tiempo agotado: {name}. El turno pasa automáticamente al siguiente jugador.",
   "Questões de escolha única precisam de exatamente quatro alternativas.": "Las preguntas de opción única requieren exactamente cuatro alternativas.",
   "Use quatro alternativas e selecione uma única resposta correta.": "Usa cuatro alternativas y selecciona una única respuesta correcta.",
-  "Há questões personalizadas antigas com outra quantidade de alternativas. Edite-as para usar quatro; seu conteúdo foi preservado.": "Hay preguntas personalizadas anteriores con otra cantidad de alternativas. Edítalas para usar cuatro; se ha conservado su contenido."
+  "Há questões personalizadas antigas com outra quantidade de alternativas. Edite-as para usar quatro; seu conteúdo foi preservado.": "Hay preguntas personalizadas anteriores con otra cantidad de alternativas. Edítalas para usar cuatro; se ha conservado su contenido.",
+  "Classes abstratas": "Clases abstractas",
+  "Interfaces": "Interfaces",
+  "Modificador final": "Modificador final",
+  "Membros static": "Miembros static",
+  "Assuntos desta partida": "Temas de esta partida",
+  "Escolha os assuntos antes de iniciar. Só as questões e insígnias dos conteúdos selecionados entram na missão.": "Elige los temas antes de empezar. Solo se incluyen preguntas e insignias de los contenidos seleccionados.",
+  "Selecionar todos": "Seleccionar todos",
+  "Limpar seleção": "Borrar selección",
+  "Selecione ao menos um assunto para a partida.": "Selecciona al menos un tema para la partida.",
+  "Há um assunto selecionado sem questões ativas neste banco.": "Un tema seleccionado no tiene preguntas activas en este banco.",
+  "Selecione ao menos um assunto com questões ativas.": "Selecciona al menos un tema con preguntas activas.",
+  "Assuntos da questão · separados por vírgula": "Temas de la pregunta · separados por comas",
+  "Ex.: Interfaces, Classes abstratas": "Ej.: Interfaces, Clases abstractas",
+  "POO · 126 questões": "POO · 126 preguntas"
 }

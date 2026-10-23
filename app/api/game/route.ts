@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { configureQuestionSelection } from "@/lib/question-subjects";
 import * as engine from "@/lib/engine";
 import * as store from "@/lib/store";
 import { saveQuestion, deleteQuestion, updateCurriculum, importBank, questionSchema, curriculumSchema, topicSchema } from "@/lib/question-bank";
@@ -119,6 +120,7 @@ export async function POST(req: NextRequest) {
         throw new engine.GameError("Informe nome e configurações.");
       const t = engine.token(),
         r = engine.createRoom(b.name, b.settings, t);
+      try { configureQuestionSelection(r); } catch (e) { throw new engine.GameError((e as Error).message); }
       await store.create(r);
       return response({ token: t, code: r.code, view: engine.view(r, t,undefined,false,undefined,requestLocale(req.headers.get("accept-language"))) }, 201);
     }

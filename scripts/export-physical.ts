@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import { CHALLENGES } from '../lib/challenges';
+import { SPACES,PATHS,STATION_POINTS,BASE } from '../lib/board';
+import { STATIONS,spaceKind,spaceEffect } from '../lib/stations';
+import { DEFAULT_CURRICULUM } from '../lib/curriculum';
+import { questionSubjects } from '../lib/question-subjects';
+const destination=process.argv[2];if(!destination)throw Error('Informe o arquivo JSON de saída.');
+const questions=CHALLENGES.map(({translations,...q})=>({...q,subjects:questionSubjects(q,DEFAULT_CURRICULUM)}));
+fs.writeFileSync(destination,JSON.stringify({version:'1.8.0-beta.1',curriculum:DEFAULT_CURRICULUM,questions,spaces:SPACES,paths:PATHS,stations:STATIONS,stationPoints:STATION_POINTS,base:BASE,spaceKinds:SPACES.map(s=>s.map((_,i)=>spaceKind(i,SPACES.indexOf(s)))),spaceEffects:SPACES.map(s=>s.map((_,i)=>spaceEffect(i,SPACES.indexOf(s))??0))},null,2));
+console.log(`Exportadas ${questions.length} cartas de POO e três rotas de 30 movimentos.`);
